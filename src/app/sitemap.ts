@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const siteUrl = "https://7mountain-poker.vercel.app";
-const lastMod = new Date("2026-03-22");
+const lastMod = new Date("2026-06-14");
 
 // Feature pages with their paths
 const featurePages = [
@@ -52,6 +52,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: lastMod,
       changeFrequency: "weekly",
       priority: 0.6,
+    },
+    // Support page
+    {
+      url: `${siteUrl}/unterstuetzen`,
+      lastModified: lastMod,
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
     // Legal pages
     {

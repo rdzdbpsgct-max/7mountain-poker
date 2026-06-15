@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const fontDisplay = Bricolage_Grotesque({
@@ -130,7 +131,7 @@ export default function RootLayout({
       "@type": "Organization",
       name: "7Mountain Poker",
       url: siteUrl,
-      logo: `${siteUrl}/pwa-512x512.png`,
+      logo: `${siteUrl}/icon-512.png`,
       founder: {
         "@type": "Person",
         name: "Michael Prill",
@@ -152,7 +153,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLdString }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

@@ -10,6 +10,7 @@ export const translations = {
       testimonials: "Stimmen",
       blog: "Blog",
       startNow: "Jetzt starten",
+      support: "Unterstützen",
     },
     hero: {
       title: "Dein Pokerturnier.",
@@ -266,6 +267,29 @@ export const translations = {
         },
       ],
     },
+    support: {
+      navLabel: "Unterst\u00fctzen",
+      label: "UNTERST\u00dcTZEN",
+      title: "Magst du mir einen Kaffee ausgeben?",
+      subtitle:
+        "7Mountain Poker ist und bleibt kostenlos, werbefrei und ohne Anmeldung. Wenn die App deinen Pokerabend besser macht, freue ich mich \u00fcber einen freiwilligen Beitrag.",
+      pageIntro:
+        "7Mountain Poker entsteht in der Freizeit \u2014 ohne Werbung, ohne Tracking, ohne Paywall. Jeder freiwillige Beitrag hilft, das Hosting zu bezahlen und neue Features zu entwickeln. Komplett freiwillig und ohne Gegenleistung.",
+      disclaimer:
+        "Freiwillige Unterst\u00fctzung ohne Gegenleistung. Alle Beitr\u00e4ge flie\u00dfen direkt in Entwicklung und Hosting.",
+      thanks: "Danke, dass du Indie-Software unterst\u00fctzt.",
+      backHome: "Zur\u00fcck zur Startseite",
+      options: {
+        buyMeACoffee: {
+          name: "Buy Me a Coffee",
+          desc: "Spendier einen Kaffee \u2014 schnell und unkompliziert, ganz ohne Konto.",
+        },
+        paypal: {
+          name: "PayPal",
+          desc: "Direkte Spende per PayPal \u2014 einmalig und in beliebiger H\u00f6he.",
+        },
+      },
+    },
     cta: {
       title: "Bereit f\u00fcr dein n\u00e4chstes Turnier?",
       subtitle:
@@ -286,6 +310,7 @@ export const translations = {
         features: "Features",
         quickStart: "Schnellstart",
         app: "App starten",
+        support: "Unterstützen",
         imprint: "Impressum",
         privacy: "Datenschutz",
       },
@@ -301,6 +326,7 @@ export const translations = {
       testimonials: "Testimonials",
       blog: "Blog",
       startNow: "Start now",
+      support: "Support",
     },
     hero: {
       title: "Your poker tournament.",
@@ -556,6 +582,29 @@ export const translations = {
         },
       ],
     },
+    support: {
+      navLabel: "Support",
+      label: "SUPPORT",
+      title: "Care to buy me a coffee?",
+      subtitle:
+        "7Mountain Poker is and stays free, ad-free and signup-free. If the app makes your poker night better, I'd be thrilled about a voluntary contribution.",
+      pageIntro:
+        "7Mountain Poker is built in my spare time — no ads, no tracking, no paywall. Every voluntary contribution helps cover hosting and build new features. Completely voluntary, with nothing expected in return.",
+      disclaimer:
+        "Voluntary support with nothing in return. Every contribution goes straight into development and hosting.",
+      thanks: "Thanks for supporting indie software.",
+      backHome: "Back to homepage",
+      options: {
+        buyMeACoffee: {
+          name: "Buy Me a Coffee",
+          desc: "Buy me a coffee — quick and easy, no account needed.",
+        },
+        paypal: {
+          name: "PayPal",
+          desc: "Direct donation via PayPal — one-time, any amount you like.",
+        },
+      },
+    },
     cta: {
       title: "Ready for your next tournament?",
       subtitle:
@@ -572,6 +621,7 @@ export const translations = {
         features: "Features",
         quickStart: "Quick Start",
         app: "Launch app",
+        support: "Support",
         imprint: "Imprint",
         privacy: "Privacy",
       },

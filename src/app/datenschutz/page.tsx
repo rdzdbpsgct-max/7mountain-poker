@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Datenschutz | 7Mountain Poker – DSGVO-konform",
-  description: "Datenschutzerklärung für 7Mountain Poker. Keine Cookies, keine Tracking-Tools, alle Daten bleiben lokal im Browser. DSGVO-konform.",
+  description: "Datenschutzerklärung für 7Mountain Poker. Cookielos, datenschutzfreundliche Reichweitenmessung, alle Turnierdaten bleiben lokal im Browser. DSGVO-konform.",
   alternates: {
     canonical: "/datenschutz",
   },
@@ -31,7 +31,7 @@ export default function DatenschutzPage() {
       {/* Content */}
       <main className="mx-auto max-w-3xl px-4 py-12">
         <h1 className="text-3xl sm:text-4xl font-black text-foreground mb-2">Datenschutzerklärung</h1>
-        <p className="text-muted mb-10">Stand: März 2026 · Gültig für 7mountain-poker.vercel.app &amp; 7mountainpoker.vercel.app</p>
+        <p className="text-muted mb-10">Stand: Juni 2026 · Gültig für 7mountain-poker.vercel.app &amp; 7mountainpoker.vercel.app</p>
 
         <Section title="1. Überblick">
           <p>
@@ -44,9 +44,10 @@ export default function DatenschutzPage() {
             <p className="font-semibold text-foreground mb-1">Kurzfassung:</p>
             <p>
               Die Anwendung erfordert <strong className="text-emerald">keine Registrierung</strong>,
-              speichert <strong className="text-emerald">keine personenbezogenen Daten</strong> auf einem Server und verwendet
-              <strong className="text-emerald"> keine Tracking- oder Analyse-Tools</strong>. Turnierdaten werden
-              ausschließlich lokal in Ihrem Browser gespeichert.
+              speichert <strong className="text-emerald">keine personenbezogenen Daten</strong> auf einem Server und setzt
+              <strong className="text-emerald"> keine Cookies</strong>. Zur Reichweitenmessung kommt ein
+              cookieloser, datenschutzfreundlicher Dienst (Vercel Web Analytics) ohne Personenbezug zum
+              Einsatz. Turnierdaten werden ausschließlich lokal in Ihrem Browser gespeichert.
             </p>
           </InfoBox>
         </Section>
@@ -132,11 +133,45 @@ export default function DatenschutzPage() {
             werden ausschließlich im Arbeitsspeicher des Browsers gehalten.
           </p>
 
-          <h3 className="text-base font-semibold text-foreground/90 mt-6 mb-2">3.4 Keine Nutzungsanalyse</h3>
+          <h3 className="text-base font-semibold text-foreground/90 mt-6 mb-2">3.4 Reichweitenmessung (Vercel Web Analytics)</h3>
           <p>
-            Es werden keine Analyse- oder Tracking-Dienste (z. B. Google Analytics,
-            Matomo, Hotjar o. Ä.) eingesetzt. Es findet keine Auswertung des
-            Nutzungsverhaltens statt.
+            Zur Ermittlung anonymer Nutzungsstatistiken (z. B. Seitenaufrufe, Herkunftsland,
+            Gerätetyp) wird <strong>Vercel Web Analytics</strong> eingesetzt. Dieser Dienst
+            arbeitet <strong>ohne Cookies</strong> und <strong>ohne geräteübergreifendes
+            Tracking</strong>. Es werden keine IP-Adressen dauerhaft gespeichert und keine
+            Nutzerprofile gebildet; eine Identifizierung einzelner Personen ist nicht möglich.
+          </p>
+          <p className="mt-2">
+            <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
+            an einer datensparsamen Reichweitenmessung). Da hierbei keine Informationen im
+            Endgerät gespeichert oder ausgelesen werden, ist keine Einwilligung nach § 25 TDDDG
+            erforderlich. Anbieter: Vercel Inc., 340 Pine Street, Suite 701, San Francisco,
+            CA 94104, USA —{" "}
+            <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener" className="text-emerald hover:underline">
+              vercel.com/legal/privacy-policy
+            </a>.
+          </p>
+
+          <h3 className="text-base font-semibold text-foreground/90 mt-6 mb-2">3.5 Externe Spenden-/Zahlungsdienste</h3>
+          <p>
+            Auf der Seite <em>Unterstützen</em> sowie im Footer befinden sich freiwillige
+            Spenden-Links zu externen Diensten (<strong>Buy Me a Coffee</strong>, ggf.{" "}
+            <strong>PayPal</strong>). Diese Inhalte sind <strong>nicht eingebettet</strong> —
+            es handelt sich um einfache Weiterleitungs-Links. Erst wenn Sie einen solchen Link
+            anklicken, gelangen Sie auf die Website des jeweiligen Anbieters, der dann
+            eigenverantwortlich Daten verarbeitet. Auf dieser Website selbst werden durch die
+            Links keine Cookies gesetzt und keine Daten an die Anbieter übertragen.
+          </p>
+          <p className="mt-2">
+            Für die Verarbeitung auf den Zielseiten gelten ausschließlich deren
+            Datenschutzbestimmungen:{" "}
+            <a href="https://www.buymeacoffee.com/privacy-policy" target="_blank" rel="noopener" className="text-emerald hover:underline">
+              Buy Me a Coffee
+            </a>{" "}·{" "}
+            <a href="https://www.paypal.com/de/legalhub/privacy-full" target="_blank" rel="noopener" className="text-emerald hover:underline">
+              PayPal
+            </a>. Beide Anbieter können Daten in die USA übermitteln. Spenden erfolgen
+            freiwillig und ohne Gegenleistung.
           </p>
         </Section>
 

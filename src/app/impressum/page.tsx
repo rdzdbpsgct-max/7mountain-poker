@@ -61,6 +61,12 @@ export default function ImpressumPage() {
             keine Verträge über die Website geschlossen.
           </p>
           <p className="mt-3">
+            Optional angebotene Spenden-Links (z. B. <em>Buy Me a Coffee</em>, <em>PayPal</em>)
+            ermöglichen eine rein freiwillige Unterstützung der Weiterentwicklung ohne
+            Gegenleistung. Hierdurch entsteht kein Vertrag und kein Anspruch auf eine
+            bestimmte Leistung.
+          </p>
+          <p className="mt-3">
             Webapp: <a href="https://7mountainpoker.vercel.app" target="_blank" rel="noopener noreferrer" className="text-emerald hover:underline">7mountainpoker.vercel.app</a><br />
             Website: <a href="https://7mountain-poker.vercel.app" target="_blank" rel="noopener noreferrer" className="text-emerald hover:underline">7mountain-poker.vercel.app</a>
           </p>

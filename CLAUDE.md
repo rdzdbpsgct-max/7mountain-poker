@@ -27,17 +27,21 @@ Marketing landing page and content hub for the 7Mountain Poker Tournament Timer 
 - ImageLightbox component uses React Portal for click-to-zoom
 - AnimatedSection uses IntersectionObserver for scroll animations
 - Logo: white card suits (♠ ♥ ♦ ♣) — never colored
-- **No real-money references**: No €, EUR, Dollar amounts, no Buy-In prices, no monetary values anywhere on the site. The app is presented as a chip-based tournament timer without gambling context.
+- **No real-money references in the product context**: No €, EUR, Dollar amounts, no Buy-In prices, no prize money. The app stays a chip-based tournament timer without gambling context.
+  - **Exception — developer support**: Voluntary donations (Buy Me a Coffee, optionally PayPal) are allowed, but framed as optional support **without fixed amounts** and clearly separated from the poker product. Links live in `src/lib/support.ts` (single source); UI in `SupportSection`/`SupportOptions` + the `/unterstuetzen` page.
 
 ## Commands
 - `npm run dev` — Start dev server on port 3000
-- `npm run build` — Production build (20 static pages)
+- `npm run build` — Production build (21 static pages + manifest + generated icons)
 - `git push origin main` — Auto-deploys to Vercel
 
-## Pages (20 total)
+## Pages (21 total)
 
 ### Landing Page
 - `/` — Main landing page (client-side, LanguageProvider)
+
+### Support
+- `/unterstuetzen` — Voluntary developer-support page (Buy Me a Coffee / PayPal)
 
 ### Feature Pages (5)
 - `/features/tv-modus` — TV display mode with 4 layouts, 8 screens

@@ -42,6 +42,14 @@ export default function Footer({ t }: { t: Translations }) {
                 </a>
               </li>
               <li>
+                <Link
+                  href="/unterstuetzen"
+                  className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-foreground transition-colors"
+                >
+                  <span aria-hidden="true">☕</span> {t.footer.links.support}
+                </Link>
+              </li>
+              <li>
                 <a
                   href="https://7mountainpoker.vercel.app"
                   target="_blank"

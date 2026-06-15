@@ -5,6 +5,32 @@ import Link from "next/link";
 import { useLanguage } from "./LanguageContext";
 import LocaleSwitch from "./LocaleSwitch";
 
+/** Internal routes use next/link (client nav); in-page anchors stay <a>. */
+function NavLink({
+  href,
+  className,
+  onClick,
+  children,
+}: {
+  href: string;
+  className?: string;
+  onClick?: () => void;
+  children: React.ReactNode;
+}) {
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className={className} onClick={onClick}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} className={className} onClick={onClick}>
+      {children}
+    </a>
+  );
+}
+
 export default function Navigation() {
   const { locale, setLocale, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -16,6 +42,7 @@ export default function Navigation() {
     { href: "#quick-start", label: t.nav.quickStart },
     { href: "#testimonials", label: t.nav.testimonials },
     { href: "/blog", label: t.nav.blog },
+    { href: "/unterstuetzen", label: t.nav.support },
   ];
 
   return (
@@ -33,15 +60,15 @@ export default function Navigation() {
             <span aria-hidden="true" className="transition-transform duration-300 group-hover:rotate-12">♣</span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-6">
             {navLinks.map((link) => (
-              <a
+              <NavLink
                 key={link.href}
                 href={link.href}
                 className="relative text-sm text-muted hover:text-foreground transition-colors duration-200 after:absolute after:left-0 after:bottom-[-4px] after:h-[2px] after:w-0 after:rounded-full after:bg-emerald after:transition-all after:duration-300 hover:after:w-full"
               >
                 {link.label}
-              </a>
+              </NavLink>
             ))}
 
             <LocaleSwitch locale={locale} setLocale={setLocale} />
@@ -62,7 +89,7 @@ export default function Navigation() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
-            className="md:hidden rounded-lg p-2 text-muted hover:text-foreground hover:bg-surface/60 transition-colors"
+            className="lg:hidden rounded-lg p-2 text-muted hover:text-foreground hover:bg-surface/60 transition-colors"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               {mobileOpen ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
@@ -74,18 +101,18 @@ export default function Navigation() {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="md:hidden border-t border-border/40 bg-background/95 backdrop-blur-xl animate-[fadeIn_0.2s_ease-out]"
+          className="lg:hidden border-t border-border/40 bg-background/95 backdrop-blur-xl animate-[fadeIn_0.2s_ease-out]"
         >
           <div className="px-4 py-4 space-y-1">
             {navLinks.map((link) => (
-              <a
+              <NavLink
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
                 className="block rounded-xl px-3 py-3 text-base text-muted hover:text-foreground hover:bg-surface/60 transition-colors"
               >
                 {link.label}
-              </a>
+              </NavLink>
             ))}
             <div className="flex items-center justify-between gap-2 px-3 py-3">
               <LocaleSwitch locale={locale} setLocale={setLocale} />
