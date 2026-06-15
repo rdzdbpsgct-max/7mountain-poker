@@ -10,7 +10,7 @@ const PAYPAL_PLACEHOLDER = "PAYPAL_LINK_HERE";
 
 export const SUPPORT_LINKS = {
   buyMeACoffee: "https://buymeacoffee.com/7mountain",
-  paypal: PAYPAL_PLACEHOLDER,
+  paypal: "https://www.paypal.com/pool/9q4aibU9yJ?sr=wccr",
 } as const;
 
 export type SupportProviderId = "buyMeACoffee" | "paypal";
