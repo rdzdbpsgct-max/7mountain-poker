@@ -16,7 +16,7 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #0f1923 0%, #1a2e3e 50%, #0f1923 100%)",
+          background: "linear-gradient(135deg, #0a1118 0%, #15232f 55%, #0a1118 100%)",
           fontFamily: "system-ui, sans-serif",
           position: "relative",
           overflow: "hidden",

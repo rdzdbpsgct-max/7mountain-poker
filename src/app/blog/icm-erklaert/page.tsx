@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { subpageMeta } from "@/lib/metadata";
 import IcmErklaertContent from "./content";
 
-export const metadata: Metadata = {
+export const metadata = subpageMeta({
   title: "ICM erklärt: Independent Chip Model für Poker Turniere | 7Mountain Poker",
   description:
     "Was ist ICM? Wie funktioniert das Independent Chip Model? Berechnung, Anwendung bei Deal-Verhandlungen und Bubble-Strategie — einfach erklärt mit Beispielen.",
-  alternates: { canonical: "/blog/icm-erklaert" },
-};
+  path: "/blog/icm-erklaert",
+  eyebrow: "Blog",
+});
 
 export default function IcmErklaertPage() {
   return <IcmErklaertContent />;
