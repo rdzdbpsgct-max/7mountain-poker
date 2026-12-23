@@ -1,4 +1,5 @@
 "use client";
+import { presets } from "@/lib/appRelease";
 import Link from "next/link";
 import { useLocale } from "@/hooks/useLocale";
 import SubpageHeader from "@/components/SubpageHeader";
@@ -40,10 +41,8 @@ const t = {
     cPurpleUse: "Nur bei Deep Stack Turnieren",
     h2HowMany: "Wie viele Chips pro Spieler?",
     howManyIntro:
-      "Die Chip-Verteilung hängt vom Startstack und der Blindstruktur ab. Hier drei bewährte Setups:",
-    h3SetupA: "Setup A: Turbo (5.000 Chips)",
-    h3SetupB: "Setup B: Standard (10.000 Chips)",
-    h3SetupC: "Setup C: Deep Stack (20.000 Chips)",
+      "Hier sind drei mögliche Verteilungen für die Schnellstartvorlagen der App. Die Startwerte entsprechen den Vorlagen. Farben und Stückelung kannst du an deinen Koffer anpassen.",
+    chips: "Chips",
     thSetupColor: "Farbe",
     thSetupValue: "Wert",
     thSetupCount: "Anzahl",
@@ -54,16 +53,14 @@ const t = {
     sBlack: "Schwarz",
     sBlue: "Blau",
     sTotal: "Gesamt",
-    setupBNote:
-      "Der blaue 5.000er-Chip kommt erst beim Color-Up ins Spiel — starte mit den anderen 4 Farben.",
     h2Total: "Wie viele Chips insgesamt kaufen?",
     totalIntro: "Die Formel ist einfach:",
     totalFormula: "Chips gesamt = (Spieler × Chips pro Spieler) + 20% Reserve",
     totalExample:
-      "Für 8 Spieler mit Setup B (31 Chips/Spieler): 8 × 31 = 248, plus 20% Reserve = ",
-    totalExampleStrong: "~300 Chips",
+      "Im Standard-Turnier brauchen acht Spieler je 30 Chips. Das ergibt 240 Chips am Tisch und mit 20 % Reserve insgesamt ",
+    totalExampleStrong: "288 Chips",
     totalExample2:
-      ". Ein 300er- oder 500er-Chipkoffer deckt die meisten Home Games ab.",
+      ". Prüfe vorab, ob dein Koffer von jedem Wert genug Chips enthält.",
     totalReserveLabel: "Reserve brauchst du für:",
     totalReserve:
       " Rebuys, Color-Ups (größere Chips einwechseln) und den einen Spieler, der seine Chips unter der Couch verliert.",
@@ -73,14 +70,12 @@ const t = {
     colorUpIntro2:
       ' (auch \u201EChip Race\u201C) entfernt die kleinste Chip-Denomination aus dem Spiel, wenn sie nicht mehr benötigt wird. Das hält den Tisch übersichtlich und sorgt dafür, dass Spieler nicht mit Bergen kleiner Chips hantieren.',
     h3When: "Wann color-uppen?",
-    whenText1:
-      "Faustregel: Entferne eine Chip-Farbe, wenn die ",
-    whenStrong: "Blinds mehr als 4× den Chipwert",
-    whenText2:
-      " betragen. Beispiel: Weiße 25er-Chips werden entfernt, wenn die Blinds bei 100/200 oder höher sind.",
+    whenText1: "Nimm einen Chipwert erst aus dem Spiel, wenn ",
+    whenStrong: "alle kommenden Blinds und Antes",
+    whenText2: " mit den übrigen Chips bezahlt werden können. Für 150/300 brauchst du bei einer kleinsten Stückelung von 100 noch die 25er. Die Tabelle zeigt Beispiele unter der Voraussetzung, dass auch alle späteren Beträge passen.",
     thCuColor: "Chip-Farbe",
     thCuValue: "Wert",
-    thCuBlinds: "Color-Up bei Blinds",
+    thCuBlinds: "Beispiel für Blinds",
     cuWhite: "Weiß",
     cuRed: "Rot",
     cuGreen: "Grün",
@@ -100,7 +95,7 @@ const t = {
     cuTip1: "Der ",
     cuTipLink: "7Mountain Poker Timer",
     cuTip2:
-      " kündigt Color-Ups automatisch an — per Sprache und Banner. Du definierst die Chip-Stückelung im Setup, und der Timer erinnert dich in der richtigen Pause.",
+      " erinnert dich an geplante Chipwechsel. Lege die Stückelung im Setup fest, plane die Wechsel für die Pausen und aktiviere bei Bedarf die Sprachansagen.",
     h2Quality: "Chip-Qualität: Plastik vs. Clay",
     qualityIntro: "Es gibt drei Qualitätsstufen:",
     qPlasticTitle: "Plastik",
@@ -165,10 +160,8 @@ const t = {
     cPurpleUse: "Deep stack tournaments only",
     h2HowMany: "How Many Chips per Player?",
     howManyIntro:
-      "The chip distribution depends on the starting stack and blind structure. Here are three proven setups:",
-    h3SetupA: "Setup A: Turbo (5,000 Chips)",
-    h3SetupB: "Setup B: Standard (10,000 Chips)",
-    h3SetupC: "Setup C: Deep Stack (20,000 Chips)",
+      "Here are three ways to distribute chips for the app’s Quick Start presets. The totals match the presets. Adjust colours and denominations to suit your chip set.",
+    chips: "chips",
     thSetupColor: "Color",
     thSetupValue: "Value",
     thSetupCount: "Count",
@@ -179,16 +172,14 @@ const t = {
     sBlack: "Black",
     sBlue: "Blue",
     sTotal: "Total",
-    setupBNote:
-      "The blue 5,000 chip only enters play during the color-up — start with the other 4 colors.",
     h2Total: "How Many Chips to Buy in Total?",
     totalIntro: "The formula is simple:",
     totalFormula: "Total chips = (Players × Chips per player) + 20% reserve",
     totalExample:
-      "For 8 players with Setup B (31 chips/player): 8 × 31 = 248, plus 20% reserve = ",
-    totalExampleStrong: "~300 chips",
+      "Eight players with 30 chips each in a Standard game use 240 chips at the table. With a 20% reserve you need ",
+    totalExampleStrong: "288 chips",
     totalExample2:
-      ". A 300 or 500 chip case covers most home games.",
+      ". Check that your set includes enough of each denomination.",
     totalReserveLabel: "You need the reserve for:",
     totalReserve:
       " Rebuys, color-ups (exchanging for larger chips), and that one player who loses their chips under the couch.",
@@ -198,14 +189,12 @@ const t = {
     colorUpIntro2:
       " (also called \"chip race\") removes the smallest chip denomination from play when it's no longer needed. This keeps the table tidy and prevents players from handling mountains of small chips.",
     h3When: "When to Color Up?",
-    whenText1:
-      "Rule of thumb: Remove a chip color when the ",
-    whenStrong: "blinds exceed 4x the chip value",
-    whenText2:
-      ". Example: White 25-value chips are removed when blinds reach 100/200 or higher.",
+    whenText1: "Remove a denomination only when you can pay ",
+    whenStrong: "all upcoming blinds and antes",
+    whenText2: " with the remaining chips. If your next smallest chip is 100, you still need 25s for 150/300. The examples below assume all later amounts also work.",
     thCuColor: "Chip Color",
     thCuValue: "Value",
-    thCuBlinds: "Color-Up at Blinds",
+    thCuBlinds: "Example blinds",
     cuWhite: "White",
     cuRed: "Red",
     cuGreen: "Green",
@@ -225,7 +214,7 @@ const t = {
     cuTip1: "The ",
     cuTipLink: "7Mountain Poker Timer",
     cuTip2:
-      " announces color-ups automatically — via voice and banner. You define the chip denominations in the setup, and the timer reminds you at the right break.",
+      " reminds you about scheduled colour-ups. Set your denominations, schedule chip changes during breaks and enable voice announcements if needed.",
     h2Quality: "Chip Quality: Plastic vs. Clay",
     qualityIntro: "There are three quality tiers:",
     qPlasticTitle: "Plastic",
@@ -366,165 +355,51 @@ export default function PokerChipsGuideContent() {
           </h2>
           <p className="text-muted leading-relaxed">{c.howManyIntro}</p>
 
-          <h3 className="text-xl font-bold text-foreground mt-8 mb-3">
-            {c.h3SetupA}
-          </h3>
-          <div className="rounded-xl border border-border/50 bg-surface/40 p-4">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-muted">
-                  <th className="pb-2">{c.thSetupColor}</th>
-                  <th className="pb-2">{c.thSetupValue}</th>
-                  <th className="pb-2">{c.thSetupCount}</th>
-                  <th className="pb-2">{c.thSetupSum}</th>
-                </tr>
-              </thead>
-              <tbody className="text-muted">
-                <tr>
-                  <td className="py-1">{c.sWhite}</td>
-                  <td>25</td>
-                  <td>8</td>
-                  <td>200</td>
-                </tr>
-                <tr>
-                  <td className="py-1">{c.sRed}</td>
-                  <td>100</td>
-                  <td>8</td>
-                  <td>800</td>
-                </tr>
-                <tr>
-                  <td className="py-1">{c.sGreen}</td>
-                  <td>500</td>
-                  <td>4</td>
-                  <td>2.000</td>
-                </tr>
-                <tr>
-                  <td className="py-1">{c.sBlack}</td>
-                  <td>1.000</td>
-                  <td>2</td>
-                  <td>2.000</td>
-                </tr>
-                <tr className="font-semibold text-foreground">
-                  <td className="py-1" colSpan={2}>
-                    {c.sTotal}
-                  </td>
-                  <td>22</td>
-                  <td>5.000</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h3 className="text-xl font-bold text-foreground mt-8 mb-3">
-            {c.h3SetupB}
-          </h3>
-          <div className="rounded-xl border border-border/50 bg-surface/40 p-4">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-muted">
-                  <th className="pb-2">{c.thSetupColor}</th>
-                  <th className="pb-2">{c.thSetupValue}</th>
-                  <th className="pb-2">{c.thSetupCount}</th>
-                  <th className="pb-2">{c.thSetupSum}</th>
-                </tr>
-              </thead>
-              <tbody className="text-muted">
-                <tr>
-                  <td className="py-1">{c.sWhite}</td>
-                  <td>25</td>
-                  <td>10</td>
-                  <td>250</td>
-                </tr>
-                <tr>
-                  <td className="py-1">{c.sRed}</td>
-                  <td>100</td>
-                  <td>10</td>
-                  <td>1.000</td>
-                </tr>
-                <tr>
-                  <td className="py-1">{c.sGreen}</td>
-                  <td>500</td>
-                  <td>6</td>
-                  <td>3.000</td>
-                </tr>
-                <tr>
-                  <td className="py-1">{c.sBlack}</td>
-                  <td>1.000</td>
-                  <td>4</td>
-                  <td>4.000</td>
-                </tr>
-                <tr>
-                  <td className="py-1">{c.sBlue}</td>
-                  <td>5.000</td>
-                  <td>1</td>
-                  <td>5.000</td>
-                </tr>
-                <tr className="font-semibold text-foreground">
-                  <td className="py-1" colSpan={2}>
-                    {c.sTotal}
-                  </td>
-                  <td>31</td>
-                  <td>13.250</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="text-sm text-muted mt-2">{c.setupBNote}</p>
-
-          <h3 className="text-xl font-bold text-foreground mt-8 mb-3">
-            {c.h3SetupC}
-          </h3>
-          <div className="rounded-xl border border-border/50 bg-surface/40 p-4">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left text-muted">
-                  <th className="pb-2">{c.thSetupColor}</th>
-                  <th className="pb-2">{c.thSetupValue}</th>
-                  <th className="pb-2">{c.thSetupCount}</th>
-                  <th className="pb-2">{c.thSetupSum}</th>
-                </tr>
-              </thead>
-              <tbody className="text-muted">
-                <tr>
-                  <td className="py-1">{c.sWhite}</td>
-                  <td>25</td>
-                  <td>12</td>
-                  <td>300</td>
-                </tr>
-                <tr>
-                  <td className="py-1">{c.sRed}</td>
-                  <td>100</td>
-                  <td>12</td>
-                  <td>1.200</td>
-                </tr>
-                <tr>
-                  <td className="py-1">{c.sGreen}</td>
-                  <td>500</td>
-                  <td>8</td>
-                  <td>4.000</td>
-                </tr>
-                <tr>
-                  <td className="py-1">{c.sBlack}</td>
-                  <td>1.000</td>
-                  <td>6</td>
-                  <td>6.000</td>
-                </tr>
-                <tr>
-                  <td className="py-1">{c.sBlue}</td>
-                  <td>5.000</td>
-                  <td>2</td>
-                  <td>10.000</td>
-                </tr>
-                <tr className="font-semibold text-foreground">
-                  <td className="py-1" colSpan={2}>
-                    {c.sTotal}
-                  </td>
-                  <td>40</td>
-                  <td>21.500</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          {presets.map(({ name, chips }) => {
+            const rows = [
+              { colour: c.sWhite, value: 25, count: 8 },
+              { colour: c.sRed, value: 100, count: 8 },
+              { colour: c.sGreen, value: 500, count: 6 },
+              { colour: c.sBlack, value: 1000, count: 6 },
+              { colour: c.sBlue, value: 5000, count: (chips - 10000) / 5000 },
+            ].filter((row) => row.count > 0);
+            return (
+              <section key={name}>
+                <h3 className="text-xl font-bold text-foreground mb-3">
+                  {name} · {chips.toLocaleString(locale)} {c.chips}
+                </h3>
+                <div className="rounded-xl border border-border/50 bg-surface/40 p-4">
+                  <table className="w-full text-sm tabular-nums">
+                    <thead>
+                      <tr className="text-left text-muted">
+                        <th className="pb-2">{c.thSetupColor}</th>
+                        <th className="pb-2">{c.thSetupValue}</th>
+                        <th className="pb-2">{c.thSetupCount}</th>
+                        <th className="pb-2">{c.thSetupSum}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-muted">
+                      {rows.map(({ colour, count, value }) => (
+                        <tr key={value}>
+                          <td className="py-1">{colour}</td>
+                          <td>{value.toLocaleString(locale)}</td>
+                          <td>{count}</td>
+                          <td>{(count * value).toLocaleString(locale)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                    <tfoot className="border-t border-border font-semibold text-foreground">
+                      <tr>
+                        <th className="py-1 text-left" colSpan={2}>{c.sTotal}</th>
+                        <td>{rows.reduce((sum, row) => sum + row.count, 0)}</td>
+                        <td>{rows.reduce((sum, row) => sum + row.count * row.value, 0).toLocaleString(locale)}</td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </section>
+            );
+          })}
 
           <h2 className="text-2xl font-bold text-foreground mt-12 mb-4">
             {c.h2Total}
@@ -579,17 +454,17 @@ export default function PokerChipsGuideContent() {
                 <tr className="border-b border-border/20">
                   <td className="py-1">{c.cuWhite}</td>
                   <td>25</td>
-                  <td>100/200</td>
+                  <td>200/400</td>
                 </tr>
                 <tr className="border-b border-border/20">
                   <td className="py-1">{c.cuRed}</td>
                   <td>100</td>
-                  <td>500/1.000</td>
+                  <td>500/{(1000).toLocaleString(locale)}</td>
                 </tr>
                 <tr>
                   <td className="py-1">{c.cuGreen}</td>
                   <td>500</td>
-                  <td>2.000/4.000</td>
+                  <td>{(2000).toLocaleString(locale)}/{(4000).toLocaleString(locale)}</td>
                 </tr>
               </tbody>
             </table>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { presets } from "@/lib/appRelease";
 import { useState } from "react";
 import { useLocale } from "@/hooks/useLocale";
 import { highlights, shots } from "@/lib/features";
@@ -20,12 +21,6 @@ const scenes = [
   { icon: "users", shot: "watch", detail: 2 },
 ] as const;
 const guides = ["poker-turnier-planen", "poker-chips-guide", "poker-liga-organisieren"];
-const presets = [
-  { name: "Turbo", duration: "1 h 33", minutes: 6, chips: 10000 },
-  { name: "Standard", duration: "3 h 18", minutes: 12, chips: 20000 },
-  { name: "Deep Stack", duration: "7 h 20", minutes: 20, chips: 40000 },
-];
-
 function Gallery({ locale }: { locale: Locale }) {
   const [index, select] = useState(0);
   const t = getTranslations(locale);

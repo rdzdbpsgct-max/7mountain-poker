@@ -1,3 +1,4 @@
+import { SUPPORT_LINKS } from "@/lib/support";
 import Navigation from "@/components/Navigation";
 import Link from "next/link";
 
@@ -118,23 +119,24 @@ export default function DatenschutzPage() {
 
           <h3 className="text-base font-semibold text-foreground/90 mt-6 mb-2">3.5 Externe Spenden-/Zahlungsdienste</h3>
           <p>
-            Auf der Seite <em>Unterstützen</em> sowie im Footer befinden sich freiwillige
-            Spenden-Links zu externen Diensten (<strong>Buy Me a Coffee</strong>, ggf.{" "}
-            <strong>PayPal</strong>). Diese Inhalte sind <strong>nicht eingebettet</strong> —
-            es handelt sich um einfache Weiterleitungs-Links. Erst wenn Sie einen solchen Link
-            anklicken, gelangen Sie auf die Website des jeweiligen Anbieters, der dann
-            eigenverantwortlich Daten verarbeitet. Auf dieser Website selbst werden durch die
-            Links keine Cookies gesetzt und keine Daten an die Anbieter übertragen.
+            Auf der Startseite und unter <em>Unterstützen</em> finden Sie externe Links
+            für freiwillige Beiträge. Die Zahlungsdienste sind nicht eingebettet.
+            Erst wenn Sie einen Link öffnen, gelangen Sie zur Website des Anbieters.
+            Dort verarbeitet er Daten in eigener Verantwortung.
           </p>
           <p className="mt-2">
-            Für die Verarbeitung auf den Zielseiten gelten ausschließlich deren
-            Datenschutzbestimmungen:{" "}
-            <a href="https://www.buymeacoffee.com/privacy-policy" target="_blank" rel="noopener" className="text-emerald hover:underline">
+            Bitte beachten Sie die Datenschutzhinweise von{" "}
+            <a href="https://buymeacoffee.com/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-emerald hover:underline">
               Buy Me a Coffee
-            </a>{" "}·{" "}
-            <a href="https://www.paypal.com/de/legalhub/privacy-full" target="_blank" rel="noopener" className="text-emerald hover:underline">
-              PayPal
-            </a>. Beide Anbieter können Daten in die USA übermitteln. Spenden erfolgen
+            </a>
+            {SUPPORT_LINKS.paypal && (
+              <>
+                {" "}und{" "}
+                <a href="https://www.paypal.com/de/legalhub/privacy-full" target="_blank" rel="noopener noreferrer" className="text-emerald hover:underline">
+                  PayPal
+                </a>
+              </>
+            )}. Dabei können Daten in die USA übermittelt werden. Beiträge erfolgen
             freiwillig und ohne Gegenleistung.
           </p>
         </Section>

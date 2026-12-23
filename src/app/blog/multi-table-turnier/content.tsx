@@ -26,7 +26,7 @@ const t = {
     idealSizeMid: " für Home Games liegt bei ",
     idealSizeStrong2: "7–9 Spielern",
     idealSizePost:
-      ". Weniger als 5 pro Tisch macht keinen Spaß, mehr als 9 wird unpraktisch.",
+      ". Die Tabelle zeigt Beispiele. Unter „Spieler“ kannst du 20, 48 oder 96 Plätze wählen. Ohne eigenen Sitzplan legt die App ab 21 Personen automatisch Tische mit acht Plätzen an.",
     step1Title: "Schritt 1: Tischverteilung",
     step1TextPre: "Die Verteilung der Spieler auf Tische sollte ",
     step1TextStrong: "zufällig und gleichmäßig",
@@ -53,7 +53,7 @@ const t = {
     step2WhoPre: "",
     step2WhoStrong: "Wer wird verschoben?",
     step2WhoPost:
-      " Der Spieler auf dem höchsten besetzten Sitz am großen Tisch wird zum niedrigsten freien Sitz am kleinen Tisch gesetzt.",
+      " Die App verschiebt den Spieler vom höchsten belegten, ungesperrten Sitz am großen Tisch auf den niedrigsten verfügbaren Sitz am kleinen Tisch.",
     exampleTitle: "Beispiel:",
     exampleLines: [
       { text: "Tisch 1: 7 Spieler", highlight: false },
@@ -73,7 +73,7 @@ const t = {
     step3Text2Pre: "",
     step3Text2Strong: "Schwelle:",
     step3Text2Post:
-      " Löse einen Tisch auf, wenn er weniger als 4–5 Spieler hat (oder wenn die Gesamtzahl an Spielern an einem einzigen Tisch Platz findet).",
+      " Standardmäßig prüft die App bei drei oder weniger Verbliebenen, ob alle an andere Tische passen. Gesperrte belegte Plätze verhindern die Auflösung.",
     step3Steps: [
       "Tisch wird als \u201eaufgel\u00f6st\u201c markiert",
       "Verbleibende Spieler werden Round-Robin auf aktive Tische verteilt",
@@ -98,12 +98,12 @@ const t = {
     ftTvLink: "TV-Modus",
     ftAnnounce: "Ankündigung",
     ftAnnounceText:
-      ' — \u201EWillkommen am Final Table!\u201C Die Sprachansage von 7Mountain Poker macht das automatisch.',
+      ' — \u201EWillkommen am Final Table!\u201C Die Sprachansage von 7Mountain Poker übernimmt die Begrüßung bei aktiven Ansagen.',
     ftPhoto: "Foto",
     ftPhotoText: " — Final-Table-Foto für die Nachwelt.",
     specialTitle: "Sonderregeln für Multi-Table",
     hfhTitle: "Hand-for-Hand an der Bubble",
-    hfhPre: "Wenn ein Spieler vor dem Geld, wird ",
+    hfhPre: "Fehlt noch ein Ausscheiden bis zu den bezahlten Plätzen, wird ",
     hfhStrong: "Hand-for-Hand",
     hfhPost:
       ' gespielt: Alle Tische spielen gleichzeitig eine Hand, dann wird pausiert, bis alle Tische fertig sind. So kann niemand die Bubble \u201Eaussitzen\u201C und hoffen, dass ein anderer Tisch zuerst jemanden eliminiert.',
@@ -120,7 +120,7 @@ const t = {
     equipItems: [
       { label: "2+ Tische", text: " — Klapptische, Pokertische oder große Esstische." },
       { label: "2 Kartendecks pro Tisch", text: " — Eins im Spiel, eins wird gemischt." },
-      { label: "Dealer-Button pro Tisch", text: " — 7Mountain Poker trackt den Dealer automatisch pro Tisch." },
+      { label: "Dealer-Button pro Tisch", text: " — Gib den Button nach jeder Hand weiter. Prüfe bei einem Platzwechsel Button und Blinds." },
       { label: "Tischnummern", text: " — Einfache Schilder (Tisch 1, Tisch 2) reichen aus." },
     ],
     equipTimerLabel: "Timer sichtbar für alle",
@@ -132,12 +132,12 @@ const t = {
       "Bei einem einzelnen Tisch kann man alles im Kopf behalten. Bei mehreren Tischen wird es ohne Tool schnell chaotisch. 7Mountain Poker unterstützt Multi-Table nativ:",
     digitalItems: [
       "Automatische Spielerverteilung (Round-Robin)",
-      "Auto-Balancing bei Elimination (max ±1 Differenz)",
+      "Tischausgleich nach dem Ausscheiden, automatisch oder nach Prüfung",
       "Tischauflösung mit automatischer Umverteilung",
       "Final-Table-Erkennung und Zusammenlegung",
       "Sprachansagen bei Tischwechsel und Auflösung",
       "Move-Log mit Quell-/Zieltisch und Sitzplatz",
-      "Seat-Level-Tracking (kein Spieler geht verloren)",
+      "Sitzplan mit gesperrten Plätzen",
     ],
     checklistTitle: "Ablauf-Checkliste",
     checklistItems: [
@@ -145,9 +145,9 @@ const t = {
       "Kartendecks und Dealer-Buttons verteilen",
       "Spieler im Timer eintragen",
       "Multi-Table-Modus aktivieren (Tischanzahl, Sitze)",
-      '\u201EVerteilen\u201C drücken \u2192 Spieler werden zugewiesen',
+      "„Spieler verteilen“ wählen und den Sitzplan prüfen",
       "Tischnummern aushängen",
-      "Timer starten — Balancing + Auflösung laufen automatisch",
+      "Vor dem Start Tischausgleich und Schwelle zur Tischauflösung prüfen",
       "Bei Tischwechsel: Spieler informieren (Sprachansage)",
       "Final Table: Pause, Foto, weiter geht\u2019s!",
     ],
@@ -178,7 +178,7 @@ const t = {
     idealSizeMid: " for home games is ",
     idealSizeStrong2: "7–9 players",
     idealSizePost:
-      ". Fewer than 5 per table is no fun, more than 9 becomes impractical.",
+      ". The table shows sample arrangements. Under Players you can choose 20, 48 or 96 seats. With 21 or more players and no seating plan, the app creates eight-seat tables.",
     step1Title: "Step 1: Table Distribution",
     step1TextPre: "Player distribution across tables should be ",
     step1TextStrong: "random and even",
@@ -205,7 +205,7 @@ const t = {
     step2WhoPre: "",
     step2WhoStrong: "Who gets moved?",
     step2WhoPost:
-      " The player in the highest occupied seat at the larger table moves to the lowest open seat at the smaller table.",
+      " The player in the highest occupied, unlocked seat at the larger table moves to the lowest available seat at the smaller table.",
     exampleTitle: "Example:",
     exampleLines: [
       { text: "Table 1: 7 players", highlight: false },
@@ -225,7 +225,7 @@ const t = {
     step3Text2Pre: "",
     step3Text2Strong: "Threshold:",
     step3Text2Post:
-      " Dissolve a table when it has fewer than 4–5 players (or when the total number of players fits at a single table).",
+      " By default the app checks tables with three or fewer players for enough space elsewhere. A locked occupied seat prevents the table from closing.",
     step3Steps: [
       "Table is marked as \u201cdissolved\u201d",
       "Remaining players are distributed round-robin to active tables",
@@ -271,7 +271,7 @@ const t = {
     equipItems: [
       { label: "2+ tables", text: " — Folding tables, poker tables, or large dining tables." },
       { label: "2 card decks per table", text: " — One in play, one being shuffled." },
-      { label: "Dealer button per table", text: " — 7Mountain Poker tracks the dealer automatically per table." },
+      { label: "Dealer button per table", text: " — Move the button after each hand. Check the button and blinds after seat changes." },
       { label: "Table numbers", text: " — Simple signs (Table 1, Table 2) are enough." },
     ],
     equipTimerLabel: "Timer visible for all",
@@ -283,12 +283,12 @@ const t = {
       "With a single table you can keep track of everything in your head. With multiple tables, it quickly gets chaotic without a tool. 7Mountain Poker supports multi-table natively:",
     digitalItems: [
       "Automatic player distribution (round-robin)",
-      "Auto-balancing on elimination (max \u00b11 difference)",
+      "Automatic or reviewed table balancing after eliminations",
       "Table dissolution with automatic redistribution",
       "Final table detection and merging",
       "Voice announcements for table changes and dissolution",
       "Move log with source/destination table and seat",
-      "Seat-level tracking (no player gets lost)",
+      "Seat map with locked seats",
     ],
     checklistTitle: "Step-by-Step Checklist",
     checklistItems: [
@@ -296,9 +296,9 @@ const t = {
       "Distribute card decks and dealer buttons",
       "Enter players in the timer",
       "Activate multi-table mode (table count, seats)",
-      "Press \u201cDistribute\u201d → players get assigned",
+      "Select Distribute Players and review the seating plan",
       "Post table numbers",
-      "Start the timer — balancing + dissolution run automatically",
+      "Review balancing and the table closure threshold before starting",
       "On table changes: inform players (voice announcement)",
       "Final table: break, photo, let\u2019s go!",
     ],

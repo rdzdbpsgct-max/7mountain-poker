@@ -1,9 +1,7 @@
 /** Freiwillige Unterstützung über externe Anbieter. */
-const PAYPAL_PLACEHOLDER = "PAYPAL_LINK_HERE";
-
 export const SUPPORT_LINKS = {
   buyMeACoffee: "https://buymeacoffee.com/7mountain",
-  paypal: "https://www.paypal.com/pool/9q4aibU9yJ?sr=wccr",
+  paypal: "", // Pool beendet. Erst wieder mit geprüftem Link aktivieren.
 } as const;
 
 export type SupportProviderId = "buyMeACoffee" | "paypal";
@@ -32,10 +30,4 @@ const ALL_PROVIDERS: SupportProvider[] = [
   },
 ];
 
-const isLive = (url: string) =>
-  Boolean(url) && url !== PAYPAL_PLACEHOLDER && !url.includes("_HERE");
-
-/** Nur Anbieter mit echtem (nicht-Platzhalter) Link werden angezeigt. */
-export const supportProviders: SupportProvider[] = ALL_PROVIDERS.filter((p) =>
-  isLive(p.url),
-);
+export const supportProviders = ALL_PROVIDERS.filter(({ url }) => url.length > 0);

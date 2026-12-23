@@ -37,11 +37,11 @@ const articles: Record<"de" | "en", Article[]> = {
     },
     {
       slug: "poker-timer-vergleich",
-      title: "Poker Timer App Vergleich 2026: Die besten kostenlosen Timer",
+      title: "Poker-Timer im Vergleich für Browser, Android und iPhone",
       excerpt:
-        "Wir vergleichen die beliebtesten Poker-Timer-Apps: Features, Funktionsumfang, Offline-Fähigkeit und Benutzerfreundlichkeit.",
-      date: "22. März 2026",
-      readTime: "10 Min",
+        "So unterscheiden sich 7Mountain Poker, Blinds Are Up! und Poker Timer Pro bei Einrichtung, TV-Anzeige und Auswertung.",
+      date: "Dezember 2026",
+      readTime: "3 Min",
       tags: ["Vergleich", "Apps", "Tools"],
     },
     {
@@ -75,7 +75,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "multi-table-turnier",
       title: "Multi-Table Turniere im Home Game: So funktioniert's",
       excerpt:
-        "Ab 12 Spielern brauchst du mehrere Tische. Verteilung, Balancing, Tischauflösung und Final Table — der komplette Guide.",
+        "Plane Sitzplätze für bis zu 96 Personen, gleiche Tische aus und organisiere den Final Table.",
       date: "22. März 2026",
       readTime: "12 Min",
       tags: ["Multi-Table", "Organisation", "Fortgeschritten"],
@@ -102,11 +102,11 @@ const articles: Record<"de" | "en", Article[]> = {
     },
     {
       slug: "poker-timer-vergleich",
-      title: "Poker Timer App Comparison 2026: The Best Free Timers",
+      title: "Poker timers compared for browsers, Android and iPhone",
       excerpt:
-        "We compare the most popular poker timer apps: features, functionality, offline capability, and usability.",
-      date: "March 22, 2026",
-      readTime: "10 min",
+        "Compare setup, TV displays and results in 7Mountain Poker, Blinds Are Up! and Poker Timer Pro.",
+      date: "December 2026",
+      readTime: "3 min",
       tags: ["Comparison", "Apps", "Tools"],
     },
     {
@@ -140,7 +140,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "multi-table-turnier",
       title: "Multi-Table Home Game Tournaments: How It Works",
       excerpt:
-        "With 12+ players you need multiple tables. Distribution, balancing, table dissolution, and final table — the complete guide.",
+        "Plan seating for up to 96 players, balance tables and organise the final table.",
       date: "March 22, 2026",
       readTime: "12 min",
       tags: ["Multi-Table", "Organization", "Advanced"],

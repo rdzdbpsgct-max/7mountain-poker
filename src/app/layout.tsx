@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { appVersion } from "@/lib/appRelease";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
@@ -92,6 +93,7 @@ export default function RootLayout({
       description:
         "Professional poker tournament timer with blind structure generator, player management, TV mode, remote control, leagues, ICM calculator and more. Free and no signup required.",
       url: "https://7mountainpoker.vercel.app/",
+      softwareVersion: appVersion,
       applicationCategory: "GameApplication",
       operatingSystem: "Any",
       offers: {
@@ -103,8 +105,8 @@ export default function RootLayout({
         "Tournament Timer",
         "Shared spectator link for up to eight devices",
         "Progressive KO and player profiles",
-        "Blind Structure Generator with Drag & Drop",
-        "Player Management with Search & Duplicate Detection",
+        "Blind structure generator with three speeds or a target duration",
+        "Player management for up to 96 seats, waiting list and table balancing",
         "TV Mode with four layouts and up to ten views",
         "Multi-Controller Smartphone Remote",
         "Voice Announcements (DE + EN) + Custom Audio",
@@ -115,8 +117,8 @@ export default function RootLayout({
         "Rebuy, Add-On, Bounty & Re-Entry",
         "Call the Clock (Shot Clock)",
         "League exports (CSV, PDF)",
-        "PWA & Offline Support",
-        "Setup Wizard & Guided Tour",
+        "Offline clock and local TV display after setup",
+        "Setup wizard, guided tour and searchable help in German and English",
       ],
       author: {
         "@type": "Organization",

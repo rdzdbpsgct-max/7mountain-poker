@@ -86,7 +86,7 @@ const t = {
     anteBBA: (
       <>
         <strong className="text-foreground">Big Blind Ante (BBA)</strong>: Der BB-Spieler zahlt die
-        Ante für den gesamten Tisch. WSOP-Standard seit 2018. Schneller und einfacher.
+        Ante für den gesamten Tisch. Die App setzt dafür den Wert des Big Blinds ein.
       </>
     ),
     h2_breaks: "Pausen richtig planen",
@@ -104,13 +104,13 @@ const t = {
         <Link href="/features/blindstruktur" className="text-emerald hover:underline">
           Blindstruktur-Generator
         </Link>{" "}
-        von 7Mountain Poker berechnet die optimale Struktur basierend auf deiner Spieleranzahl,
-        gewünschter Dauer und Chipstückelung. Du kannst auch eine Endzeit angeben — die Struktur wird
-        passend generiert.
+        von 7Mountain Poker berücksichtigt Startchips und bei aktiver Chipverwaltung die Stückelung.
+        Wähle unter „Nach Endzeit“ eine Zieldauer von 60 bis 480 Minuten. Prüfe die geschätzte
+        Dauer und die Pausen, bevor du den Vorschlag übernimmst.
       </>
     ),
     ctaTitle: "Blindstruktur generieren",
-    ctaSub: "3 Geschwindigkeiten, chip-aware Rundung, automatische Pausen.",
+    ctaSub: "Drei Geschwindigkeiten, passende Chipwerte und geplante Pausen.",
     ctaButton: "Generator öffnen",
     prevArticle: "Vorheriger Artikel",
     nextArticle: "Nächster Artikel",
@@ -196,7 +196,7 @@ const t = {
     anteBBA: (
       <>
         <strong className="text-foreground">Big Blind Ante (BBA)</strong>: The BB player posts the
-        ante for the entire table. WSOP standard since 2018. Faster and simpler.
+        ante for the entire table. The app sets it equal to the big blind.
       </>
     ),
     h2_breaks: "Planning Breaks Properly",
@@ -214,9 +214,9 @@ const t = {
         <Link href="/features/blindstruktur" className="text-emerald hover:underline">
           blind structure generator
         </Link>{" "}
-        from 7Mountain Poker calculates the optimal structure based on your player count, desired
-        duration, and chip denominations. You can also specify an end time — the structure will be
-        generated accordingly.
+        in 7Mountain Poker uses your starting stack and, with chip management enabled, your
+        denominations. Select By End Time to set a target duration of 60 to 480 minutes.
+        Review the estimated duration and breaks before applying the schedule.
       </>
     ),
     ctaTitle: "Generate Blind Structure",
@@ -342,7 +342,7 @@ export default function PerfekteBlindstrukturContent() {
                 <tr>
                   <td className="py-1">8</td>
                   <td>500</td>
-                  <td>1.000</td>
+                  <td>{(1000).toLocaleString(locale)}</td>
                   <td>6 min</td>
                 </tr>
               </tbody>

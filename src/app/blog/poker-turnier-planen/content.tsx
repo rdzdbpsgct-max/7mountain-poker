@@ -121,8 +121,8 @@ const t = {
         <Link href="https://7mountainpoker.vercel.app" className="text-emerald hover:underline">
           Poker-Timer
         </Link>{" "}
-        läuft alles automatisch: Blind-Erhöhungen, Pausen-Timer, Sprachansagen für Level-Wechsel und
-        Eliminierungen. Du kannst dich aufs Spielen konzentrieren statt auf die Organisation.
+        kannst du Blinds und Pausen automatisch wechseln lassen. Prüfe unter „Timer & Spielfluss“
+        die Option „Automatisch weiter“. Ansagen schaltest du unter „Audio & Ansagen“ ein.
       </>
     ),
     p7b: (
@@ -131,7 +131,7 @@ const t = {
         <Link href="/features/fernbedienung" className="text-emerald hover:underline">
           Smartphone-Fernbedienung
         </Link>{" "}
-        steuerst du alles vom Platz aus — Play/Pause, nächstes Level, Spieler eliminieren.
+        pausierst du die Uhr, wechselst das Level und erfasst ausgeschiedene Spieler. Das letzte Ausscheiden bestätigst du am Hauptgerät.
       </>
     ),
     h2_8: "8. Liga aufbauen",
@@ -146,7 +146,7 @@ const t = {
       </>
     ),
     ctaTitle: "Bereit für dein Turnier?",
-    ctaSub: "Starte in 30 Sekunden — ohne Anmeldung, kostenlos.",
+    ctaSub: "Probiere den Schnellstart mit acht Platzhaltern aus.",
     ctaButton: "Jetzt Turnier starten",
     allArticles: "Alle Artikel",
     nextArticle: "Nächster Artikel",
@@ -265,8 +265,8 @@ const t = {
         <Link href="https://7mountainpoker.vercel.app" className="text-emerald hover:underline">
           poker timer
         </Link>{" "}
-        everything runs automatically: blind increases, break timers, voice announcements for level
-        changes and eliminations. You can focus on playing instead of organizing.
+        you can advance levels and breaks automatically. Check the auto-advance option in game
+        settings and enable voice prompts under Audio & Announcements.
       </>
     ),
     p7b: (
@@ -275,7 +275,7 @@ const t = {
         <Link href="/features/fernbedienung" className="text-emerald hover:underline">
           smartphone remote control
         </Link>{" "}
-        you control everything from your seat — play/pause, next level, eliminate players.
+        you can pause the clock, advance levels and record eliminations. Confirm the final elimination on the host.
       </>
     ),
     h2_8: "8. Build a League",
@@ -290,7 +290,7 @@ const t = {
       </>
     ),
     ctaTitle: "Ready for your tournament?",
-    ctaSub: "Start in 30 seconds — no sign-up, free.",
+    ctaSub: "Try Quick Start with eight placeholder players.",
     ctaButton: "Start tournament now",
     allArticles: "All articles",
     nextArticle: "Next article",
@@ -388,7 +388,7 @@ export default function PokerTurnierPlanenContent() {
                 </tr>
                 <tr>
                   <td className="py-1">{c.chipBlack}</td>
-                  <td>1.000</td>
+                  <td>{(1000).toLocaleString(locale)}</td>
                   <td>2 {c.pieces}</td>
                 </tr>
               </tbody>

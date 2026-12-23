@@ -4,7 +4,7 @@ import FeaturePage from "@/components/FeaturePage";
 export const metadata = subpageMeta({
   title: "Poker Blindstruktur Generator | 7Mountain Poker",
   description:
-    "Generiere die perfekte Blindstruktur in 3 Geschwindigkeiten. Chip-aware Rundung, Ante-Berechnung, Endzeit-Planung. Kostenlos und ohne Anmeldung.",
+    "Plane Blinds und Pausen mit drei Geschwindigkeiten oder einer Zieldauer von 60 bis 480 Minuten. Passe kommende Blinds und Antes im Spiel an.",
   path: "/features/blindstruktur",
   eyebrow: "Feature",
 });

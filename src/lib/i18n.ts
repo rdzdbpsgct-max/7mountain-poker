@@ -1,3 +1,5 @@
+import { appVersion } from "./appRelease";
+
 export type Locale = "de" | "en";
 
 const de = {
@@ -44,7 +46,7 @@ const de = {
     [
       "Liga & Statistik",
       "Wer liegt in der Liga vorn?",
-      "Verfolge die Punkte über alle Spieltage. Vergleiche zwei Saisons im Spielerprofil oder sieh im direkten Duell nach, wer öfter vorne lag.",
+      "Verfolge die Punkte über alle Spieltage. Vergleiche zwei Saisons im Spielerprofil. Unter „Statistiken“ kannst du doppelte Profile zusammenführen. Die Originalergebnisse bleiben erhalten.",
     ],
     [
       "Zuschauerlink",
@@ -54,12 +56,12 @@ const de = {
   ],
 
   tools: "Am Spieltisch",
-  latest: "Neu in Version 7.24",
-  now: "Führe doppelte Spielerprofile zusammen, ohne alte Ergebnisse zu überschreiben. Über einen gemeinsamen Link können bis zu acht Gäste die Turnieruhr live verfolgen.",
+  latest: `Neu in Version ${appVersion}`,
+  now: "Die App speichert deine Toneinstellungen sofort. Rückgängig und Wiederholen funktionieren jetzt auch auf QWERTZ-Tastaturen. Fehlen Daten für alle gewählten TV-Ansichten, erscheint der Blindplan. Die überarbeitete Hilfe erklärt die Schritte auf Deutsch und Englisch.",
   questions: [
     [
       "Wie organisiere ich mehrere Tische?",
-      "Im Schnellstart sind bis zu 48 Spieler möglich, im Spielerbereich kannst du bis zu 96 freischalten. Verteile die Plätze, gleiche Tische aus und führe die letzten Spieler am Final Table zusammen. Mit Hand für Hand synchronisierst du die Tische kurz vor der Bubble.",
+      "Der Schnellstart unterstützt bis zu 48 Personen. Unter „Spieler“ kannst du 20, 48 oder 96 Plätze wählen. Ohne eigenen Sitzplan legt die App ab 21 Personen automatisch Achtertische an. Den Tischausgleich kannst du automatisch ausführen lassen oder vorher prüfen.",
     ],
     [
       "Kann ich Fehler im laufenden Turnier korrigieren?",
@@ -71,15 +73,23 @@ const de = {
     ],
     [
       "Welche Spielvarianten gibt es?",
-      "Aktiviere Rebuy, Add-on, Re-Entry oder Bounty in der Einrichtung. Wähle zwischen festem Kopfgeld, Progressive KO und Mystery Bounty. Bei einem All-in mit unterschiedlichen Stacks hilft der Side-Pot-Rechner.",
+      "Du kannst Rebuys und Add-ons erlauben. Für einen Wiedereinstieg aktiviere Re-Entry und öffne die Nachmeldung. Als Kopfgeld stehen ein fester Betrag, Progressive KO und Mystery Bounty zur Wahl. Bei All-ins mit unterschiedlichen Stacks hilft der Side-Pot-Rechner.",
     ],
     [
       "Kann ich ein Turnier fortsetzen?",
-      "Öffne die App im selben Browserprofil und wähle „Fortsetzen“. Die Uhr wartet auf dein Startsignal. Du kannst auch eine Vorlage speichern oder sie per 7MPX-Link weitergeben.",
+      "Öffne dieselbe App-Adresse im selben Browserprofil und wähle „Fortsetzen“. Die Uhr wartet auf dein Startsignal. Beim Gerätewechsel brauchst du eine Datensicherung mit dem laufenden Spielstand.",
     ],
     [
       "Was funktioniert ohne Internet?",
-      "Öffne die App vor dem Spiel einmal online. Timer und lokale TV-Anzeige laufen danach offline. Lade für Ansagen vorab das Sprachpaket unter „Datensicherung“. Für die Kopplung mit Handy oder einem anderen Gerät brauchst du Internet.",
+      "Lade die App online vollständig. Öffne „Datensicherung“, lade bei Bedarf das Sprachpaket und wähle „Lokalen Betrieb prüfen“. Timer und zweites TV-Fenster laufen nach der Einrichtung offline. Für Handy-Kopplung und Zuschauerlink brauchst du Internet.",
+    ],
+    [
+      "Wie stelle ich Ansagen und Countdown ein?",
+      "Öffne im Spiel über das Zahnrad „Audio & Ansagen“. Dort regelst du Sprache, Effekte, Countdown und Hinweise getrennt. Eigene Töne ordnest du im letzten Einrichtungsschritt unter „Eigene Audio-Dateien“ zu.",
+    ],
+    [
+      "Wo finde ich die Anleitung?",
+      "Öffne „Hilfe & Anleitung“ über das Fragezeichen oder unter „Weitere Funktionen“ (⋯). Anleitung und FAQ haben jeweils eine eigene Suche. Über dasselbe Menü in der Einrichtung kannst du die App installieren.",
     ],
     [
       "Wie sichere ich die Ergebnisse?",
@@ -88,10 +98,10 @@ const de = {
   ],
   knockout: "Progressive KO",
   knockoutInfo:
-    "Bei jedem K. o. wird das Kopfgeld geteilt. Einen Teil bekommst du sofort, der Rest erhöht dein eigenes Kopfgeld. Wer das Turnier gewinnt, behält auch das eigene Kopfgeld.",
+    "Für einen Knockout erhältst du sofort die Hälfte des aktuellen Kopfgelds. Bei ungeraden Beträgen wird dein Anteil auf den nächsten Cent aufgerundet. Der Rest erhöht dein Kopfgeld. Bei einem Sieg oder einem Deal behältst du dein eigenes Kopfgeld.",
   start: "Wie lange wollt ihr spielen?",
   instructions:
-    "Öffne die App und überspringe bei Bedarf den Assistenten. Wähle unter „Schnellstart“ neben der Vorlage „Direkt starten“, stelle die Spielerzahl ein und tippe auf „Los!“.",
+    "Tippe im Schnellstart neben der Vorlage auf „Direkt starten“, wähle die Spielerzahl und dann „Los!“. So spielst du mit Platzhaltern ohne Ligawertung. Für eure Namen und Liga tippe auf den Vorlagennamen.",
   speed: "Dauer ca.",
   level: "Min. pro Level",
   stack: "Startchips",
@@ -145,7 +155,7 @@ const en: typeof de = {
     [
       "Leagues & stats",
       "Who’s catching up?",
-      "Follow the points race across game days. Compare two seasons in a player profile or see who came out ahead more often in a head-to-head matchup.",
+      "Follow the points race across game days. Compare two seasons in a player profile. In Statistics you can merge duplicate profiles while preserving the original results.",
     ],
     [
       "Spectator link",
@@ -155,12 +165,12 @@ const en: typeof de = {
   ],
 
   tools: "At the table",
-  latest: "New in version 7.24",
-  now: "Merge duplicate player profiles without overwriting original results. Up to eight guests can follow the live clock with one shared link.",
+  latest: `New in version ${appVersion}`,
+  now: "The app saves your audio settings immediately. Undo and redo now work on QWERTZ keyboards too. If none of your selected TV screens have data, the blind schedule appears. The updated guide walks you through the app in English and German.",
   questions: [
     [
       "How do I run multiple tables?",
-      "Quick start supports up to 48 players. Enable up to 96 in the player settings. Assign seats, balance tables and bring the remaining players to the final table. Hand-for-hand mode keeps tables in sync near the bubble.",
+      "Quick Start supports up to 48 people. Under Players, choose 20, 48 or 96 seats. With 21 or more players and no seating plan, the app creates eight-seat tables. Choose automatic balancing or review moves first.",
     ],
     [
       "Can I correct mistakes during play?",
@@ -172,15 +182,23 @@ const en: typeof de = {
     ],
     [
       "Which formats can we play?",
-      "Enable rebuys, add-ons, re-entry or bounties during setup. Choose fixed bounty, Progressive KO or Mystery Bounty. The side pot calculator handles all-ins with different stack sizes.",
+      "You can allow rebuys and add-ons. For re-entry, enable it in the rebuy settings and open late registration. Choose a fixed bounty, Progressive KO or Mystery Bounty. Use the side pot calculator for all-ins with different stack sizes.",
     ],
     [
       "Can I resume a tournament?",
-      "Open the app in the same browser profile and choose Resume. The clock waits for you to start it. You can also save a template or share it via a 7MPX link.",
+      "Open the same app URL in the same browser profile and select Resume. The clock waits for you to start it. To switch devices, export a backup that includes your current game.",
     ],
     [
       "What works offline?",
-      "Open the app online before game night. The clock and local TV window then work offline. Download the voice pack in advance for offline announcements. Pairing your phone or another device needs internet access.",
+      "Let the app finish loading online. Open Data backup, download the voice pack if needed and select Check local services. After setup the clock and local TV window work offline. Phone pairing and the spectator link need internet access.",
+    ],
+    [
+      "How do I set up audio and countdowns?",
+      "During play, open Audio & Announcements using the gear icon. Adjust voice announcements, effects, countdown and alerts separately. Assign your own sounds in the last setup step under Custom Audio Files.",
+    ],
+    [
+      "Where can I find the guide?",
+      "Open Help & Guide using the question mark or the More menu (⋯). The guide and FAQ each have their own search field. You can also install the app from the More menu during setup.",
     ],
     [
       "How can I save my results?",
@@ -189,10 +207,10 @@ const en: typeof de = {
   ],
   knockout: "Progressive KO",
   knockoutInfo:
-    "Each knockout splits the eliminated player’s bounty. You receive one part immediately and the rest increases your own bounty.",
+    "When you knock someone out, you receive half their current bounty immediately, including any odd cent. The rest increases your own bounty. You keep your own bounty if you win or agree to a deal.",
   start: "How long do you want to play?",
   instructions:
-    "Open the app and skip the wizard if needed. Choose Quick Start next to your preset, set the player count and tap Go!",
+    "Tap Quick Start next to a preset, choose the player count and tap Go! This starts a game with placeholder names outside your league. Tap the preset name to keep your roster and league.",
   speed: "About",
   level: "min per level",
   stack: "starting chips",

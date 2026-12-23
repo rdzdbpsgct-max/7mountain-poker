@@ -51,7 +51,7 @@ const t = {
     exBen: "Ben",
     exClara: "Clara",
     exNote:
-      "Beachte den Unterschied: Anna bekommt beim Chip-Chop 50%, aber nur 44,4% nach ICM. Clara dagegen bekommt 23,6% statt 20%. Das liegt daran, dass Clara selbst mit nur 20% der Chips noch realistische Chancen auf den 2. oder sogar 1. Platz hat.",
+      "Die drei haben bereits jeweils mindestens 20 % des Preisgelds sicher. Deshalb sind Annas 50 % der Chips nach ICM rund 38,39 % wert. Clara erhält mit 20 % der Chips rechnerisch 28,86 % des Preisgelds.",
     h2Deal: "ICM in der Praxis: Deal-Verhandlungen",
     dealIntro1: "Der häufigste Anwendungsfall für ICM ist der ",
     dealStrong: "Deal am Final Table",
@@ -161,7 +161,7 @@ const t = {
     exBen: "Ben",
     exClara: "Clara",
     exNote:
-      "Notice the difference: Anna gets 50% in a chip-chop, but only 44.4% under ICM. Clara, on the other hand, gets 23.6% instead of 20%. This is because Clara, even with only 20% of the chips, still has realistic chances at 2nd or even 1st place.",
+      "All three players are already guaranteed at least 20% of the prize pool. Under ICM, Anna’s 50% chip share is worth about 38.39% of the prize pool. Clara’s 20% chip share is worth 28.86%.",
     h2Deal: "ICM in Practice: Deal Negotiations",
     dealIntro1: "The most common use case for ICM is the ",
     dealStrong: "final table deal",
@@ -330,33 +330,19 @@ export default function IcmErklaertContent() {
                 </tr>
               </thead>
               <tbody className="text-muted">
-                <tr className="border-b border-border/20">
-                  <td className="py-2 font-medium text-foreground">
-                    {c.exAnna}
-                  </td>
-                  <td>50.000</td>
-                  <td>50%</td>
-                  <td>50,0%</td>
-                  <td className="text-emerald font-semibold">44,4%</td>
-                </tr>
-                <tr className="border-b border-border/20">
-                  <td className="py-2 font-medium text-foreground">
-                    {c.exBen}
-                  </td>
-                  <td>30.000</td>
-                  <td>30%</td>
-                  <td>30,0%</td>
-                  <td className="text-emerald font-semibold">32,0%</td>
-                </tr>
-                <tr>
-                  <td className="py-2 font-medium text-foreground">
-                    {c.exClara}
-                  </td>
-                  <td>20.000</td>
-                  <td>20%</td>
-                  <td>20,0%</td>
-                  <td className="text-emerald font-semibold">23,6%</td>
-                </tr>
+                {[
+                  { player: c.exAnna, share: 50, equity: 38.39 },
+                  { player: c.exBen, share: 30, equity: 32.75 },
+                  { player: c.exClara, share: 20, equity: 28.86 },
+                ].map(({ player, share, equity }) => (
+                  <tr key={player} className="border-b border-border/20 last:border-0">
+                    <th scope="row" className="py-2 text-left font-medium text-foreground">{player}</th>
+                    <td>{(share * 1000).toLocaleString(locale)}</td>
+                    <td>{share}%</td>
+                    <td>{share}%</td>
+                    <td className="text-emerald font-semibold">{equity.toLocaleString(locale)}%</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>

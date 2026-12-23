@@ -5,12 +5,12 @@
 - Website https://7mountain-poker.vercel.app · eigenständige Webapp https://7mountainpoker.vercel.app
 - Website in Next.js 16 mit App Router, React, TypeScript und Tailwind CSS 4. Vercel veröffentlicht den Branch main.
 - Die Webapp liegt separat in ../7mountainpoker-claude. Bei Updates den veröffentlichten Stand mit CHANGELOG.md und docs/handbuch.de.md der App vergleichen. Unveröffentlichte Funktionen als Vorschau kennzeichnen.
-- Aktueller Abgleich mit der veröffentlichten App 7.24.0. Die Versionshinweise stehen in src/lib/i18n.ts.
+- Aktueller Abgleich mit der veröffentlichten App 7.24.1. Version und Vorlagen in src/lib/appRelease.ts, Texte in src/lib/i18n.ts.
 - Startseite in LandingPageContent, Demo in TimerDemo, Bildgalerie mit ImageLightbox. Das Tablet ist Teil des Hintergrundmotivs. Bei Bildwechsel die prozentualen Koordinaten von .tablet in globals.css prüfen.
 - Fünf Funktionsseiten verwenden FeaturePage und src/lib/features.ts, der Blog enthält sieben zweisprachige Artikel. Rechtstexte sind deutsch. Alle 17 öffentlichen Seiten stehen in src/app/sitemap.ts.
 - Sprachwahl über useLocale mit dem Schlüssel 7mp-locale. Für DE und EN dieselben URLs verwenden. SSR startet auf Deutsch.
 - Website-Signet als Berg im Pik in Brand.tsx. Screenshots unter public/screenshots als sprachspezifische WebP-Dateien mit fiktiven Daten. Keine echten Namen, Einladungen oder Geldbeträge in Produktbildern.
-- Freiwillige Unterstützung ohne Gegenleistung getrennt vom Turnier darstellen. Externe Links zu Buy Me a Coffee und PayPal in src/lib/support.ts.
+- Freiwillige Unterstützung ohne Gegenleistung getrennt vom Turnier darstellen. Links in src/lib/support.ts. PayPal nur mit einem aktiven Link anzeigen.
 - Gemeinsame Metadaten über src/lib/metadata.ts. Startseitenvorschau in opengraph-image.tsx, Unterseiten über /og.
 
 ## Lokal starten

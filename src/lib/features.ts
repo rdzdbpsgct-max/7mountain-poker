@@ -48,19 +48,23 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
       sections: [
         [
           "Zweites Fenster öffnen",
-          "Drücke im Spiel T oder wähle unter „Teilen / Anzeigen“ das zweite Fenster. Ziehe es auf den angeschlossenen Fernseher oder Beamer. Erlaube bei Bedarf Pop-ups. Diese Variante funktioniert nach der Erstinstallation auch offline.",
+          "Drücke im Spiel T oder wähle unter „Teilen / Anzeigen“ die Option „Zweites Fenster öffnen“. Ziehe es auf den angeschlossenen Fernseher oder Beamer. Erlaube bei Bedarf Pop-ups. Diese Variante funktioniert nach der Erstinstallation auch offline.",
         ],
         [
           "Vier Layouts zur Auswahl",
-          "Standard teilt den Platz im Verhältnis 55 zu 45. Kompakt lässt mehr Raum für die Tabelle. Für große Abstände gibt es die extragroße Uhr oder den reinen Timer.",
+          "Öffne über das Zahnrad „TV / Display“. Bei „Standard“ teilt sich die Uhr den Bildschirm mit Zusatzinfos. „Kompakt“ lässt mehr Platz für die Tabelle, „Ultra Large“ vergrößert die Uhr. „Nur Timer“ blendet die Zusatzansichten aus.",
         ],
         [
           "Ansichten auswählen",
-          "Je nach Daten wechseln bis zu zehn Ansichten, darunter Spieler, Blinds, Chips, Sitzplan und Liga. Schalte Saisonhighlights optional dazu. Mit P pausierst du den Wechsel und mit den Pfeiltasten blätterst du selbst.",
+          "Wähle unter „TV / Display“ die Ansichten für Spieler, Statistik, Auszahlung, Blinds, Chips, Sitzplan, Liga und Saisonhighlights. Fehlen überall Daten, erscheint der Blindplan. Eine Sponsorenfolie und Side-Pots können automatisch hinzukommen.",
+        ],
+        [
+          "Wechsel steuern",
+          "Stelle das Intervall auf 5 bis 60 Sekunden. Voreingestellt sind 15 Sekunden. Mit P pausierst du den Wechsel. Mit den Pfeilen wechselst du selbst die Ansicht.",
         ],
         [
           "Ein eigenes Gerät verbinden",
-          "Für einen Smart-TV oder ein Tablet mit eigenem Browser wählst du „Geräte online verbinden“. Öffne die Anzeigeeinladung und prüfe den Kurzcode am Hauptgerät. Private Buchungen bleiben dort.",
+          "Für die Kopplung eines Smart-TVs oder Tablets mit eigenem Browser brauchst du Internet. Wähle „Geräte online verbinden“ und nutze die Einladung unter „Auf anderem Gerät anzeigen“. Prüfe den Kurzcode und bestätige am Hauptgerät. Private Buchungen bleiben dort.",
         ],
       ],
       guide: "/features/fernbedienung",
@@ -77,15 +81,19 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "Four layouts",
-          "Standard uses a 55/45 split. Compact leaves more room for stats. Pick the extra large clock or timer only for longer viewing distances.",
+          "Open TV / Display using the gear icon. Standard splits the screen between the clock and extra information. Compact makes room for stats. Ultra Large enlarges the clock. Timer Only hides extra screens.",
         ],
         [
           "Pick the screens",
-          "Rotate up to ten views depending on available data, including players, blinds, chips, seating and league standings. Enable season highlights if you like. Press P to pause rotation and use the arrows to switch manually.",
+          "Select players, statistics, payouts, blinds, chips, seating, league standings and season highlights. If none have data, you see the blind schedule. A sponsor slide and side pots can appear automatically.",
+        ],
+        [
+          "Control rotation",
+          "Set the interval from 5 to 60 seconds. The default is 15 seconds. Press P to pause rotation or use the arrows to switch screens yourself.",
         ],
         [
           "Connect a separate device",
-          "For a smart TV or tablet with its own browser, connect devices online, open the display invitation and verify the short code on the host. Private transactions stay off the TV.",
+          "For a smart TV or tablet with its own browser, select Connect devices online. Open the invitation under Display on another device. Verify the short code and approve on the host. This requires internet access. Private transactions stay off the TV.",
         ],
       ],
       guide: "/features/fernbedienung",
@@ -101,11 +109,11 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
       sections: [
         [
           "Verbinden",
-          "Öffne im Spiel „Teilen / Anzeigen“ und dann „Geräte online verbinden“. Scanne den QR-Code mit dem Smartphone oder öffne den Einladungslink. Dafür brauchst du Internet.",
+          "Öffne im Spiel „Teilen / Anzeigen“ und dann „Geräte online verbinden“. Scanne unter „Mit Smartphone steuern“ den QR-Code oder öffne den Einladungslink. Jedes einzeln gekoppelte Gerät braucht eine eigene Einladung. Dafür brauchst du Internet.",
         ],
         [
           "Rolle und Kurzcode prüfen",
-          "Vergleiche den Code auf beiden Geräten und bestätige am Hauptgerät. Jedes einzeln gekoppelte Gerät erhält seine eigene Einladung. Mit „Steuerung“ verwaltest du Timer und Spieler, mit „Kasse“ die offenen Beträge.",
+          "Prüfe Rolle und Kurzcode auf beiden Geräten und bestätige am Hauptgerät. Mit „Steuerung“ verwaltest du Timer und Spieler. Die „Kasse“ kann offene Beträge vollständig als Barzahlung buchen. Teilzahlungen und Korrekturen erfasst du am Hauptgerät.",
         ],
         [
           "Spieler verwalten",
@@ -113,7 +121,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "Zuschauer einladen",
-          "Wähle „Zuschauerlink freigeben“. Bis zu acht Geräte können über den Link oder QR-Code gleichzeitig zusehen. Wer den Link hat, kann ohne Einzelbestätigung beitreten. Namen, Buchungen und Steuerung bleiben privat. Schalte den Link ab, um alle Zuschauer zu trennen.",
+          "Wähle nach dem Start der Online-Kopplung „Zuschauerlink freigeben“. Gäste öffnen den Link oder QR-Code und tippen auf „Live zusehen“. Bis zu acht Geräte können gleichzeitig zuschauen. Wer den Link hat, kann ohne Einzelbestätigung beitreten. Namen, Buchungen und Steuerung bleiben privat. Schalte den Link ab, um alle Zuschauer zu trennen.",
         ],
         [
           "Zugriff beenden",
@@ -130,11 +138,11 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
       sections: [
         [
           "Connect",
-          "During play open Share / Display and start online pairing. Scan the QR code on your phone or open the invitation link. Pairing requires internet access.",
+          "During play open Share / Display and choose Connect devices online. Scan the QR code on your phone or open the invitation link. Use a separate invitation for each individually paired device. Pairing requires internet access.",
         ],
         [
           "Check the role and short code",
-          "Compare codes on both devices and approve on the host. Each individually paired device needs its own invitation. Controllers manage the timer and players. The cashier role handles outstanding amounts.",
+          "Check the role and short code on both devices and approve on the host. Controllers manage the timer and players. The cashier can record the full outstanding amount as a cash payment. Record partial payments and corrections on the host.",
         ],
         [
           "Manage players",
@@ -142,7 +150,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "Invite spectators",
-          "Choose Enable spectator link. Up to eight devices can watch simultaneously. Anyone with the link or QR code can join without individual approval. Names, transactions and controls stay private. Disable the link to disconnect all viewers.",
+          "Start online pairing and choose Enable spectator link. Guests open the link and tap Watch live. Up to eight devices can watch simultaneously. Anyone with the link or QR code can join without individual approval. Names, transactions and controls stay private. Disable the link to disconnect all viewers.",
         ],
         [
           "End access",
@@ -174,7 +182,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "Spielerprofile bereinigen",
-          "In der Statistik kannst du doppelte Profile zusammenführen und Namen korrigieren. Die Vorschau zeigt Konflikte. Einzelne Verknüpfungen lassen sich später lösen, die Originalergebnisse bleiben erhalten.",
+          "Unter „Statistiken“ kannst du Namen korrigieren oder doppelte Profile zusammenführen. Prüfe die Vorschau. Kommen beide Namen im selben Turnier, Spielstand oder Spieltag vor, sperrt die App die Zuordnung. Du kannst sie später lösen. Die Originalergebnisse bleiben erhalten.",
         ],
         [
           "Tabelle weitergeben",
@@ -203,7 +211,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "Tidy up player profiles",
-          "Rename players and merge duplicate profiles in Statistics. Preview conflicts first. You can unlink individual results later without changing the original records.",
+          "In Statistics you can correct names or merge duplicates. Check the preview first. The app blocks matches if both names appear in the same tournament, saved game or league game day. You can unlink profiles later. Original results stay intact.",
         ],
         [
           "Share standings",
@@ -223,7 +231,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
       sections: [
         [
           "Tempo oder Dauer wählen",
-          "Öffne unter „Struktur“ den Blindgenerator. Wähle Schnell, Normal oder Langsam. Unter „Nach Endzeit“ kannst du die gewünschte Dauer eingeben. Wann das Turnier endet, hängt vom Spielverlauf ab.",
+          "Öffne unter „Struktur“ den Blindgenerator. Wähle Schnell, Normal oder Langsam. Unter „Nach Endzeit“ stellst du die „Ziel-Dauer“ auf 60 bis 480 Minuten. Wann das Turnier endet, hängt vom Spielverlauf ab.",
         ],
         [
           "Chips und Ante abstimmen",
@@ -248,7 +256,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
       sections: [
         [
           "Choose speed or duration",
-          "Open the generator under Structure. Pick fast, normal or slow, or enter your target duration. The actual finish time depends on play.",
+          "Open the generator under Structure. Pick fast, normal or slow, or enter a target duration of 60 to 480 minutes. The actual finish time depends on play.",
         ],
         [
           "Match chips and antes",
@@ -287,7 +295,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "Deal abschließen",
-          "Verteile die verbliebenen Anteile und prüfe die Summe. Platzierungen bereits ausgeschiedener Spieler bleiben berücksichtigt. Ein bestätigter Deal beendet das Turnier.",
+          "Verteile die verbliebenen Anteile und prüfe die Summe. Platzierungen bereits ausgeschiedener Spieler bleiben berücksichtigt. Ein bestätigter Deal beendet das Turnier. Buche ausgezahlte Beträge anschließend separat unter „Abrechnung“.",
         ],
       ],
       guide: "/blog/icm-erklaert",
@@ -312,7 +320,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "Finish a deal",
-          "Adjust shares and verify the total. Eliminated players keep their allocated shares. Confirming a deal ends the tournament.",
+          "Adjust shares and verify the total. Eliminated players keep their allocated shares. Confirming a deal ends the tournament. Record the actual payments separately in the settlement view.",
         ],
       ],
       guide: "/blog/icm-erklaert",

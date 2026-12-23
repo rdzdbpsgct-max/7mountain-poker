@@ -48,8 +48,7 @@ export default function ImpressumPage() {
             keine Verträge über die Website geschlossen.
           </p>
           <p className="mt-3">
-            Optional angebotene Spenden-Links (z. B. <em>Buy Me a Coffee</em>, <em>PayPal</em>)
-            ermöglichen eine rein freiwillige Unterstützung der Weiterentwicklung ohne
+            Die Seite „Unterstützen“ ermöglicht eine rein freiwillige Unterstützung der Weiterentwicklung ohne
             Gegenleistung. Hierdurch entsteht kein Vertrag und kein Anspruch auf eine
             bestimmte Leistung.
           </p>
@@ -59,16 +58,9 @@ export default function ImpressumPage() {
           </p>
         </Section>
 
-        <Section title="EU-Streitschlichtung">
+        <Section title="Verbraucherstreitschlichtung">
           <p>
-            Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung
-            (OS) bereit:{" "}
-            <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener" className="text-emerald hover:underline">
-              https://ec.europa.eu/consumers/odr/
-            </a>.
-          </p>
-          <p className="mt-2">
-            Meine E-Mail-Adresse finden Sie oben im Impressum. Ich bin nicht bereit und
+            Ich bin nicht bereit und
             nicht verpflichtet, an Streitbeilegungsverfahren vor einer
             Verbraucherschlichtungsstelle teilzunehmen.
           </p>
@@ -76,11 +68,9 @@ export default function ImpressumPage() {
 
         <Section title="Haftung für Inhalte">
           <p>
-            Als Diensteanbieter bin ich gemäß § 7 Abs. 1 DDG für eigene Inhalte auf
-            diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10
-            DDG bin ich als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder
-            gespeicherte fremde Informationen zu überwachen oder nach Umständen zu
-            forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+            Für die eigenen Inhalte dieser Website bin ich nach den allgemeinen Gesetzen
+            verantwortlich. Hinweise auf fehlerhafte oder rechtswidrige Inhalte können Sie
+            an die oben genannte Kontaktadresse senden.
           </p>
         </Section>
 

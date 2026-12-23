@@ -794,6 +794,7 @@ details p {
 }
 .support small {
   display: block;
+  text-align: center;
   margin-top: 14px;
 }
 footer .wrap {
