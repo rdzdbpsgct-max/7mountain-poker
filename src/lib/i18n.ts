@@ -274,7 +274,7 @@ export const translations = {
       subtitle:
         "7Mountain Poker ist und bleibt kostenlos, werbefrei und ohne Anmeldung. Wenn die App deinen Pokerabend besser macht, freue ich mich \u00fcber einen freiwilligen Beitrag.",
       pageIntro:
-        "7Mountain Poker entsteht in der Freizeit \u2014 ohne Werbung, ohne Tracking, ohne Paywall. Jeder freiwillige Beitrag hilft, das Hosting zu bezahlen und neue Features zu entwickeln. Komplett freiwillig und ohne Gegenleistung.",
+        "7Mountain Poker entsteht in der Freizeit \u2014 ohne Werbung und ohne Paywall. Jeder freiwillige Beitrag hilft, das Hosting zu bezahlen und neue Features zu entwickeln. Komplett freiwillig und ohne Gegenleistung.",
       disclaimer:
         "Freiwillige Unterst\u00fctzung ohne Gegenleistung. Alle Beitr\u00e4ge flie\u00dfen direkt in Entwicklung und Hosting.",
       thanks: "Danke, dass du Indie-Software unterst\u00fctzt.",
@@ -589,7 +589,7 @@ export const translations = {
       subtitle:
         "7Mountain Poker is and stays free, ad-free and signup-free. If the app makes your poker night better, I'd be thrilled about a voluntary contribution.",
       pageIntro:
-        "7Mountain Poker is built in my spare time — no ads, no tracking, no paywall. Every voluntary contribution helps cover hosting and build new features. Completely voluntary, with nothing expected in return.",
+        "7Mountain Poker is built in my spare time — no ads or paywall. Every voluntary contribution helps cover hosting and build new features. Completely voluntary, with nothing expected in return.",
       disclaimer:
         "Voluntary support with nothing in return. Every contribution goes straight into development and hosting.",
       thanks: "Thanks for supporting indie software.",

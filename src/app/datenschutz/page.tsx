@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Datenschutz | 7Mountain Poker – DSGVO-konform",
-  description: "Datenschutzerklärung für 7Mountain Poker. Cookielos, datenschutzfreundliche Reichweitenmessung, alle Turnierdaten bleiben lokal im Browser. DSGVO-konform.",
+  title: "Datenschutz | 7Mountain Poker",
+  description: "Datenschutzhinweise für Website und Turnier-App zu Hosting, lokalem Speicher, Messdiensten, Freigaben und der Kopplung von Geräten.",
   alternates: {
     canonical: "/datenschutz",
   },
@@ -13,7 +13,7 @@ export default function DatenschutzPage() {
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
       <header className="border-b border-border/50 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto max-w-3xl px-4 py-4 flex items-center justify-between">
+        <div className="mx-auto max-w-3xl px-4 py-4 flex flex-wrap gap-3 items-center justify-between">
           <Link href="/" className="text-lg font-bold text-foreground hover:text-emerald transition-colors">
             <span className="text-foreground">♠</span>{" "}
             <span className="text-foreground">♥</span>{" "}
@@ -21,7 +21,7 @@ export default function DatenschutzPage() {
             <span className="text-foreground">♦</span>{" "}
             <span className="text-foreground">♣</span>
           </Link>
-          <nav className="flex gap-4 text-sm">
+          <nav className="flex gap-4 text-sm [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
             <Link href="/impressum" className="text-muted hover:text-foreground transition-colors">Impressum</Link>
             <Link href="/datenschutz" className="text-emerald font-semibold">Datenschutz</Link>
           </nav>
@@ -29,25 +29,17 @@ export default function DatenschutzPage() {
       </header>
 
       {/* Content */}
-      <main className="mx-auto max-w-3xl px-4 py-12">
+      <main className="mx-auto max-w-3xl px-4 py-12 [overflow-wrap:anywhere] hyphens-auto">
         <h1 className="text-3xl sm:text-4xl font-black text-foreground mb-2">Datenschutzerklärung</h1>
-        <p className="text-muted mb-10">Stand: Juni 2026 · Gültig für 7mountain-poker.vercel.app &amp; 7mountainpoker.vercel.app</p>
+        <p className="text-muted mb-10">Stand Dezember 2026 · Website und Turnier-App</p>
 
         <Section title="1. Überblick">
-          <p>
-            Der Schutz Ihrer persönlichen Daten ist mir wichtig. Diese Datenschutzerklärung
-            informiert Sie darüber, welche Daten beim Besuch von
-            <em> 7Mountain Poker</em> erhoben werden, zu welchem Zweck und auf welcher
-            Rechtsgrundlage dies geschieht.
-          </p>
           <InfoBox>
-            <p className="font-semibold text-foreground mb-1">Kurzfassung:</p>
             <p>
-              Die Anwendung erfordert <strong className="text-emerald">keine Registrierung</strong>,
-              speichert <strong className="text-emerald">keine personenbezogenen Daten</strong> auf einem Server und setzt
-              <strong className="text-emerald"> keine Cookies</strong>. Zur Reichweitenmessung kommt ein
-              cookieloser, datenschutzfreundlicher Dienst (Vercel Web Analytics) ohne Personenbezug zum
-              Einsatz. Turnierdaten werden ausschließlich lokal in Ihrem Browser gespeichert.
+              Die Website informiert über 7Mountain Poker und misst ihre Reichweite.
+              Die Turnier-App funktioniert ohne Konto. Sie speichert Spielstände auf
+              Ihrem Gerät. Sie entscheiden, ob Sie Daten teilen oder Geräte verbinden.
+              Beim Online-Aufruf fallen bei beiden Angeboten technische Verbindungsdaten an.
             </p>
           </InfoBox>
         </Section>
@@ -62,94 +54,79 @@ export default function DatenschutzPage() {
         </Section>
 
         <Section title="3. Welche Daten werden erhoben?">
-          <h3 className="text-base font-semibold text-foreground/90 mt-4 mb-2">3.1 Server-Logfiles (Hosting durch Vercel)</h3>
+          <h3 className="text-base font-semibold text-foreground/90 mt-4 mb-2">3.1 Hosting</h3>
           <p>
-            Diese Website wird über die Hosting-Plattform <strong>Vercel</strong>{" "}
-            (Vercel Inc., 340 Pine Street, Suite 701, San Francisco, CA 94104, USA)
-            bereitgestellt. Bei jedem Seitenaufruf protokolliert Vercels Infrastruktur
-            automatisch technische Zugriffsdaten in sogenannten Server-Logfiles:
-          </p>
-          <div className="flex flex-wrap gap-2 my-4">
-            {[
-              "IP-Adresse (anonymisiert)",
-              "Datum und Uhrzeit des Abrufs",
-              "Aufgerufene URL",
-              "Browsertyp und -version",
-              "Betriebssystem",
-              "HTTP-Statuscode",
-              "Übertragene Datenmenge",
-            ].map((tag) => (
-              <span key={tag} className="inline-block rounded-md bg-surface border border-border/50 px-3 py-1 text-xs text-muted">
-                {tag}
-              </span>
-            ))}
-          </div>
-          <p>
-            Diese Daten sind technisch notwendig, um die Website ausliefern und die
-            Stabilität des Betriebs sicherstellen zu können. Sie werden nicht mit anderen
-            Datenquellen zusammengeführt.
+            Vercel Inc. (USA) liefert die Website 7mountain-poker.vercel.app und die App
+            7mountainpoker.vercel.app aus. Die zweite App-Adresse rdzdbpsgct-max.github.io/7MountainPoker/
+            läuft über GitHub Pages. Beim Online-Abruf erhält der jeweilige Anbieter
+            technische Daten wie IP-Adresse, Zeitpunkt, angeforderte Adresse und Browsertyp.{" "}
+            <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" className="text-emerald hover:underline">GitHub Pages protokolliert IP-Adressen</a>{" "}
+            zu Sicherheitszwecken. Grundlage für die Bereitstellung und den Schutz vor
+            Missbrauch ist das berechtigte Interesse am sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).
           </p>
           <p className="mt-2">
-            <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
-            Interesse an einem störungsfreien und sicheren Betrieb der Website).
-          </p>
-          <p className="mt-2">
-            <strong>Speicherdauer:</strong> Logfiles werden nach spätestens 30 Tagen
-            automatisch gelöscht. Maßgeblich ist die Datenschutzrichtlinie von Vercel:{" "}
-            <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener" className="text-emerald hover:underline">
-              vercel.com/legal/privacy-policy
-            </a>.
-          </p>
-          <p className="mt-2">
-            <strong>Drittlandtransfer (USA):</strong> Vercel Inc. hat seinen Sitz in den USA.
-            Die Datenübertragung erfolgt auf Basis von EU-Standardvertragsklauseln (SCC)
-            gemäß Art. 46 Abs. 2 lit. c DSGVO. Weitere Informationen:{" "}
-            <a href="https://vercel.com/legal/dpa" target="_blank" rel="noopener" className="text-emerald hover:underline">
-              Vercel Data Processing Agreement
-            </a>.
+            Die Anbieter können Daten in den USA verarbeiten. Hinweise zu Speicherung,
+            Löschung und Übermittlung finden Sie bei{" "}
+            <a href="https://vercel.com/legal/privacy-policy" className="text-emerald hover:underline">Vercel</a>{" "}
+            (siehe auch das <a href="https://vercel.com/legal/dpa" className="text-emerald hover:underline">Data Processing Agreement</a>) und{" "}
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" className="text-emerald hover:underline">GitHub</a>.
           </p>
 
-          <h3 className="text-base font-semibold text-foreground/90 mt-6 mb-2">3.2 Lokaler Browser-Speicher (localStorage / IndexedDB)</h3>
+          <h3 className="text-base font-semibold text-foreground/90 mt-6 mb-2">3.2 Lokale Daten</h3>
           <p>
-            Turnierkonfigurationen, Spielernamen, Blindstrukturen, Liga-Daten und
-            Statistiken werden ausschließlich <strong>lokal in Ihrem Browser</strong>{" "}
-            gespeichert (localStorage / IndexedDB). Diese Daten verlassen Ihr Gerät
-            nicht und werden nicht an Server übertragen.
+            Die Website merkt sich Ihre Sprachwahl im lokalen Browser-Speicher.
+            Die App nutzt IndexedDB und localStorage für Einstellungen, Spielernamen,
+            Profilzuordnungen, Spielstände, Ergebnisse, Ligen und lokale Nutzungszähler.
+            Der Offline-Speicher enthält Programmdateien und gegebenenfalls heruntergeladene
+            Ansagen. Zweck ist der lokale Betrieb mit Wiederaufnahme (Art. 6 Abs. 1 lit. f DSGVO).
           </p>
           <p className="mt-2">
-            <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
-            Interesse an der Bereitstellung der Anwendungsfunktionalität ohne
-            serverseitige Datenhaltung).
-          </p>
-          <p className="mt-2">
-            <strong>Speicherdauer:</strong> Die Daten verbleiben solange im Browser,
-            bis Sie diese manuell löschen (Browser-Einstellungen → Websitedaten löschen).
+            Die Daten bleiben im jeweiligen Browserprofil, bis sie überschrieben oder
+            gelöscht werden. Auch der Browser kann sie entfernen. Jede App-Adresse hat
+            ihren eigenen Speicher. Sie können die Websitedaten dort löschen.
+            Heruntergeladene Sicherungen und bereits geteilte Kopien müssen Sie separat entfernen.
           </p>
 
-          <h3 className="text-base font-semibold text-foreground/90 mt-6 mb-2">3.3 Keine Cookies</h3>
+          <h3 className="text-base font-semibold text-foreground/90 mt-6 mb-2">3.3 Reichweitenmessung und Fehlerberichte</h3>
           <p>
-            Die Anwendung setzt <strong>keine Cookies</strong> zu Tracking- oder
-            Analysezwecken. Technisch notwendige, kurzlebige Session-Informationen
-            werden ausschließlich im Arbeitsspeicher des Browsers gehalten.
-          </p>
-
-          <h3 className="text-base font-semibold text-foreground/90 mt-6 mb-2">3.4 Reichweitenmessung (Vercel Web Analytics)</h3>
-          <p>
-            Zur Ermittlung anonymer Nutzungsstatistiken (z. B. Seitenaufrufe, Herkunftsland,
-            Gerätetyp) wird <strong>Vercel Web Analytics</strong> eingesetzt. Dieser Dienst
-            arbeitet <strong>ohne Cookies</strong> und <strong>ohne geräteübergreifendes
-            Tracking</strong>. Es werden keine IP-Adressen dauerhaft gespeichert und keine
-            Nutzerprofile gebildet; eine Identifizierung einzelner Personen ist nicht möglich.
+            Die Website nutzt{" "}
+            <a href="https://vercel.com/docs/analytics/privacy-policy" className="text-emerald hover:underline">Vercel Web Analytics</a>{" "}
+            für Statistiken über Seitenaufrufe, Länder und Gerätetypen.
+            Vercel bildet aus Anfragedaten eine kurzlebige Kennung ohne Tracking-Cookies.
+            Die Messung dient der Verbesserung der Website (Art. 6 Abs. 1 lit. f DSGVO).
           </p>
           <p className="mt-2">
-            <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
-            an einer datensparsamen Reichweitenmessung). Da hierbei keine Informationen im
-            Endgerät gespeichert oder ausgelesen werden, ist keine Einwilligung nach § 25 TDDDG
-            erforderlich. Anbieter: Vercel Inc., 340 Pine Street, Suite 701, San Francisco,
-            CA 94104, USA —{" "}
-            <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener" className="text-emerald hover:underline">
-              vercel.com/legal/privacy-policy
-            </a>.
+            In der App ist die externe Messung standardmäßig ausgeschaltet.
+            Die Datenschutzhinweise in der Turniervorbereitung zeigen, welche Dienste für
+            die geöffnete Version aktiviert sind. Je nach Konfiguration erfassen Vercel
+            Web Analytics und Speed Insights Nutzung und Ladezeiten. Bei eingeschalteter
+            Fehlerdiagnose erhält <a href="https://sentry.io/privacy/" className="text-emerald hover:underline">Sentry</a>{" "}
+            technische Fehlerberichte mit Version und Fehlerstelle. Die App filtert
+            Fehlermeldung, Seitenadresse und Spielerdaten aus diesen Berichten.
+          </p>
+
+          <h3 className="text-base font-semibold text-foreground/90 mt-6 mb-2">3.4 Freigaben und Zweitgeräte</h3>
+          <p>
+            Exporte, QR-Codes und Teilen-Links können Namen, Ergebnisse und weitere
+            ausgewählte Angaben enthalten. Bei Datenlinks stehen die Inhalte im Adressteil
+            nach dem Rautenzeichen. Wer eine Kopie hat, kann sie lesen und weitergeben.
+            Geben Sie solche Inhalte nur an die vorgesehenen Empfänger weiter.
+          </p>
+          <p className="mt-2">
+            Beim Start der Online-Kopplung vermittelt{" "}
+            <a href="https://peerjs.com/client/getting-started" className="text-emerald hover:underline">PeerJS</a>{" "}
+            Verbindungsdaten. WebRTC nutzt Google STUN und bei Bedarf Relay-Server von
+            PeerJS (TURN in der EU oder den USA). Den Diensten und den verbundenen Geräten
+            können IP-Adressen bekannt werden. Bei einer Weiterleitung laufen die
+            verschlüsselten Daten über den Relay-Server. Das lokale TV-Fenster auf
+            demselben Gerät benötigt diese Vermittlung nicht.
+          </p>
+          <p className="mt-2">
+            Bei der Einzelkopplung bestimmen Rolle und Bestätigung am Hauptgerät, welche
+            Angaben sichtbar sind, etwa Namen, Spielstände oder offene Beträge.
+            Sie können einzelne Geräte trennen. Bei einer Zuschauerfreigabe kann jeder
+            mit dem Link ohne Einzelbestätigung Uhr, Blinds, Ante, Pausen und Spielerzahlen
+            sehen. Beenden Sie die Freigabe am Hauptgerät, um den Link zu sperren.
           </p>
 
           <h3 className="text-base font-semibold text-foreground/90 mt-6 mb-2">3.5 Externe Spenden-/Zahlungsdienste</h3>
@@ -223,17 +200,14 @@ export default function DatenschutzPage() {
           <p>
             Die Website wird über HTTPS (TLS/SSL) ausgeliefert. Die Datenübertragung
             zwischen Ihrem Browser und dem Hosting-Server ist damit verschlüsselt.
-            Darüber hinaus werden keine Formulardaten oder personenbezogene Inhalte
-            serverseitig verarbeitet oder gespeichert.
           </p>
         </Section>
 
         <Section title="7. Aktualität und Änderungen">
           <p>
-            Diese Datenschutzerklärung ist aktuell gültig (Stand: März 2026). Sie kann
-            angepasst werden, wenn sich die rechtlichen Rahmenbedingungen oder die
-            technische Umsetzung der Website ändern. Die jeweils aktuelle Fassung
-            finden Sie stets auf dieser Seite.
+            Diese Erklärung wird bei Änderungen der technischen Umsetzung oder
+            der rechtlichen Rahmenbedingungen angepasst. Die aktuelle Fassung finden
+            Sie auf dieser Seite.
           </p>
         </Section>
 
