@@ -1,3 +1,4 @@
+import Navigation from "@/components/Navigation";
 import Link from "next/link";
 
 export const metadata = {
@@ -12,24 +13,10 @@ export default function ImpressumPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto max-w-3xl px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="text-lg font-bold text-foreground hover:text-emerald transition-colors">
-            <span className="text-foreground">♠</span>{" "}
-            <span className="text-foreground">♥</span>{" "}
-            <span className="font-black">7Mountain Poker</span>{" "}
-            <span className="text-foreground">♦</span>{" "}
-            <span className="text-foreground">♣</span>
-          </Link>
-          <nav className="flex gap-4 text-sm">
-            <Link href="/impressum" className="text-emerald font-semibold">Impressum</Link>
-            <Link href="/datenschutz" className="text-muted hover:text-foreground transition-colors">Datenschutz</Link>
-          </nav>
-        </div>
-      </header>
+      <Navigation/>
 
       {/* Content */}
-      <main className="mx-auto max-w-3xl px-4 py-12">
+      <main lang="de" className="mx-auto max-w-3xl px-4 py-12">
         <h1 className="text-3xl sm:text-4xl font-black text-foreground mb-2">Impressum</h1>
         <p className="text-muted mb-10">Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</p>
 

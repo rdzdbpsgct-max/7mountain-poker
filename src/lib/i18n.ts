@@ -1,637 +1,207 @@
 export type Locale = "de" | "en";
 
-export const translations = {
-  de: {
-    nav: {
-      features: "Features",
-      tvRemote: "TV & Remote",
-      howItWorks: "So funktioniert's",
-      quickStart: "Schnellstart",
-      testimonials: "Stimmen",
-      blog: "Blog",
-      startNow: "Jetzt starten",
-      support: "Unterstützen",
-    },
-    hero: {
-      title: "Dein Pokerturnier.",
-      titleAccent: "Perfekt getimed.",
-      subtitle:
-        "Der professionelle Turnier-Timer f\u00fcr deinen Pokerabend. Blindstruktur, Spielerverwaltung, Ligen und Serien \u2014 alles in einer App.",
-      cta: "Turnier starten",
-      ctaSecondary: "Features entdecken",
-      badge: "Kostenlos & ohne Anmeldung",
-      stats: [
-        { value: "590+", label: "Sprachansagen" },
-        { value: "20+", label: "Profi-Tools" },
-        { value: "100%", label: "Kostenlos" },
-        { value: "PWA", label: "Offline-fähig" },
-      ],
-    },
-    features: {
-      label: "FEATURES",
-      title: "Alles, was du f\u00fcr dein Turnier brauchst",
-      subtitle:
-        "Von der schnellen Runde mit Freunden bis zum Liga-Turnier \u2014 7Mountain Poker hat dich abgedeckt.",
-      advancedLabel: "ERWEITERTE FEATURES",
-      learnMore: "Mehr erfahren",
-      timer: {
-        title: "Turnier-Timer",
-        description:
-          "Pr\u00e4ziser Countdown mit automatischen Blind-Wechseln. Pausenfunktion und Sound-Alerts inklusive.",
-      },
-      blinds: {
-        title: "Blindstruktur-Generator",
-        description:
-          "Automatische Generierung optimaler Blindstrukturen. Drag & Drop zum Sortieren, Blinds-by-End-Time und Big Blind Ante.",
-      },
-      players: {
-        title: "Spieler & Ligen",
-        description:
-          "Spielerverwaltung mit Suchfilter, Duplikat-Erkennung und automatischer \u00dcbernahme aus Liga-Spieltagen. Liga-Charts und Ranglisten \u00fcber mehrere Turniere.",
-      },
-      series: {
-        title: "Serien-Modus",
-        description:
-          "Organisiere Turnierserien mit automatischer Punkte-Berechnung und Ranglisten.",
-      },
-      tv: {
-        title: "TV-Modus",
-        description:
-          "Zeige den Timer auf TV oder Beamer. 4 Layouts und 8 rotierende Info-Screens f\u00fcr das ultimative Turnier-Erlebnis.",
-      },
-      remote: {
-        title: "Fernbedienung",
-        description:
-          "Steuere das Turnier vom Smartphone \u2014 auch mit mehreren Controllern gleichzeitig. Admin- und Viewer-Rollen f\u00fcr flexible Kontrolle.",
-      },
-      voice: {
-        title: "Sprachansagen",
-        description:
-          "590 professionelle Audio-Ansagen mit 4 Kategorien (Stimme, Effekte, Countdown, Hinweise). Eigene Sounds hochladen m\u00f6glich.",
-      },
-      pwa: {
-        title: "PWA & Offline",
-        description:
-          "Installiere die App auf jedem Ger\u00e4t. Funktioniert vollst\u00e4ndig offline mit Statusanzeige \u2014 alle Sounds inklusive.",
-      },
-    },
-    tvRemote: {
-      label: "TV & FERNBEDIENUNG",
-      title: "Dein Turnier auf dem gro\u00dfen Bildschirm",
-      subtitle:
-        "Zeige den Timer auf dem Fernseher und steuere alles bequem vom Smartphone \u2014 mit mehreren Controllern gleichzeitig.",
-      tv: {
-        title: "TV-Modus",
-        description:
-          "Vollbild-Anzeige f\u00fcr TV, Beamer oder zweiten Monitor. 8 rotierende Info-Screens zeigen Timer, Blinds, Spieler, Auszahlungen, Side Pots, Liga und mehr. Admin- und Viewer-Rollen f\u00fcr flexible Steuerung.",
-        layouts: ["Standard 55/45", "Kompakt 40/60", "Timer-Only", "Ultra Large 70/30"],
-        screens: ["Timer", "Blinds", "Countdown", "Spieler", "Auszahlung", "Blindstruktur", "Sitzplan", "Liga", "Side Pots"],
-      },
-      remote: {
-        title: "Smartphone-Fernbedienung",
-        description:
-          "QR-Code scannen und dein Handy wird zur Fernbedienung. Multi-Controller-Support f\u00fcr mehrere Smartphones gleichzeitig.",
-        qrHint: "QR-Code scannen \u2014 fertig",
-        controls: ["Play / Pause", "N\u00e4chstes Level", "Dealer wechseln", "Sound An/Aus", "Call the Clock", "Spieler verwalten"],
-      },
-    },
-    proFeatures: {
-      label: "PRO FEATURES",
-      title: "Mehr als nur ein Timer",
-      subtitle:
-        "Professionelle Funktionen, die deinen Pokerabend auf das n\u00e4chste Level heben.",
-      voiceItem: {
-        title: "590 Sprachansagen",
-        description:
-          "Professionelle ElevenLabs-Stimmen (DE + EN) f\u00fcr Level-Wechsel, Pausen, Bubble, Eliminierungen und mehr. Eigene Audio-Dateien hochladen und 4 unabh\u00e4ngige Kategorien steuern.",
-      },
-      templates: {
-        title: "Vorlagen & Templates",
-        description:
-          "Speichere deine Lieblings-Konfigurationen und lade sie jederzeit. JSON-Export und -Import f\u00fcr einfaches Teilen.",
-      },
-      keyboard: {
-        title: "Tastatursteuerung",
-        description:
-          "Volle Tastenkürzel für Power-User. Steuere Timer, Levels, Sound und Spieler blitzschnell per Keyboard.",
-      },
-      dealMaking: {
-        title: "Deal-Making / Chop",
-        description:
-          "Finale Tisch-Deals mit 3 Methoden: ICM Chop, Chip Chop und Even Split. Manuelle Anpassung per Slider und Deal-Best\u00e4tigung mit Auszahlungs\u00fcbersicht.",
-      },
-      rebuy: {
-        title: "Rebuy, Add-On & Re-Entry",
-        description:
-          "Komplettes Rebuy-System mit Add-Ons, Bounties und Re-Entry. Spieler k\u00f6nnen nach Elimination mit neuem Stack wieder einsteigen.",
-      },
-      statistics: {
-        title: "Statistik-Dashboard",
-        description:
-          "Interaktive Trend-Charts f\u00fcr Gewinn, ROI und Cash-Rate. Sortierbare Spielertabelle mit Zeitfiltern \u2014 alles auf einen Blick.",
-      },
-      history: {
-        title: "Historie & Turnier-Klon",
-        description:
-          "Vollst\u00e4ndige Turnier-Historie mit Spielerstatistiken. Vergangene Turniere per Klick wiederholen \u2014 gleiche Blinds, Struktur und Spieler.",
-      },
-    },
-    powerTools: {
-      label: "PROFI-WERKZEUGE",
-      title: "Mehr Power unter der Haube",
-      subtitle: "Fortgeschrittene Tools für Turnierleiter, die keine Kompromisse machen.",
-      sidePot: {
-        title: "Side Pot Calculator",
-        description: "Interaktiver Rechner für Multi-Way All-In Situationen. Automatische Berechnung von Haupt- und Nebenpots mit Gewinner-Zuweisung.",
-      },
-      icm: {
-        title: "ICM-Rechner",
-        description: "Independent Chip Model f\u00fcr faire Turnierequity. Direkte Integration mit dem Deal-Making-Rechner f\u00fcr professionelle Chop-Verhandlungen.",
-      },
-      payoutSim: {
-        title: "Auszahlungs-Simulator",
-        description: "Dynamische Payout-Vorschau per Slider. Simuliere Auszahlungen basierend auf verbleibenden Spielern in Echtzeit.",
-      },
-      bounty: {
-        title: "Bounty & Mystery Bounty",
-        description: "Kopfgeld-Turniere mit Mystery-Bounty-Unterstützung. Automatische Bounty-Berechnung und Tracking.",
-      },
-      multiTable: {
-        title: "Multi-Table Support",
-        description: "Verwalte mehrere Tische gleichzeitig. Automatische Tischauflösung und Spieler-Umverteilung.",
-      },
-      autoSave: {
-        title: "Auto-Save & Resume",
-        description: "Turniere werden automatisch in IndexedDB gespeichert. Browser-Absturz oder langsame Verbindung? Kein Problem \u2014 Sicherheits-Timeout garantiert App-Start.",
-      },
-      tournamentLog: {
-        title: "Turnier-Log",
-        description: "Echtzeit-Eventprotokoll mit Filtern. Eliminierungen, Rebuys, Level-Wechsel — alles dokumentiert und kopierbar.",
-      },
-      themes: {
-        title: "Themes & Hintergründe",
-        description: "7+ Akzentfarben und 9 Hintergrundbilder — von Casino-Filz bis Dark Wood. Mach die App zu deiner.",
-      },
-      casting: {
-        title: "AirPlay & Chromecast",
-        description: "Streame den Timer kabellos auf jeden Bildschirm. Unterstützt AirPlay, Google Cast und HDMI.",
-      },
-      handForHand: {
-        title: "Hand-for-Hand",
-        description: "Bubble-Play Modus für synchrones Spielen an allen Tischen. Fair und professionell.",
-      },
-      lateReg: {
-        title: "Late Registration",
-        description: "Nachträgliche Anmeldung mit konfigurierbarem Zeitfenster. Automatische Prizepool-Anpassung.",
-      },
-      guidedTour: {
-        title: "Setup-Wizard & Tour",
-        description: "Gef\u00fchrter 6-Schritte Setup-Wizard f\u00fcr Erstnutzer plus interaktive Einf\u00fchrungstour. Vom ersten \u00d6ffnen bis zum Turnier in unter 2 Minuten.",
-      },
-      callTheClock: {
-        title: "Call the Clock",
-        description: "Shot Clock mit konfigurierbarem Countdown (10\u2013300 Sek.). Spannungs-Beeps in den letzten 10 Sekunden. Per Tastenkürzel (C) aktivierbar.",
-      },
-      exports: {
-        title: "Erweiterte Exporte",
-        description: "Text, CSV, Hendon Mob und Blindstruktur-Export. Cloud-Sharing per Web Share API oder direkter Download.",
-      },
-    },
-    demo: {
-      label: "SO FUNKTIONIERT'S",
-      title: "In 3 Schritten zum perfekten Turnier",
-      screenshotNote: "",
-      step1: {
-        title: "Turnier konfigurieren",
-        description:
-          "W\u00e4hle Schnellstart oder konfiguriere Blindstruktur, Startchips und Auszahlung individuell.",
-      },
-      step2: {
-        title: "Spieler hinzuf\u00fcgen",
-        description:
-          "F\u00fcge Spieler hinzu oder importiere sie aus deiner Liga. Jeder Spieler wird automatisch getrackt.",
-      },
-      step3: {
-        title: "Spiel starten",
-        description:
-          "Dr\u00fccke Start und der Timer l\u00e4uft. Automatische Blind-Erh\u00f6hungen, Pausen und Sound-Alerts.",
-      },
-    },
-    quickStart: {
-      label: "SCHNELLSTART",
-      title: "In 30 Sekunden startklar",
-      subtitle:
-        "W\u00e4hle einen Modus und starte sofort \u2014 keine Konfiguration n\u00f6tig.",
-      startDirect: "Direkt starten",
-      popular: "BELIEBT",
-      turbo: {
-        title: "Turbo",
-        duration: "~1 Stunde",
-        details: "6 Min Levels \u00b7 10k Chips",
-        description: "Schnelle Action f\u00fcr zwischendurch",
-      },
-      standard: {
-        title: "Standard",
-        duration: "~2,5 Stunden",
-        details: "12 Min Levels \u00b7 20k Chips",
-        description: "Der Klassiker f\u00fcr den Pokerabend",
-      },
-      deepStack: {
-        title: "Deep Stack",
-        duration: "~4 Stunden",
-        details: "20 Min Levels \u00b7 40k Chips",
-        description: "F\u00fcr echte Poker-Enthusiasten",
-      },
-    },
-    testimonials: {
-      label: "STIMMEN",
-      title: "Was Pokerspieler sagen",
-      items: [
-        {
-          quote:
-            "Endlich ein Pokertimer, der einfach funktioniert. Setup in unter einer Minute, und die Blindstruktur passt immer perfekt.",
-          author: "Marco K.",
-          role: "Pokerabend-Organisator",
-        },
-        {
-          quote:
-            "Die Liga-Funktion ist genial. Wir tracken unsere monatlichen Turniere und die Rangliste motiviert alle enorm.",
-          author: "Stefan W.",
-          role: "Liga-Leiter",
-        },
-        {
-          quote:
-            "Kein Download, keine Anmeldung, einfach \u00f6ffnen und spielen. So muss ein modernes Tool sein.",
-          author: "Lisa M.",
-          role: "Gelegenheits-Spielerin",
-        },
-      ],
-    },
-    support: {
-      navLabel: "Unterst\u00fctzen",
-      label: "UNTERST\u00dcTZEN",
-      title: "Magst du mir einen Kaffee ausgeben?",
-      subtitle:
-        "7Mountain Poker ist und bleibt kostenlos, werbefrei und ohne Anmeldung. Wenn die App deinen Pokerabend besser macht, freue ich mich \u00fcber einen freiwilligen Beitrag.",
-      pageIntro:
-        "7Mountain Poker entsteht in der Freizeit \u2014 ohne Werbung und ohne Paywall. Jeder freiwillige Beitrag hilft, das Hosting zu bezahlen und neue Features zu entwickeln. Komplett freiwillig und ohne Gegenleistung.",
-      disclaimer:
-        "Freiwillige Unterst\u00fctzung ohne Gegenleistung. Alle Beitr\u00e4ge flie\u00dfen direkt in Entwicklung und Hosting.",
-      thanks: "Danke, dass du Indie-Software unterst\u00fctzt.",
-      backHome: "Zur\u00fcck zur Startseite",
-      options: {
-        buyMeACoffee: {
-          name: "Buy Me a Coffee",
-          desc: "Spendier einen Kaffee \u2014 schnell und unkompliziert, ganz ohne Konto.",
-        },
-        paypal: {
-          name: "PayPal",
-          desc: "Direkte Spende per PayPal \u2014 einmalig und in beliebiger H\u00f6he.",
-        },
-      },
-    },
-    cta: {
-      title: "Bereit f\u00fcr dein n\u00e4chstes Turnier?",
-      subtitle:
-        "Starte jetzt kostenlos \u2014 kein Account n\u00f6tig, keine Werbung, keine versteckten Kosten.",
-      button: "Jetzt Turnier starten",
-      features: [
-        "100% kostenlos",
-        "Keine Anmeldung",
-        "Sofort einsatzbereit",
-      ],
-    },
-    footer: {
-      tagline: "Der professionelle Poker-Turnier-Timer.",
-      product: "Produkt",
-      featurePages: "Features",
-      legal: "Rechtliches",
-      links: {
-        features: "Features",
-        quickStart: "Schnellstart",
-        app: "App starten",
-        support: "Unterstützen",
-        imprint: "Impressum",
-        privacy: "Datenschutz",
-      },
-      copyright: "\u00a9 2026 7Mountain Poker. Alle Rechte vorbehalten.",
+const de = {
+  support: {
+    navLabel: "Unterstützen",
+    label: "Freiwilliger Beitrag",
+    title: "Einen Kaffee für die Entwicklung?",
+    subtitle:
+      "Du nutzt den Timer regelmäßig? Wenn du möchtest, kannst du mir bei den Kosten für Hosting und Entwicklung helfen.",
+    pageIntro:
+      "Ich entwickle 7Mountain Poker in meiner Freizeit. Wenn dir die App den Pokerabend erleichtert, kannst du das Projekt hier unterstützen. Alle Funktionen bleiben kostenlos.",
+    disclaimer: "Freiwillig und ohne Gegenleistung. Der Link öffnet die Seite des Anbieters.",
+    thanks: "Danke für deine Unterstützung!",
+    backHome: "Zurück zur Startseite",
+    options: {
+      buyMeACoffee: { name: "Buy Me a Coffee", desc: "Einen Kaffee ausgeben" },
+      paypal: { name: "PayPal", desc: "Zum PayPal-Pool" },
     },
   },
-  en: {
-    nav: {
-      features: "Features",
-      tvRemote: "TV & Remote",
-      howItWorks: "How it works",
-      quickStart: "Quick Start",
-      testimonials: "Testimonials",
-      blog: "Blog",
-      startNow: "Start now",
-      support: "Support",
-    },
-    hero: {
-      title: "Your poker tournament.",
-      titleAccent: "Perfectly timed.",
-      subtitle:
-        "The professional tournament timer for your poker night. Blind structure, player management, leagues and series \u2014 all in one app.",
-      cta: "Start tournament",
-      ctaSecondary: "Discover features",
-      badge: "Free & no signup required",
-      stats: [
-        { value: "590+", label: "Voice announcements" },
-        { value: "20+", label: "Pro tools" },
-        { value: "100%", label: "Free" },
-        { value: "PWA", label: "Works offline" },
-      ],
-    },
-    features: {
-      label: "FEATURES",
-      title: "Everything you need for your tournament",
-      subtitle:
-        "From a quick round with friends to a league tournament \u2014 7Mountain Poker has you covered.",
-      advancedLabel: "ADVANCED FEATURES",
-      learnMore: "Learn more",
-      timer: {
-        title: "Tournament Timer",
-        description:
-          "Precise countdown with automatic blind level changes. Pause function and sound alerts included.",
-      },
-      blinds: {
-        title: "Blind Structure Generator",
-        description:
-          "Automatic generation of optimal blind structures. Drag & drop reordering, blinds-by-end-time and Big Blind Ante support.",
-      },
-      players: {
-        title: "Players & Leagues",
-        description:
-          "Player management with search filter, duplicate detection and automatic import from league game days. League charts and rankings across tournaments.",
-      },
-      series: {
-        title: "Series Mode",
-        description:
-          "Organize tournament series with automatic point calculation and rankings.",
-      },
-      tv: {
-        title: "TV Mode",
-        description:
-          "Display the timer on TV or projector. 4 layouts and 8 rotating info screens for the ultimate tournament experience.",
-      },
-      remote: {
-        title: "Remote Control",
-        description:
-          "Control the tournament from your smartphone \u2014 even with multiple controllers at once. Admin and viewer roles for flexible control.",
-      },
-      voice: {
-        title: "Voice Announcements",
-        description:
-          "590 professional audio announcements with 4 categories (voice, effects, countdown, hints). Upload your own custom sounds.",
-      },
-      pwa: {
-        title: "PWA & Offline",
-        description:
-          "Install the app on any device. Works fully offline with status indicator \u2014 all sounds included.",
-      },
-    },
-    tvRemote: {
-      label: "TV & REMOTE CONTROL",
-      title: "Your tournament on the big screen",
-      subtitle:
-        "Display the timer on your TV and control everything from your smartphone \u2014 with multiple controllers at once.",
-      tv: {
-        title: "TV Mode",
-        description:
-          "Fullscreen display for TV, projector or second monitor. 8 rotating info screens show timer, blinds, players, payouts, side pots, league and more. Admin and viewer roles for flexible control.",
-        layouts: ["Standard 55/45", "Compact 40/60", "Timer-Only", "Ultra Large 70/30"],
-        screens: ["Timer", "Blinds", "Countdown", "Players", "Payouts", "Blind Structure", "Seating", "League", "Side Pots"],
-      },
-      remote: {
-        title: "Smartphone Remote",
-        description:
-          "Scan QR code and your phone becomes a remote control. Multi-controller support for multiple smartphones simultaneously.",
-        qrHint: "Scan QR code \u2014 done",
-        controls: ["Play / Pause", "Next Level", "Change Dealer", "Sound On/Off", "Call the Clock", "Manage Players"],
-      },
-    },
-    proFeatures: {
-      label: "PRO FEATURES",
-      title: "More than just a timer",
-      subtitle:
-        "Professional features that take your poker night to the next level.",
-      voiceItem: {
-        title: "590 Voice Announcements",
-        description:
-          "Professional ElevenLabs voices (DE + EN) for level changes, breaks, bubble, eliminations and more. Upload custom audio files and control 4 independent categories.",
-      },
-      templates: {
-        title: "Templates & Presets",
-        description:
-          "Save your favorite configurations and load them anytime. JSON export and import for easy sharing.",
-      },
-      keyboard: {
-        title: "Keyboard Shortcuts",
-        description:
-          "Full keyboard shortcuts for power users. Control timer, levels, sound and players instantly via keyboard.",
-      },
-      dealMaking: {
-        title: "Deal-Making / Chop",
-        description:
-          "Final table deals with 3 methods: ICM Chop, Chip Chop and Even Split. Manual adjustment via sliders and deal confirmation with payout overview.",
-      },
-      rebuy: {
-        title: "Rebuy, Add-On & Re-Entry",
-        description:
-          "Complete rebuy system with add-ons, bounties and re-entry. Players can re-enter after elimination with a fresh stack.",
-      },
-      statistics: {
-        title: "Statistics Dashboard",
-        description:
-          "Interactive trend charts for profit, ROI and cash rate. Sortable player table with time filters \u2014 everything at a glance.",
-      },
-      history: {
-        title: "History & Tournament Cloning",
-        description:
-          "Complete tournament history with player statistics. Repeat past tournaments with one click \u2014 same blinds, structure and players.",
-      },
-    },
-    powerTools: {
-      label: "POWER TOOLS",
-      title: "More power under the hood",
-      subtitle: "Advanced tools for tournament directors who don't compromise.",
-      sidePot: {
-        title: "Side Pot Calculator",
-        description: "Interactive calculator for multi-way all-in situations. Automatic calculation of main and side pots with winner assignment.",
-      },
-      icm: {
-        title: "ICM Calculator",
-        description: "Independent Chip Model for fair tournament equity. Direct integration with the deal-making calculator for professional chop negotiations.",
-      },
-      payoutSim: {
-        title: "Payout Simulator",
-        description: "Dynamic payout preview with slider. Simulate payouts based on remaining players in real-time.",
-      },
-      bounty: {
-        title: "Bounty & Mystery Bounty",
-        description: "Bounty tournaments with mystery bounty support. Automatic bounty calculation and tracking.",
-      },
-      multiTable: {
-        title: "Multi-Table Support",
-        description: "Manage multiple tables simultaneously. Automatic table balancing and player redistribution.",
-      },
-      autoSave: {
-        title: "Auto-Save & Resume",
-        description: "Tournaments are saved automatically to IndexedDB. Browser crash or slow connection? No problem \u2014 safety timeout guarantees app startup.",
-      },
-      tournamentLog: {
-        title: "Tournament Log",
-        description: "Real-time event log with filters. Eliminations, rebuys, level changes — everything documented and copyable.",
-      },
-      themes: {
-        title: "Themes & Backgrounds",
-        description: "7+ accent colors and 9 background images — from casino felt to dark wood. Make the app yours.",
-      },
-      casting: {
-        title: "AirPlay & Chromecast",
-        description: "Stream the timer wirelessly to any screen. Supports AirPlay, Google Cast and HDMI.",
-      },
-      handForHand: {
-        title: "Hand-for-Hand",
-        description: "Bubble play mode for synchronized play at all tables. Fair and professional.",
-      },
-      lateReg: {
-        title: "Late Registration",
-        description: "Late registration with configurable time window. Automatic prize pool adjustment.",
-      },
-      guidedTour: {
-        title: "Setup Wizard & Tour",
-        description: "Guided 6-step setup wizard for first-time users plus interactive walkthrough. From first open to tournament in under 2 minutes.",
-      },
-      callTheClock: {
-        title: "Call the Clock",
-        description: "Shot clock with configurable countdown (10\u2013300 sec). Tension beeps in the final 10 seconds. Activate via keyboard shortcut (C).",
-      },
-      exports: {
-        title: "Advanced Exports",
-        description: "Text, CSV, Hendon Mob and blind structure export. Cloud sharing via Web Share API or direct download.",
-      },
-    },
-    demo: {
-      label: "HOW IT WORKS",
-      title: "3 steps to the perfect tournament",
-      screenshotNote: "Screenshots show the German interface. The app fully supports English.",
-      step1: {
-        title: "Configure tournament",
-        description:
-          "Choose quick start or individually configure blind structure, starting chips and payout.",
-      },
-      step2: {
-        title: "Add players",
-        description:
-          "Add players or import them from your league. Every player is automatically tracked.",
-      },
-      step3: {
-        title: "Start the game",
-        description:
-          "Press start and the timer runs. Automatic blind increases, breaks and sound alerts.",
-      },
-    },
-    quickStart: {
-      label: "QUICK START",
-      title: "Ready in 30 seconds",
-      subtitle: "Choose a mode and start immediately \u2014 no setup needed.",
-      startDirect: "Start now",
-      popular: "POPULAR",
-      turbo: {
-        title: "Turbo",
-        duration: "~1 hour",
-        details: "6 min levels \u00b7 10k chips",
-        description: "Quick action for in between",
-      },
-      standard: {
-        title: "Standard",
-        duration: "~2.5 hours",
-        details: "12 min levels \u00b7 20k chips",
-        description: "The classic for poker night",
-      },
-      deepStack: {
-        title: "Deep Stack",
-        duration: "~4 hours",
-        details: "20 min levels \u00b7 40k chips",
-        description: "For true poker enthusiasts",
-      },
-    },
-    testimonials: {
-      label: "TESTIMONIALS",
-      title: "What poker players say",
-      items: [
-        {
-          quote:
-            "Finally a poker timer that just works. Setup in under a minute, and the blind structure always fits perfectly.",
-          author: "Marco K.",
-          role: "Poker night organizer",
-        },
-        {
-          quote:
-            "The league feature is brilliant. We track our monthly tournaments and the rankings motivate everyone enormously.",
-          author: "Stefan W.",
-          role: "League director",
-        },
-        {
-          quote:
-            "No download, no signup, just open and play. That's how a modern tool should be.",
-          author: "Lisa M.",
-          role: "Casual player",
-        },
-      ],
-    },
-    support: {
-      navLabel: "Support",
-      label: "SUPPORT",
-      title: "Care to buy me a coffee?",
-      subtitle:
-        "7Mountain Poker is and stays free, ad-free and signup-free. If the app makes your poker night better, I'd be thrilled about a voluntary contribution.",
-      pageIntro:
-        "7Mountain Poker is built in my spare time — no ads or paywall. Every voluntary contribution helps cover hosting and build new features. Completely voluntary, with nothing expected in return.",
-      disclaimer:
-        "Voluntary support with nothing in return. Every contribution goes straight into development and hosting.",
-      thanks: "Thanks for supporting indie software.",
-      backHome: "Back to homepage",
-      options: {
-        buyMeACoffee: {
-          name: "Buy Me a Coffee",
-          desc: "Buy me a coffee — quick and easy, no account needed.",
-        },
-        paypal: {
-          name: "PayPal",
-          desc: "Direct donation via PayPal — one-time, any amount you like.",
-        },
-      },
-    },
-    cta: {
-      title: "Ready for your next tournament?",
-      subtitle:
-        "Start now for free \u2014 no account needed, no ads, no hidden costs.",
-      button: "Start tournament now",
-      features: ["100% free", "No signup", "Ready instantly"],
-    },
-    footer: {
-      tagline: "The professional poker tournament timer.",
-      product: "Product",
-      featurePages: "Features",
-      legal: "Legal",
-      links: {
-        features: "Features",
-        quickStart: "Quick Start",
-        app: "Launch app",
-        support: "Support",
-        imprint: "Imprint",
-        privacy: "Privacy",
-      },
-      copyright: "\u00a9 2026 7Mountain Poker. All rights reserved.",
+  highlights: ["Blinds & Timer", "TV-Modus", "Fernbedienung", "Poker-Liga"],
+  captions: [
+    "Automatische Levelwechsel",
+    "Uhr und Spielstände",
+    "Direkt vom Smartphone",
+    "Ranglisten und Statistiken",
+  ],
+  gallery: "Ein Blick in die App",
+  slides: [
+    [
+      "TV & Fernbedienung",
+      "Alle sehen die Uhr. Du bleibst am Tisch.",
+      "Zeige Blinds, Pausen und die aktiven Spieler auf dem großen Bildschirm. Vom Handy aus hältst du die Uhr an oder gibst den Dealer-Button weiter.",
+    ],
+    [
+      "Blindstruktur",
+      "Wann wollt ihr fertig sein?",
+      "Wähle ein Tempo oder gib die gewünschte Dauer vor. Der Generator plant Level und Pausen. Selbst im Spiel kannst du kommende Blinds und Antes ändern.",
+    ],
+    [
+      "Turnieruhr",
+      "Die Uhr im Fokus",
+      "Blende die Seitenleisten mit F aus. Aktuelle und nächste Blinds bleiben sichtbar. Auf Wunsch sagt die App den Levelwechsel auf Deutsch oder Englisch an.",
+    ],
+    [
+      "Liga & Statistik",
+      "Wer liegt in der Liga vorn?",
+      "Verfolge die Punkte über alle Spieltage. Vergleiche zwei Saisons im Spielerprofil oder sieh im direkten Duell nach, wer öfter vorne lag.",
+    ],
+    [
+      "Zuschauerlink",
+      "Mitfiebern von überall",
+      "Teile die Uhr per Link oder QR-Code mit bis zu acht Geräten. Alle mit dem Link sehen Blinds, Ante, Pausen und Spielerzahl. Namen und Steuerung bleiben privat. Du kannst die Freigabe jederzeit beenden.",
+    ],
+  ],
+
+  tools: "Am Spieltisch",
+  latest: "Neu in Version 7.24",
+  now: "Führe doppelte Spielerprofile zusammen, ohne alte Ergebnisse zu überschreiben. Über einen gemeinsamen Link können bis zu acht Gäste die Turnieruhr live verfolgen.",
+  questions: [
+    [
+      "Wie organisiere ich mehrere Tische?",
+      "Im Schnellstart sind bis zu 48 Spieler möglich, im Spielerbereich kannst du bis zu 96 freischalten. Verteile die Plätze, gleiche Tische aus und führe die letzten Spieler am Final Table zusammen. Mit Hand für Hand synchronisierst du die Tische kurz vor der Bubble.",
+    ],
+    [
+      "Kann ich Fehler im laufenden Turnier korrigieren?",
+      "Nimm einen Rebuy oder ein Ausscheiden zurück. Für falsche Buchungen gibt es die Stornofunktion. Das letzte Ausscheiden bestätigst du am Hauptgerät.",
+    ],
+    [
+      "Wie einigen wir uns am Final Table?",
+      "Bei zwei bis sechs aktiven Spielern kannst du eine gleichmäßige Aufteilung, einen Chip Chop oder einen ICM-Deal vergleichen. Für die letzten beiden trägst du zuerst alle Chipstände ein.",
+    ],
+    [
+      "Welche Spielvarianten gibt es?",
+      "Aktiviere Rebuy, Add-on, Re-Entry oder Bounty in der Einrichtung. Wähle zwischen festem Kopfgeld, Progressive KO und Mystery Bounty. Bei einem All-in mit unterschiedlichen Stacks hilft der Side-Pot-Rechner.",
+    ],
+    [
+      "Kann ich ein Turnier fortsetzen?",
+      "Öffne die App im selben Browserprofil und wähle „Fortsetzen“. Die Uhr wartet auf dein Startsignal. Du kannst auch eine Vorlage speichern oder sie per 7MPX-Link weitergeben.",
+    ],
+    [
+      "Was funktioniert ohne Internet?",
+      "Öffne die App vor dem Spiel einmal online. Timer und lokale TV-Anzeige laufen danach offline. Lade für Ansagen vorab das Sprachpaket unter „Datensicherung“. Für die Kopplung mit Handy oder einem anderen Gerät brauchst du Internet.",
+    ],
+    [
+      "Wie sichere ich die Ergebnisse?",
+      "Die Daten bleiben im verwendeten Browserprofil. Sichere sie vor einem Gerätewechsel als Datei. Blindplan, Ergebnis und Ligatabelle lassen sich drucken, die Tabelle auch als PDF exportieren.",
+    ],
+  ],
+  knockout: "Progressive KO",
+  knockoutInfo:
+    "Bei jedem K. o. wird das Kopfgeld geteilt. Einen Teil bekommst du sofort, der Rest erhöht dein eigenes Kopfgeld. Wer das Turnier gewinnt, behält auch das eigene Kopfgeld.",
+  start: "Wie lange wollt ihr spielen?",
+  instructions:
+    "Öffne die App und überspringe bei Bedarf den Assistenten. Wähle unter „Schnellstart“ neben der Vorlage „Direkt starten“, stelle die Spielerzahl ein und tippe auf „Los!“.",
+  speed: "Dauer ca.",
+  level: "Min. pro Level",
+  stack: "Startchips",
+  read: "Zum Guide",
+  tips: "Tipps für dein Homegame",
+  guides: ["Das erste Turnier planen", "Chips richtig verteilen", "Eine Poker-Liga gründen"],
+  privacy: "Datenschutz",
+  legal: "Impressum",
+};
+
+const en: typeof de = {
+  support: {
+    navLabel: "Support",
+    label: "Optional support",
+    title: "Buy the developer a coffee?",
+    subtitle: "Enjoy using the timer? You can help cover hosting and development costs.",
+    pageIntro:
+      "I build 7Mountain Poker in my spare time. If the app makes poker night easier, you can support the project here. All features remain free.",
+    disclaimer: "Support is voluntary and comes with no perks. Links open the provider’s website.",
+    thanks: "Thanks for supporting the project!",
+    backHome: "Back to home",
+    options: {
+      buyMeACoffee: { name: "Buy Me a Coffee", desc: "Treat me to a coffee" },
+      paypal: { name: "PayPal", desc: "Visit the PayPal pool" },
     },
   },
-} as const;
+  highlights: ["Blinds & timer", "TV mode", "Remote control", "Poker league"],
+  captions: [
+    "Automatic level changes",
+    "Clock and standings",
+    "From your phone",
+    "Rankings and stats",
+  ],
+  gallery: "Inside the app",
+  slides: [
+    [
+      "TV & remote",
+      "The clock on TV. You at the table.",
+      "Show blinds, breaks and remaining players on the big screen. Pause the timer or move the dealer button from your phone.",
+    ],
+    [
+      "Blind schedule",
+      "When do you want to finish?",
+      "Pick a pace or set your target duration. The generator plans levels and breaks. Adjust upcoming blinds and antes even after play starts.",
+    ],
+    [
+      "Tournament timer",
+      "Focus on the clock",
+      "Press F to hide the sidebars. Current and upcoming blinds stay visible. Turn on voice announcements for level changes in English or German.",
+    ],
+    [
+      "Leagues & stats",
+      "Who’s catching up?",
+      "Follow the points race across game days. Compare two seasons in a player profile or see who came out ahead more often in a head-to-head matchup.",
+    ],
+    [
+      "Spectator link",
+      "Watch from anywhere",
+      "Share the clock via link or QR code with up to eight devices. Anyone with the link sees blinds, antes, breaks and player counts. Names and controls stay private. End access at any time.",
+    ],
+  ],
 
-export type Translations = (typeof translations)[Locale];
+  tools: "At the table",
+  latest: "New in version 7.24",
+  now: "Merge duplicate player profiles without overwriting original results. Up to eight guests can follow the live clock with one shared link.",
+  questions: [
+    [
+      "How do I run multiple tables?",
+      "Quick start supports up to 48 players. Enable up to 96 in the player settings. Assign seats, balance tables and bring the remaining players to the final table. Hand-for-hand mode keeps tables in sync near the bubble.",
+    ],
+    [
+      "Can I correct mistakes during play?",
+      "Undo rebuys or eliminations. Reverse incorrect payments in the ledger. The host confirms the last elimination.",
+    ],
+    [
+      "How do we agree on a final table deal?",
+      "With two to six players left, compare an even split, a chip chop or an ICM deal. Enter all remaining stacks for the latter two.",
+    ],
+    [
+      "Which formats can we play?",
+      "Enable rebuys, add-ons, re-entry or bounties during setup. Choose fixed bounty, Progressive KO or Mystery Bounty. The side pot calculator handles all-ins with different stack sizes.",
+    ],
+    [
+      "Can I resume a tournament?",
+      "Open the app in the same browser profile and choose Resume. The clock waits for you to start it. You can also save a template or share it via a 7MPX link.",
+    ],
+    [
+      "What works offline?",
+      "Open the app online before game night. The clock and local TV window then work offline. Download the voice pack in advance for offline announcements. Pairing your phone or another device needs internet access.",
+    ],
+    [
+      "How can I save my results?",
+      "Data stays in your browser profile. Export a backup before switching devices. Print blind schedules, results and standings or export standings as a PDF.",
+    ],
+  ],
+  knockout: "Progressive KO",
+  knockoutInfo:
+    "Each knockout splits the eliminated player’s bounty. You receive one part immediately and the rest increases your own bounty.",
+  start: "How long do you want to play?",
+  instructions:
+    "Open the app and skip the wizard if needed. Choose Quick Start next to your preset, set the player count and tap Go!",
+  speed: "About",
+  level: "min per level",
+  stack: "starting chips",
+  read: "Read the guide",
+  tips: "Home game guides",
+  guides: ["Plan your first tournament", "Distribute your chips", "Start a poker league"],
+  privacy: "Privacy",
+  legal: "Legal notice",
+};
 
-export function getTranslations(locale: Locale): Translations {
-  return translations[locale];
-}
+export type Translations = typeof de;
+export const getTranslations = (locale: Locale) => (locale === "de" ? de : en);

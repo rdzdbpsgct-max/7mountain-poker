@@ -20,7 +20,7 @@ export async function GET(req: Request) {
           justifyContent: "space-between",
           padding: "72px",
           background:
-            "radial-gradient(120% 90% at 50% -10%, #16283500 0%, #0a1118 60%), linear-gradient(135deg, #0a1118 0%, #15232f 55%, #0a1118 100%)",
+            "radial-gradient(120% 90% at 50% -10%, #16283500 0%, #080e18 60%), linear-gradient(135deg, #080e18 0%, #15232f 55%, #080e18 100%)",
           fontFamily: "system-ui, sans-serif",
           position: "relative",
           overflow: "hidden",
@@ -99,7 +99,7 @@ export async function GET(req: Request) {
         {/* Bottom: meta */}
         <div style={{ display: "flex", alignItems: "center", gap: "12px", color: "#34d399", fontSize: "24px", fontWeight: 600 }}>
           <div style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#10b981" }} />
-          7mountainpoker.vercel.app · Kostenlos & ohne Anmeldung
+          7mountain-poker.vercel.app · Kostenlos & ohne Anmeldung
         </div>
       </div>
     ),

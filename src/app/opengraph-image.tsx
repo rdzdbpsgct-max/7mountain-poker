@@ -1,140 +1,55 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
-export const alt = "7Mountain Poker - Kostenloser Poker Turnier Timer";
+export const alt = "7Mountain Poker – dein Turnier-Timer für Homegames";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function Image() {
+export default function Image() {
   return new ImageResponse(
-    (
+    <div
+      style={{
+        display: "flex",
+        background: "#080e18",
+        color: "white",
+        width: "100%",
+        height: "100%",
+        alignItems: "center",
+        padding: "60px",
+        justifyContent: "space-between",
+      }}
+    >
+      <div style={{ display: "flex", flexDirection: "column", width: 550 }}>
+        <div style={{ color: "#32daa0", fontSize: 35, marginBottom: 48 }}>7Mountain Poker</div>
+        <div style={{ fontWeight: 700, fontSize: 61 }}>Dein Pokerturnier.</div>
+        <div style={{ fontWeight: 700, fontSize: 61, color: "#32daa0" }}>Deine Regeln.</div>
+        <div style={{ fontSize: 27, marginTop: 50 }}>Kostenlos und ohne Anmeldung</div>
+      </div>
       <div
         style={{
-          width: "100%",
-          height: "100%",
           display: "flex",
-          flexDirection: "column",
+          width: 475,
+          padding: 44,
+          background: "#111b2b",
+          borderRadius: 32,
+          border: "2px solid #293447",
           alignItems: "center",
-          justifyContent: "center",
-          background: "linear-gradient(135deg, #0a1118 0%, #15232f 55%, #0a1118 100%)",
-          fontFamily: "system-ui, sans-serif",
-          position: "relative",
-          overflow: "hidden",
+          flexDirection: "column",
         }}
       >
-        {/* Subtle poker felt glow */}
+        <div style={{ color: "#32daa0", fontSize: 27 }}>LEVEL 4</div>
+        <div style={{ fontSize: 125, fontWeight: 700 }}>09:44</div>
         <div
           style={{
-            position: "absolute",
-            width: "800px",
-            height: "800px",
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(16,185,129,0.08) 0%, transparent 70%)",
-            top: "-200px",
-            left: "200px",
+            height: 6,
+            width: 365,
+            background: "#32daa0",
+            borderRadius: 4,
+            margin: "15px 0 25px",
           }}
         />
-
-        {/* Card suits decorative */}
-        <div
-          style={{
-            position: "absolute",
-            top: "40px",
-            left: "60px",
-            fontSize: "80px",
-            color: "rgba(16,185,129,0.06)",
-            display: "flex",
-            gap: "30px",
-          }}
-        >
-          <span>♠</span>
-          <span>♥</span>
-          <span>♦</span>
-          <span>♣</span>
-        </div>
-
-        {/* Logo */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "12px",
-            fontSize: "52px",
-            fontWeight: 900,
-            color: "#f1f5f9",
-            marginBottom: "16px",
-          }}
-        >
-          <span style={{ color: "#f1f5f9" }}>♠ ♥</span>
-          <span>7Mountain Poker</span>
-          <span style={{ color: "#f1f5f9" }}>♦ ♣</span>
-        </div>
-
-        {/* Subtitle */}
-        <div
-          style={{
-            fontSize: "28px",
-            color: "#94a3b8",
-            marginBottom: "32px",
-          }}
-        >
-          Tournament Timer
-        </div>
-
-        {/* Feature badges */}
-        <div
-          style={{
-            display: "flex",
-            gap: "16px",
-            flexWrap: "wrap",
-            justifyContent: "center",
-          }}
-        >
-          {["TV-Modus", "Fernbedienung", "Ligen", "ICM-Rechner", "590 Ansagen"].map(
-            (f) => (
-              <div
-                key={f}
-                style={{
-                  padding: "8px 20px",
-                  borderRadius: "999px",
-                  background: "rgba(16,185,129,0.12)",
-                  border: "1px solid rgba(16,185,129,0.25)",
-                  color: "#10b981",
-                  fontSize: "18px",
-                  fontWeight: 600,
-                }}
-              >
-                {f}
-              </div>
-            )
-          )}
-        </div>
-
-        {/* Bottom badge */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: "40px",
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-            color: "#10b981",
-            fontSize: "20px",
-            fontWeight: 600,
-          }}
-        >
-          <div
-            style={{
-              width: "10px",
-              height: "10px",
-              borderRadius: "50%",
-              background: "#10b981",
-            }}
-          />
-          Kostenlos & ohne Anmeldung
-        </div>
+        <div style={{ fontSize: 33 }}>Blinds 100 / 200</div>
       </div>
-    ),
-    { ...size }
+    </div>,
+    size,
   );
 }

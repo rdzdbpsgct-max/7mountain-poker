@@ -207,14 +207,14 @@ const t = {
 };
 
 export default function PokerLigaOrganisierenContent() {
-  const { locale, setLocale } = useLocale();
+  const { locale } = useLocale();
   const c = t[locale];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <SubpageHeader locale={locale} setLocale={setLocale} backHref="/blog" backLabel={{ de: "← Blog", en: "← Blog" }} />
+      <SubpageHeader locale={locale} backHref="/blog" backLabel={{ de: "← Blog", en: "← Blog" }} />
       <BreadcrumbJsonLd items={[{ name: "Blog", href: "/blog" }, { name: "Poker Liga organisieren", href: "/blog/poker-liga-organisieren" }]} />
-      <article className="mx-auto max-w-3xl px-4 py-16">
+      <main><article className="mx-auto max-w-3xl px-4 pt-6 pb-16">
         <div className="flex flex-wrap gap-2 mb-4">
           {c.tags.map((tag) => (
             <span key={tag} className="rounded-full bg-emerald/10 border border-emerald/20 px-3 py-0.5 text-xs text-emerald">{tag}</span>
@@ -264,7 +264,7 @@ export default function PokerLigaOrganisierenContent() {
           <p className="text-muted leading-relaxed">{c.model1Desc}</p>
           <div className="rounded-xl border border-border/50 bg-surface/40 p-4">
             <table className="w-full text-sm">
-              <thead><tr className="text-left text-muted/70"><th className="pb-2">{locale === "de" ? "Platz" : "Place"}</th><th className="pb-2">1.</th><th className="pb-2">2.</th><th className="pb-2">3.</th><th className="pb-2">4.</th><th className="pb-2">5.</th><th className="pb-2">6.</th><th className="pb-2">7.</th></tr></thead>
+              <thead><tr className="text-left text-muted"><th className="pb-2">{locale === "de" ? "Platz" : "Place"}</th><th className="pb-2">1.</th><th className="pb-2">2.</th><th className="pb-2">3.</th><th className="pb-2">4.</th><th className="pb-2">5.</th><th className="pb-2">6.</th><th className="pb-2">7.</th></tr></thead>
               <tbody className="text-muted">
                 <tr><td className="py-1 font-medium text-foreground">{locale === "de" ? "Punkte" : "Points"}</td><td>10</td><td>7</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
               </tbody>
@@ -348,7 +348,7 @@ export default function PokerLigaOrganisierenContent() {
               href="https://7mountainpoker.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-xl bg-emerald px-8 py-4 text-lg font-bold text-white transition-all hover:bg-emerald-dark glow-emerald"
+              className="action"
             >
               <span>▶</span> {c.ctaButton}
             </a>
@@ -365,7 +365,7 @@ export default function PokerLigaOrganisierenContent() {
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 4l4 4-4 4" /></svg>
           </Link>
         </div>
-      </article>
+      </article></main>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
 const fontDisplay = Bricolage_Grotesque({
@@ -24,13 +25,13 @@ const fontMono = JetBrains_Mono({
 const siteUrl = "https://7mountain-poker.vercel.app";
 
 export const viewport: Viewport = {
-  themeColor: "#0a1118",
+  themeColor: "#080e18",
 };
 
 export const metadata: Metadata = {
   title: "Kostenloser Poker Turnier Timer | 7Mountain Poker",
   description:
-    "Kostenloser Poker Turnier Timer mit TV-Modus, Multi-Controller-Fernbedienung, Liga-Charts, Deal-Making, Statistik-Dashboard & 590 Sprachansagen. ICM-Rechner, Call the Clock und mehr. Ohne Anmeldung sofort starten.",
+    "Plane dein Homegame mit dem kostenlosen Poker-Timer. Mit Blindgenerator, TV-Anzeige, Handy-Fernbedienung, Zuschauerlink und Poker-Liga. Ohne Anmeldung.",
   keywords: [
     "poker",
     "tournament",
@@ -58,15 +59,11 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
-    languages: {
-      "de": "/",
-      "en": "/",
-    },
   },
   openGraph: {
     title: "Kostenloser Poker Turnier Timer | 7Mountain Poker",
     description:
-      "Poker Turnier Timer mit TV-Modus, Fernbedienung, Ligen, ICM-Rechner & 590 Sprachansagen. Kostenlos und ohne Anmeldung.",
+      "Poker Turnier Timer mit TV-Modus, Fernbedienung, Ligen, ICM-Rechner & Sprachansagen. Kostenlos und ohne Anmeldung.",
     type: "website",
     url: siteUrl,
     siteName: "7Mountain Poker",
@@ -77,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kostenloser Poker Turnier Timer | 7Mountain Poker",
     description:
-      "Poker Turnier Timer mit TV-Modus, Fernbedienung, Ligen & 590 Sprachansagen. Kostenlos und ohne Anmeldung.",
+      "Poker Turnier Timer mit TV-Modus, Fernbedienung, Ligen & Sprachansagen. Kostenlos und ohne Anmeldung.",
   },
 };
 
@@ -94,7 +91,7 @@ export default function RootLayout({
       alternateName: "7Mountain Poker Tournament Timer",
       description:
         "Professional poker tournament timer with blind structure generator, player management, TV mode, remote control, leagues, ICM calculator and more. Free and no signup required.",
-      url: siteUrl,
+      url: "https://7mountainpoker.vercel.app/",
       applicationCategory: "GameApplication",
       operatingSystem: "Any",
       offers: {
@@ -104,18 +101,20 @@ export default function RootLayout({
       },
       featureList: [
         "Tournament Timer",
+        "Shared spectator link for up to eight devices",
+        "Progressive KO and player profiles",
         "Blind Structure Generator with Drag & Drop",
         "Player Management with Search & Duplicate Detection",
-        "TV Mode with 4 Layouts & Admin/Viewer Roles",
+        "TV Mode with four layouts and up to ten views",
         "Multi-Controller Smartphone Remote",
-        "590 Voice Announcements (DE + EN) + Custom Audio",
-        "League & Series Mode with Charts",
+        "Voice Announcements (DE + EN) + Custom Audio",
+        "Leagues with charts and season comparison",
         "ICM Calculator & Deal-Making (Chop)",
         "Statistics Dashboard with Trend Charts",
         "Side Pot Calculator",
         "Rebuy, Add-On, Bounty & Re-Entry",
         "Call the Clock (Shot Clock)",
-        "Advanced Exports (CSV, Hendon Mob, Cloud)",
+        "League exports (CSV, PDF)",
         "PWA & Offline Support",
         "Setup Wizard & Guided Tour",
       ],
@@ -145,9 +144,6 @@ export default function RootLayout({
   return (
     <html lang="de" className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable} h-full antialiased`}>
       <head>
-        <link rel="alternate" hrefLang="de" href={siteUrl} />
-        <link rel="alternate" hrefLang="en" href={siteUrl} />
-        <link rel="alternate" hrefLang="x-default" href={siteUrl} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdString }}
@@ -155,6 +151,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         {children}
+        <Footer />
         <Analytics />
       </body>
     </html>

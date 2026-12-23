@@ -1,5 +1,5 @@
 import { subpageMeta } from "@/lib/metadata";
-import IcmRechnerContent from "./content";
+import FeaturePage from "@/components/FeaturePage";
 
 export const metadata = subpageMeta({
   title: "ICM Rechner für Poker Turniere | 7Mountain Poker",
@@ -10,5 +10,5 @@ export const metadata = subpageMeta({
 });
 
 export default function IcmRechnerPage() {
-  return <IcmRechnerContent />;
+  return <FeaturePage slug="icm-rechner" />;
 }

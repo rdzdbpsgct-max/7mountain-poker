@@ -1,11 +1,4 @@
-/**
- * Zentrale Konfiguration für Spenden-/Unterstützungs-Links.
- *
- * → Zum Aktivieren von PayPal: PAYPAL_URL unten durch deinen echten Link ersetzen
- *   (z. B. "https://www.paypal.com/paypalme/deinname"). Solange hier der Platzhalter
- *   steht, wird die PayPal-Karte automatisch ausgeblendet — es entstehen keine toten Links.
- */
-
+/** Freiwillige Unterstützung über externe Anbieter. */
 const PAYPAL_PLACEHOLDER = "PAYPAL_LINK_HERE";
 
 export const SUPPORT_LINKS = {

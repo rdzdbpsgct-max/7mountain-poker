@@ -228,14 +228,13 @@ const t = {
 };
 
 export default function PerfekteBlindstrukturContent() {
-  const { locale, setLocale } = useLocale();
+  const { locale } = useLocale();
   const c = t[locale];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SubpageHeader
         locale={locale}
-        setLocale={setLocale}
         backHref="/blog"
         backLabel={{ de: "← Blog", en: "← Blog" }}
       />
@@ -246,7 +245,7 @@ export default function PerfekteBlindstrukturContent() {
           { name: "Perfekte Blindstruktur", href: "/blog/perfekte-blindstruktur" },
         ]}
       />
-      <article className="mx-auto max-w-3xl px-4 py-16">
+      <main><article className="mx-auto max-w-3xl px-4 pt-6 pb-16">
         <div className="flex flex-wrap gap-2 mb-4">
           <span className="rounded-full bg-emerald/10 border border-emerald/20 px-3 py-0.5 text-xs text-emerald">
             {c.tag1}
@@ -286,7 +285,7 @@ export default function PerfekteBlindstrukturContent() {
           <div className="rounded-xl border border-border/50 bg-surface/40 p-4 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-muted/70">
+                <tr className="text-left text-muted">
                   <th className="pb-2">{c.thLevel}</th>
                   <th className="pb-2">{c.thSB}</th>
                   <th className="pb-2">{c.thBB}</th>
@@ -382,7 +381,7 @@ export default function PerfekteBlindstrukturContent() {
               href="https://7mountainpoker.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-xl bg-emerald px-8 py-4 text-lg font-bold text-white transition-all hover:bg-emerald-dark glow-emerald"
+              className="action"
             >
               <span>&#x25B6;</span> {c.ctaButton}
             </a>
@@ -423,7 +422,7 @@ export default function PerfekteBlindstrukturContent() {
             </svg>
           </Link>
         </div>
-      </article>
+      </article></main>
     </div>
   );
 }

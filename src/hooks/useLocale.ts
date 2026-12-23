@@ -1,33 +1,48 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import type { Locale } from "@/lib/i18n";
+export type { Locale };
 
-export type Locale = "de" | "en";
+const key = "7mp-locale";
+const event = "7mp-language";
+let fallback: Locale | undefined;
 
-const STORAGE_KEY = "7mp-locale";
+function readLocale(): Locale {
+  if (fallback) return fallback;
+  try {
+    return localStorage.getItem(key) === "en" ? "en" : "de";
+  } catch {
+    return "de";
+  }
+}
+
+function subscribe(update: () => void) {
+  window.addEventListener(event, update);
+  window.addEventListener("storage", update);
+  return () => {
+    window.removeEventListener(event, update);
+    window.removeEventListener("storage", update);
+  };
+}
+
+function setLocale(locale: Locale) {
+  try {
+    localStorage.setItem(key, locale);
+    fallback = undefined;
+  } catch {
+    fallback = locale;
+  }
+  window.dispatchEvent(new Event(event));
+}
 
 export function useLocale() {
-  // Lazy init from localStorage — same pattern as LanguageContext
-  const [locale, setLocaleState] = useState<Locale>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        if (localStorage.getItem(STORAGE_KEY) === "en") return "en";
-      } catch {
-        // Private browsing or localStorage unavailable
-      }
-    }
-    return "de";
-  });
-
-  const setLocale = useCallback((l: Locale) => {
-    setLocaleState(l);
-    try {
-      localStorage.setItem(STORAGE_KEY, l);
-    } catch {
-      // Ignore
-    }
-    document.documentElement.lang = l;
-  }, []);
-
+  const locale = useSyncExternalStore(subscribe, readLocale, (): Locale => "de");
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    return () => {
+      document.documentElement.lang = "de";
+    };
+  }, [locale]);
   return { locale, setLocale };
 }

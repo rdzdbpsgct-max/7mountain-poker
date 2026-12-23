@@ -1,5 +1,5 @@
 import { supportProviders, type SupportProviderId } from "@/lib/support";
-import type { Translations } from "./LanguageContext";
+import type { Translations } from "@/lib/i18n";
 
 const brandIcons: Record<SupportProviderId, React.ReactNode> = {
   // Coffee cup (Buy Me a Coffee vibe)
@@ -38,7 +38,7 @@ export default function SupportOptions({ t }: { t: Translations["support"] }) {
             href={p.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="card-sheen group flex items-start gap-4 rounded-2xl border border-border/60 bg-surface/50 p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-hover/60 hover:shadow-lg hover:shadow-black/20"
+            className="group flex items-start gap-4 rounded-2xl border border-border/60 bg-surface/50 p-5 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-hover/60 hover:shadow-lg hover:shadow-black/20"
           >
             <span
               aria-hidden="true"

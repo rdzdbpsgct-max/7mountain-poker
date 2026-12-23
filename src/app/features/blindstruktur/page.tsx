@@ -1,5 +1,5 @@
 import { subpageMeta } from "@/lib/metadata";
-import BlindstrukturContent from "./content";
+import FeaturePage from "@/components/FeaturePage";
 
 export const metadata = subpageMeta({
   title: "Poker Blindstruktur Generator | 7Mountain Poker",
@@ -10,5 +10,5 @@ export const metadata = subpageMeta({
 });
 
 export default function BlindstrukturPage() {
-  return <BlindstrukturContent />;
+  return <FeaturePage slug="blindstruktur" />;
 }

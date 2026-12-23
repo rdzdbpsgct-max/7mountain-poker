@@ -1,14 +1,14 @@
 import { subpageMeta } from "@/lib/metadata";
-import Content from "./content";
+import FeaturePage from "@/components/FeaturePage";
 
 export const metadata = subpageMeta({
   title: "TV-Modus für Poker Turniere | 7Mountain Poker",
   description:
-    "Zeige Blindstruktur, Timer und Spielerstände auf TV oder Beamer. 4 Layouts, 8 rotierende Screens, Cross-Device-Display. Kostenlos.",
+    "Zeige Blindstruktur, Timer und Spielerstände auf TV oder Beamer. Vier Layouts, bis zu zehn Ansichten und lokale Anzeige im zweiten Fenster. Kostenlos.",
   path: "/features/tv-modus",
   eyebrow: "Feature",
 });
 
 export default function TVModusPage() {
-  return <Content />;
+  return <FeaturePage slug="tv-modus" />;
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/hooks/useLocale";
 import SubpageHeader from "@/components/SubpageHeader";
@@ -297,14 +298,13 @@ const t = {
 };
 
 export default function PokerTurnierPlanenContent() {
-  const { locale, setLocale } = useLocale();
+  const { locale } = useLocale();
   const c = t[locale];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SubpageHeader
         locale={locale}
-        setLocale={setLocale}
         backHref="/blog"
         backLabel={{ de: "← Blog", en: "← Blog" }}
       />
@@ -315,7 +315,7 @@ export default function PokerTurnierPlanenContent() {
           { name: "Poker Turnier planen", href: "/blog/poker-turnier-planen" },
         ]}
       />
-      <article className="mx-auto max-w-3xl px-4 py-16">
+      <main><article className="mx-auto max-w-3xl px-4 pt-6 pb-16">
         <div className="flex flex-wrap gap-2 mb-4">
           <span className="rounded-full bg-emerald/10 border border-emerald/20 px-3 py-0.5 text-xs text-emerald">
             {c.tag1}
@@ -328,6 +328,7 @@ export default function PokerTurnierPlanenContent() {
           {c.title}
         </h1>
         <p className="mt-4 text-muted">{c.meta}</p>
+        <Image src="/homegame.webp" alt="" width={1440} height={810} className="mt-7 rounded-2xl" unoptimized/>
 
         <div className="mt-12 prose prose-lg prose-invert max-w-none space-y-8">
           <p className="text-lg text-muted leading-relaxed">{c.intro}</p>
@@ -363,7 +364,7 @@ export default function PokerTurnierPlanenContent() {
           <div className="rounded-xl border border-border/50 bg-surface/40 p-4">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-muted/70">
+                <tr className="text-left text-muted">
                   <th className="pb-2">{c.thColor}</th>
                   <th className="pb-2">{c.thValue}</th>
                   <th className="pb-2">{c.thPerPlayer}</th>
@@ -456,7 +457,7 @@ export default function PokerTurnierPlanenContent() {
               href="https://7mountainpoker.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-xl bg-emerald px-8 py-4 text-lg font-bold text-white transition-all hover:bg-emerald-dark glow-emerald"
+              className="action"
             >
               <span>&#x25B6;</span> {c.ctaButton}
             </a>
@@ -497,7 +498,7 @@ export default function PokerTurnierPlanenContent() {
             </svg>
           </Link>
         </div>
-      </article>
+      </article></main>
     </div>
   );
 }

@@ -1,98 +1,42 @@
-# 7Mountain Poker - Marketing Website
+# 7Mountain Poker
 
-Marketing- und Landing-Page für den [7Mountain Poker Tournament Timer](https://7mountainpoker.vercel.app).
+Die [Website](https://7mountain-poker.vercel.app) stellt den [Poker-Timer](https://7mountainpoker.vercel.app) vor. Die Uhr im Titelbild ist eine bedienbare Demo mit acht Beispielleveln. Sie speichert keine Turnierdaten. Alle Startbuttons öffnen die eigenständige App.
 
-**Live:** https://7mountain-poker.vercel.app
+## Entwicklung
 
-## Tech Stack
-
-- **Framework:** Next.js 16.2 (App Router, Turbopack, static prerendering)
-- **Styling:** Tailwind CSS 4, custom dark poker theme ("Midnight Felt")
-- **Typography:** Bricolage Grotesque (Display), Instrument Sans (Body), JetBrains Mono (Zahlen/Badges) via next/font
-- **Animations:** CSS-Keyframes + IntersectionObserver Scroll-Animationen (keine JS-Animationsbibliothek)
-- **Language:** TypeScript, bilingual (DE/EN) with runtime i18n
-- **Hosting:** Vercel (auto-deploy via GitHub)
-- **OG Image:** Dynamic Edge-generated Open Graph image
-
-## Pages (20 static pages)
-
-### Landing Page
-- `/` — Hauptseite mit allen Sektionen (Features, Demo, Power Tools, Quick Start, Testimonials, CTA)
-
-### Feature-Seiten (5)
-- `/features/tv-modus` — TV-Display mit 4 Layouts und 8 rotierenden Screens
-- `/features/fernbedienung` — Smartphone-Fernbedienung via PeerJS/WebRTC
-- `/features/liga` — Liga-Verwaltung mit 3 Ranking-Algorithmen
-- `/features/blindstruktur` — Blindstruktur-Generator (3 Geschwindigkeiten)
-- `/features/icm-rechner` — ICM-Rechner (Malmuth-Harville-Algorithmus)
-
-### Blog (7 Artikel)
-- `/blog` — Blog-Index mit allen Artikeln
-- `/blog/poker-turnier-planen` — Kompletter Turnier-Planungsguide
-- `/blog/perfekte-blindstruktur` — Blindstruktur-Tutorial mit Beispieltabellen
-- `/blog/poker-timer-vergleich` — Timer-App-Vergleich mit Feature-Matrix
-- `/blog/poker-liga-organisieren` — Liga-Organisation mit Punktesystemen
-- `/blog/icm-erklaert` — ICM-Erklärung mit Berechnungsbeispielen
-- `/blog/poker-chips-guide` — Chip-Farben, Werte, 3 Setups, Color-Up
-- `/blog/multi-table-turnier` — Multi-Table-Guide (Verteilung, Balancing, Final Table)
-
-### Rechtliches
-- `/impressum` — Impressum (§ 5 DDG)
-- `/datenschutz` — Datenschutzerklärung (DSGVO)
-
-## SEO
-
-- Dynamic Sitemap (`src/app/sitemap.ts`, 20 URLs)
-- JSON-LD: Organization + WebApplication schema
-- BreadcrumbList JSON-LD auf allen Unterseiten
-- Canonical URLs, Open Graph + Twitter Cards
-- Interne Verlinkung: Feature-Cards → Feature-Seiten, Footer, Blog-Cross-Links
-
-## Project Structure
-
-```
-src/
-  app/
-    page.tsx              # Landing Page (client-side, LanguageProvider)
-    layout.tsx            # Root Layout, SEO Metadata, JSON-LD Schemas
-    globals.css           # Tailwind Theme, Animationen, Poker-Utilities
-    opengraph-image.tsx   # Dynamic OG Image (Edge Runtime)
-    sitemap.ts            # Dynamic Sitemap (20 URLs)
-    impressum/            # Impressum
-    datenschutz/          # Datenschutz
-    features/             # 5 Feature-Unterseiten
-    blog/                 # 7 Blog-Artikel + Index
-  components/
-    Navigation.tsx        # Header mit Nav, Language Switcher, CTA
-    HeroSection.tsx       # Hero mit Badge, Headline, CTAs, Screenshot
-    FeaturesSection.tsx   # Feature-Grid mit Links zu Unterseiten
-    TVRemoteSection.tsx   # TV-Modus + Fernbedienungs-Mockup
-    DemoSection.tsx       # 3-Schritte-Anleitung + Screenshot-Galerie
-    ProFeaturesSection.tsx # 6 Profi-Features
-    PowerToolsSection.tsx # 12 Power Tools mit Links
-    QuickStartSection.tsx # 3 Turnier-Presets
-    TestimonialsSection.tsx # Testimonials
-    CTASection.tsx        # Finaler Call-to-Action
-    Footer.tsx            # 4-Spalten-Footer
-    ImageLightbox.tsx     # Klick-Zoom mit React Portal
-    AnimatedSection.tsx   # Scroll-Animationen
-    LanguageContext.tsx    # DE/EN Language Context
-    BreadcrumbJsonLd.tsx  # BreadcrumbList JSON-LD Komponente
-  lib/
-    i18n.ts               # Alle Übersetzungen (DE + EN)
-public/
-  screenshots/            # App-Screenshots
-  robots.txt              # Crawler-Regeln
-```
-
-## Development
+Next.js 16, React, TypeScript und Tailwind CSS 4. Für eine neue Arbeitskopie die Pakete und die beiden Testbrowser installieren.
 
 ```bash
-npm install
-npm run dev     # http://localhost:3000
-npm run build   # Production Build (20 statische Seiten)
+cd "$HOME/Claudeprojekte/7mountain-poker-website"
+npm ci
+npx playwright install chromium webkit
 ```
 
-## Contact
+Lokale Vorschau auf [127.0.0.1](http://127.0.0.1:3000).
 
-Michael Prill — sevenmountainpoker@icloud.com
+```bash
+cd "$HOME/Claudeprojekte/7mountain-poker-website"
+npm run dev -- --hostname 127.0.0.1
+```
+
+## Inhalt und Bildmaterial
+
+- Die Seite bildet die veröffentlichte App 7.24.0 ab. Die aktuellen Highlights sind Spielerprofile, Progressive KO und der gemeinsame Zuschauerlink. Bei neuen Releases die Texte in `src/lib/i18n.ts` mit dem Handbuch der App abgleichen.
+- Die 16 Bilder in `public/screenshots` sind Ausschnitte aus dem lokalen Produktionsbuild der App 7.24.0 in Deutsch und Englisch. Die gezeigten Funktionen gibt es in 7.24. Der Schnellstart verwendet Platzhalter, die Ligabilder verwenden eine fiktive Saison. Für Fernbedienung und Zuschaueransicht wurden zwei isolierte Browserprofile mit dem lokalen Testtransport der App gekoppelt. Die Betragsanzeige wurde ausgeblendet.
+- Titelmotiv und Ratgeberfoto sind KI-generierte Illustrationen. Die Demo liegt als HTML über dem Tablet in `public/table-night.webp`. Bei einem Bildwechsel die Position in `src/app/globals.css` anpassen. Die Bildschirmfotos in der Galerie können mit Tastatur und Touch vergrößert werden.
+- `src/lib/features.ts` enthält die fünf Funktionsseiten und Alternativtexte. Die sieben Blogartikel liegen in `src/app/blog`. Deutsch und Englisch teilen sich URLs. Impressum und Datenschutz sind deutsch.
+- `src/lib/support.ts` enthält die beiden freiwilligen Unterstützungslinks. Die Website verarbeitet keine Zahlungen.
+- Die Sitemap enthält 17 öffentliche URLs. Die Startseite hat ein eigenes Vorschaubild, Unterseiten verwenden `subpageMeta` und die Route `/og`.
+
+## Prüfung vor der Veröffentlichung
+
+```bash
+cd "$HOME/Claudeprojekte/7mountain-poker-website"
+npm run lint
+npm run build
+npx playwright test --workers=3
+```
+
+Die Tests starten den Build auf Port 3283 und prüfen per Chromium und WebKit die Seiten der Sitemap, Canonicals, horizontale Überläufe, Sprachwechsel, Demo, Galerie, Supportlinks und Fehlerstatus. Vercel veröffentlicht Änderungen am Branch `main`.
+
+[Kontakt](mailto:sevenmountainpoker@icloud.com)

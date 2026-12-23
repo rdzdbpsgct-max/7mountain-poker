@@ -1,3 +1,4 @@
+import Navigation from "@/components/Navigation";
 import Link from "next/link";
 
 export const metadata = {
@@ -12,24 +13,10 @@ export default function DatenschutzPage() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Header */}
-      <header className="border-b border-border/50 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto max-w-3xl px-4 py-4 flex flex-wrap gap-3 items-center justify-between">
-          <Link href="/" className="text-lg font-bold text-foreground hover:text-emerald transition-colors">
-            <span className="text-foreground">♠</span>{" "}
-            <span className="text-foreground">♥</span>{" "}
-            <span className="font-black">7Mountain Poker</span>{" "}
-            <span className="text-foreground">♦</span>{" "}
-            <span className="text-foreground">♣</span>
-          </Link>
-          <nav className="flex gap-4 text-sm [&>a]:inline-flex [&>a]:min-h-11 [&>a]:items-center">
-            <Link href="/impressum" className="text-muted hover:text-foreground transition-colors">Impressum</Link>
-            <Link href="/datenschutz" className="text-emerald font-semibold">Datenschutz</Link>
-          </nav>
-        </div>
-      </header>
+      <Navigation/>
 
       {/* Content */}
-      <main className="mx-auto max-w-3xl px-4 py-12 [overflow-wrap:anywhere] hyphens-auto">
+      <main lang="de" className="mx-auto max-w-3xl px-4 py-12 [overflow-wrap:anywhere] hyphens-auto">
         <h1 className="text-3xl sm:text-4xl font-black text-foreground mb-2">Datenschutzerklärung</h1>
         <p className="text-muted mb-10">Stand Dezember 2026 · Website und Turnier-App</p>
 

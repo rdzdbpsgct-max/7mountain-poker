@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useLocale } from "@/hooks/useLocale";
 import SubpageHeader from "@/components/SubpageHeader";
@@ -165,7 +166,7 @@ const t = {
 };
 
 export default function BlogContent() {
-  const { locale, setLocale } = useLocale();
+  const { locale } = useLocale();
   const c = t[locale];
   const arts = articles[locale];
 
@@ -173,27 +174,32 @@ export default function BlogContent() {
     <div className="min-h-screen bg-background text-foreground">
       <SubpageHeader
         locale={locale}
-        setLocale={setLocale}
         backHref="/"
         backLabel={{ de: "← Startseite", en: "← Homepage" }}
       />
 
       <BreadcrumbJsonLd items={[{ name: "Blog", href: "/blog" }]} />
-      <main className="mx-auto max-w-4xl px-4 py-16">
-        <span className="text-xs font-bold tracking-[0.2em] text-emerald uppercase">
-          Blog
-        </span>
-        <h1 className="mt-2 text-4xl sm:text-5xl font-black text-foreground">
-          {c.heading}
-        </h1>
+      <main className="mx-auto max-w-4xl px-4 pt-6 pb-16">
+        <span className="text-xs font-bold tracking-[0.2em] text-emerald uppercase">Blog</span>
+        <h1 className="mt-2 text-4xl sm:text-5xl font-black text-foreground">{c.heading}</h1>
         <p className="mt-4 text-lg text-muted max-w-2xl">{c.subtitle}</p>
 
-        <div className="mt-12 space-y-8">
-          {arts.map((article) => (
+        <div className="journal">
+          <Link className="lead-guide" href={"/blog/" + arts[0].slug}>
+            <Image src="/homegame.webp" alt="" width={1440} height={810} unoptimized />
+            <div>
+              <span>
+                {arts[0].readTime} {c.readTime}
+              </span>
+              <h2>{arts[0].title}</h2>
+              <p>{arts[0].excerpt}</p>
+            </div>
+          </Link>
+          {arts.slice(1).map((article) => (
             <Link
               key={article.slug}
               href={`/blog/${article.slug}`}
-              className="group block rounded-2xl border border-border/50 bg-surface/40 p-6 sm:p-8 transition-all duration-300 hover:border-emerald/30 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald/10"
+              className="group block border-t border-border py-8"
             >
               <div className="flex flex-wrap gap-2 mb-3">
                 {article.tags.map((tag) => (
@@ -208,10 +214,8 @@ export default function BlogContent() {
               <h2 className="text-xl sm:text-2xl font-bold text-foreground group-hover:text-emerald transition-colors">
                 {article.title}
               </h2>
-              <p className="mt-2 text-muted leading-relaxed">
-                {article.excerpt}
-              </p>
-              <div className="mt-4 flex items-center gap-4 text-sm text-muted/70">
+              <p className="mt-2 text-muted leading-relaxed">{article.excerpt}</p>
+              <div className="mt-4 flex items-center gap-4 text-sm text-muted">
                 <span>{article.date}</span>
                 <span>·</span>
                 <span>

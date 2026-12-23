@@ -312,14 +312,13 @@ const t = {
 };
 
 export default function MultiTableTurnierContent() {
-  const { locale, setLocale } = useLocale();
+  const { locale } = useLocale();
   const c = t[locale];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SubpageHeader
         locale={locale}
-        setLocale={setLocale}
         backHref="/blog"
         backLabel={{ de: "← Blog", en: "← Blog" }}
       />
@@ -330,7 +329,7 @@ export default function MultiTableTurnierContent() {
           { name: c.breadcrumb, href: "/blog/multi-table-turnier" },
         ]}
       />
-      <article className="mx-auto max-w-3xl px-4 py-16">
+      <main><article className="mx-auto max-w-3xl px-4 pt-6 pb-16">
         <div className="flex flex-wrap gap-2 mb-4">
           {c.tags.map((tag) => (
             <span
@@ -355,7 +354,7 @@ export default function MultiTableTurnierContent() {
           <div className="rounded-xl border border-border/50 bg-surface/40 p-4">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-muted/70">
+                <tr className="text-left text-muted">
                   {c.tableHeaders.map((h) => (
                     <th key={h} className="pb-2">
                       {h}
@@ -609,7 +608,7 @@ export default function MultiTableTurnierContent() {
               href="https://7mountainpoker.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-xl bg-emerald px-8 py-4 text-lg font-bold text-white transition-all hover:bg-emerald-dark glow-emerald"
+              className="action"
             >
               <span>▶</span> {c.ctaButton}
             </a>
@@ -650,7 +649,7 @@ export default function MultiTableTurnierContent() {
             </svg>
           </Link>
         </div>
-      </article>
+      </article></main>
     </div>
   );
 }

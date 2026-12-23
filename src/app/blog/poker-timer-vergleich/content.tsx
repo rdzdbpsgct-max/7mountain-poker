@@ -46,7 +46,7 @@ const t = {
     rowRemote: "Fernbedienung",
     r7mRemote: "✓ QR-Scan",
     rowVoice: "Sprachansagen",
-    r7mVoice: "590 MP3s",
+    r7mVoice: "DE + EN",
     rBaVoice: "Beeps",
     rPtVoice: "TTS",
     rowLeague: "Liga-System",
@@ -62,8 +62,7 @@ const t = {
     p7m: (
       <>
         Als <strong className="text-foreground">Progressive Web App (PWA)</strong> läuft 7Mountain
-        Poker auf jedem Gerät mit Browser — kein App-Store-Download nötig. Die App bietet den größten
-        Funktionsumfang aller kostenlosen Timer:
+        Poker auf jedem Gerät mit Browser — kein App-Store-Download nötig. Diese Funktionen gehören zum Timer.
       </>
     ),
     feat1: (
@@ -71,7 +70,7 @@ const t = {
         <Link href="/features/tv-modus" className="text-emerald hover:underline">
           4 TV-Display-Layouts
         </Link>{" "}
-        mit 8 rotierenden Info-Screens
+        mit bis zu zehn wechselnden Ansichten
       </>
     ),
     feat2: (
@@ -79,16 +78,16 @@ const t = {
         <Link href="/features/fernbedienung" className="text-emerald hover:underline">
           Smartphone-Fernbedienung
         </Link>{" "}
-        via QR-Code (WebRTC)
+        per QR-Code und Codevergleich
       </>
     ),
-    feat3: "590 professionelle ElevenLabs-Sprachansagen (DE + EN)",
+    feat3: "Sprachansagen für Level, Pausen und Countdown (DE + EN)",
     feat4: (
       <>
         <Link href="/features/liga" className="text-emerald hover:underline">
           Komplettes Liga-System
         </Link>{" "}
-        mit ELO-Rating und Head-to-Head
+        mit Saisonvergleich und direkten Duellen
       </>
     ),
     feat5: (
@@ -170,7 +169,7 @@ const t = {
     rowRemote: "Remote Control",
     r7mRemote: "✓ QR Scan",
     rowVoice: "Voice Announcements",
-    r7mVoice: "590 MP3s",
+    r7mVoice: "DE + EN",
     rBaVoice: "Beeps",
     rPtVoice: "TTS",
     rowLeague: "League System",
@@ -186,8 +185,7 @@ const t = {
     p7m: (
       <>
         As a <strong className="text-foreground">Progressive Web App (PWA)</strong>, 7Mountain Poker
-        runs on any device with a browser — no app store download needed. The app offers the most
-        comprehensive feature set of all free timers:
+        runs on any device with a browser — no app store download needed. The timer includes these features.
       </>
     ),
     feat1: (
@@ -195,7 +193,7 @@ const t = {
         <Link href="/features/tv-modus" className="text-emerald hover:underline">
           4 TV display layouts
         </Link>{" "}
-        with 8 rotating info screens
+        with up to ten rotating views
       </>
     ),
     feat2: (
@@ -203,16 +201,16 @@ const t = {
         <Link href="/features/fernbedienung" className="text-emerald hover:underline">
           Smartphone remote control
         </Link>{" "}
-        via QR code (WebRTC)
+        via QR code and host approval
       </>
     ),
-    feat3: "590 professional ElevenLabs voice announcements (DE + EN)",
+    feat3: "Voice announcements for levels, breaks and countdowns (DE + EN)",
     feat4: (
       <>
         <Link href="/features/liga" className="text-emerald hover:underline">
           Complete league system
         </Link>{" "}
-        with ELO rating and head-to-head
+        with season comparison and head-to-head stats
       </>
     ),
     feat5: (
@@ -257,14 +255,13 @@ const t = {
 };
 
 export default function PokerTimerVergleichContent() {
-  const { locale, setLocale } = useLocale();
+  const { locale } = useLocale();
   const c = t[locale];
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SubpageHeader
         locale={locale}
-        setLocale={setLocale}
         backHref="/blog"
         backLabel={{ de: "← Blog", en: "← Blog" }}
       />
@@ -275,7 +272,7 @@ export default function PokerTimerVergleichContent() {
           { name: "Poker Timer Vergleich", href: "/blog/poker-timer-vergleich" },
         ]}
       />
-      <article className="mx-auto max-w-3xl px-4 py-16">
+      <main><article className="mx-auto max-w-3xl px-4 pt-6 pb-16">
         <div className="flex flex-wrap gap-2 mb-4">
           <span className="rounded-full bg-emerald/10 border border-emerald/20 px-3 py-0.5 text-xs text-emerald">
             {c.tag1}
@@ -318,7 +315,7 @@ export default function PokerTimerVergleichContent() {
           <div className="rounded-xl border border-border/50 bg-surface/40 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-muted/70 border-b border-border/30">
+                <tr className="text-left text-muted border-b border-border/30">
                   <th className="p-3">{c.thFeature}</th>
                   <th className="p-3 text-emerald">{c.th7M}</th>
                   <th className="p-3">{c.thBlinds}</th>
@@ -429,7 +426,7 @@ export default function PokerTimerVergleichContent() {
               href="https://7mountainpoker.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 rounded-xl bg-emerald px-8 py-4 text-lg font-bold text-white transition-all hover:bg-emerald-dark glow-emerald"
+              className="action"
             >
               <span>&#x25B6;</span> {c.ctaButton}
             </a>
@@ -470,7 +467,7 @@ export default function PokerTimerVergleichContent() {
             </svg>
           </Link>
         </div>
-      </article>
+      </article></main>
     </div>
   );
 }
