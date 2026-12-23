@@ -57,7 +57,7 @@ const de = {
 
   tools: "Am Spieltisch",
   latest: `Neu in Version ${appVersion}`,
-  now: "Die App speichert deine Toneinstellungen sofort. Rückgängig und Wiederholen funktionieren jetzt auch auf QWERTZ-Tastaturen. Fehlen Daten für alle gewählten TV-Ansichten, erscheint der Blindplan. Die überarbeitete Hilfe erklärt die Schritte auf Deutsch und Englisch.",
+  now: "Die Uhr zeigt unter der Restzeit die aktuellen und die nächsten Blinds nebeneinander. Auf größeren Bildschirmen kannst du im Schnellstart alle drei Vorlagen direkt vergleichen. Das Berg-Pik und die Schriften der Website siehst du auch offline in der App.",
   questions: [
     [
       "Wie organisiere ich mehrere Tische?",
@@ -166,7 +166,7 @@ const en: typeof de = {
 
   tools: "At the table",
   latest: `New in version ${appVersion}`,
-  now: "The app saves your audio settings immediately. Undo and redo now work on QWERTZ keyboards too. If none of your selected TV screens have data, the blind schedule appears. The updated guide walks you through the app in English and German.",
+  now: "The timer shows the current and upcoming blinds side by side below the countdown. On larger screens you can compare all three Quick Start presets at a glance. The app uses the same mountain spade and fonts as this site, even offline.",
   questions: [
     [
       "How do I run multiple tables?",
