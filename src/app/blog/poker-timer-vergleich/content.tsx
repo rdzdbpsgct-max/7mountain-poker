@@ -33,9 +33,9 @@ const t = {
     rows: [
       ["Zugang", "Kostenlos ohne Konto", "Werbung und In-App-Käufe", "Kostenlos mit In-App-Käufen"],
       ["Plattform", "Browser und PWA", "Android", "iPhone"],
-      ["TV", "Vier Layouts", "Übertragung der Blindanzeige", "TV-Anzeige mit Premium"],
-      ["Planung", "Drei Tempi oder Zieldauer", "Blindplan und Sitzverteilung", "Assistent mit Chipverteilung"],
-      ["Auswertung", "Liga, Saisonvergleich und ICM", "Liga und CSV-Export", "Verlauf und Statistik mit Premium"],
+      ["TV", "Vier Turnierlayouts und Spielabend-Profile", "Übertragung der Blindanzeige", "TV-Anzeige mit Premium"],
+      ["Planung", "Tempi, Zieldauer und Spielabend mit Chipkoffer", "Blindplan und Sitzverteilung", "Assistent mit Chipverteilung"],
+      ["Auswertung", "Abendwertung, Liga, Saisonvergleich und ICM", "Liga und CSV-Export", "Verlauf und Statistik mit Premium"],
     ],
     h2_7m: "7Mountain Poker für Browser und TV",
     p7m: "Die Uhr und das lokale TV-Fenster funktionieren nach der Einrichtung offline. Prüfe vorab unter „Datensicherung“ den lokalen Betrieb und lade das Sprachpaket. Für die Kopplung weiterer Geräte und den Zuschauerlink brauchst du Internet.",
@@ -119,9 +119,9 @@ const t = {
     rows: [
       ["Access", "Free, no account", "Ads and in-app purchases", "Free with in-app purchases"],
       ["Platform", "Browser and PWA", "Android", "iPhone"],
-      ["TV", "Four layouts", "Cast the blinds display", "TV display with Premium"],
-      ["Setup", "Three speeds or a target duration", "Blind schedule and seating", "Wizard with chip distribution"],
-      ["Results", "League, season comparison and ICM", "League and CSV export", "History and stats with Premium"],
+      ["TV", "Four tournament layouts and game night profiles", "Cast the blinds display", "TV display with Premium"],
+      ["Setup", "Speeds, target duration and game night chip case", "Blind schedule and seating", "Wizard with chip distribution"],
+      ["Results", "Game night scores, league, season comparison and ICM", "League and CSV export", "History and stats with Premium"],
     ],
     h2_7m: "7Mountain Poker for browsers and TV",
     p7m: "The clock and local TV window work offline after setup. Before game night, select Check local services under Data backup and download the voice pack. Pairing other devices and sharing the spectator link require internet access.",
@@ -214,6 +214,16 @@ export default function PokerTimerVergleichContent() {
 
         <div className="mt-12 space-y-8">
           <p className="text-lg text-muted leading-relaxed">{c.intro}</p>
+          <aside className="mt-6 border-l-2 border-emerald pl-5">
+            <p className="leading-relaxed text-foreground/90">
+              {locale === "de"
+                ? "Bei 7Mountain Poker führt der „Sofort-Timer“ direkt zur Uhr. Für mehrere Runden am selben Abend kannst du im „Spielabend“ die Gästeliste behalten und Punkte für Einzelpersonen und Teams sammeln."
+                : "In 7Mountain Poker, Instant clock takes you straight to the timer. To play several rounds in one evening, use Game night to keep the guest list and track individual and team scores."}
+            </p>
+            <Link className="more mt-2" href="/features/spielabend">
+              {locale === "de" ? "Spielabend Schritt für Schritt" : "Game night step by step"} →
+            </Link>
+          </aside>
 
           <h2 className="text-2xl font-bold text-foreground mt-12 mb-4">{c.h2_must}</h2>
           <p className="text-muted leading-relaxed">{c.pMust}</p>

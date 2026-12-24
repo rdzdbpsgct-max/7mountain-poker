@@ -4,7 +4,7 @@ import FeaturePage from "@/components/FeaturePage";
 export const metadata = subpageMeta({
   title: "Poker Timer per Handy steuern | Smartphone-Fernbedienung | 7Mountain Poker",
   description:
-    "Kopple dein Smartphone per QR-Code und Kurzcode. Steuere die Uhr, erfasse Rebuys oder teile den Zuschauerlink mit bis zu acht Geräten.",
+    "Kopple dein Handy, teile die Uhr mit bis zu acht Zuschauern oder vergib im Spielabend jedem von bis zu 16 Geräten eine eigene Rolle.",
   path: "/features/fernbedienung",
   eyebrow: "Feature",
 });

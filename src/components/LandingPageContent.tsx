@@ -19,6 +19,7 @@ const scenes = [
   { icon: "clock", shot: "timer", detail: 0 },
   { icon: "trophy", shot: "charts", detail: 3 },
   { icon: "users", shot: "watch", detail: 2 },
+  { icon: "levels", shot: "night", detail: null },
 ] as const;
 const guides = ["poker-turnier-planen", "poker-chips-guide", "poker-liga-organisieren"];
 function Gallery({ locale }: { locale: Locale }) {
@@ -47,8 +48,8 @@ function Gallery({ locale }: { locale: Locale }) {
         <div className="explain" aria-live="polite">
           <h3>{title}</h3>
           <p>{body}</p>
-          <Link href={"/features/" + highlights[detail]} className="more">
-            {t.highlights[detail]} <Icon name="arrow" />
+          <Link href={detail === null ? "/features/spielabend" : "/features/" + highlights[detail]} className="more">
+            {detail === null ? t.gameNight : t.highlights[detail]} <Icon name="arrow" />
           </Link>
           {shot === "tv" && (
             <Link href="/features/fernbedienung" className="more">
@@ -93,6 +94,9 @@ export default function LandingPageContent() {
             <div>
               <h2>{t.start}</h2>
               <p>{t.instructions}</p>
+              <Link className="more" href="/features/spielabend">
+                {t.gameNight} <Icon name="arrow" />
+              </Link>
               <Launch locale={locale} />
             </div>
             <div className="formats">
@@ -125,6 +129,9 @@ export default function LandingPageContent() {
             <aside>
               <h3>{t.latest}</h3>
               <p>{t.now}</p>
+              <Link className="more" href="/features/spielabend">
+                {t.gameNight} <Icon name="arrow" />
+              </Link>
             </aside>
             <aside>
               <h3>{t.knockout}</h3>

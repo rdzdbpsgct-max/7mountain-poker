@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Fragment } from "react";
 import { useLocale } from "@/hooks/useLocale";
 import { features, shots, type Feature } from "@/lib/features";
 import BreadcrumbJsonLd from "./BreadcrumbJsonLd";
@@ -25,7 +26,7 @@ export default function FeaturePage({ slug }: { slug: Feature }) {
       <main className="detail">
         <h1>{c.title}</h1>
         <p>{c.intro}</p>
-        <div className={shot ? "detail-columns" : "details"}>
+        <div className={slug === "spielabend" ? "detail-columns night-guide" : shot ? "detail-columns" : "details"}>
           {shot && (
             <div className="detail-visual">
               <ImageLightbox shot={shot} locale={locale} alt={shots[shot][locale]} />
@@ -37,13 +38,29 @@ export default function FeaturePage({ slug }: { slug: Feature }) {
               )}
             </div>
           )}
-          <div>
-            {c.sections.map(([title, text]) => (
-              <section key={title}>
-                <h2>{title}</h2>
-                <p>{text}</p>
-              </section>
+          <div className="detail-steps">
+            {c.sections.map(([title, text, illustration]) => (
+              <Fragment key={title}>
+                <section>
+                  <h2>{title}</h2>
+                  <p>{text}</p>
+                </section>
+                {illustration && (
+                  <ImageLightbox shot={illustration} locale={locale} alt={shots[illustration][locale]} />
+                )}
+              </Fragment>
             ))}
+            <div>
+              {slug === "spielabend" ? (
+                <a className="more" href={`https://github.com/rdzdbpsgct-max/7MountainPoker/blob/main/docs/${locale === "de" ? "handbuch.de.md" : "manual.en.md"}`}>
+                  {locale === "de" ? "Vollständiges Handbuch" : "Full user guide"} <Icon name="arrow" />
+                </a>
+              ) : (
+                <Link className="more" href="/features/spielabend">
+                  {locale === "de" ? "Zum Spielabend ohne Geld" : "Play a game night without money"} <Icon name="arrow" />
+                </Link>
+              )}
+            </div>
             <Link className="more" href={c.guide}>
               {c.guideTitle} <Icon name="arrow" />
             </Link>

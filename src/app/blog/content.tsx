@@ -21,7 +21,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "poker-turnier-planen",
       title: "Poker Turnier planen: Der komplette Guide für 2026",
       excerpt:
-        "Von der Spieleranzahl über die Blindstruktur bis zur Platzierung — alles was du für ein perfekt organisiertes Home Game brauchst.",
+        "Plane deinen Pokerabend mit Einladungen, Zusagen und Warteliste. Lege vorab Blinds, Pausen und die passende Wertung fest.",
       date: "22. März 2026",
       readTime: "12 Min",
       tags: ["Planung", "Home Game", "Anfänger"],
@@ -30,7 +30,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "perfekte-blindstruktur",
       title: "Die perfekte Blindstruktur für Home Games",
       excerpt:
-        "Schnell, Standard oder Deep Stack? Wie du die Blindstruktur an Spieleranzahl, Dauer und Chipstückelung anpasst.",
+        "Wie du Blindstufen, Pausen und Zielzeit auf die Größe deiner Runde und deine Chips abstimmst.",
       date: "22. März 2026",
       readTime: "8 Min",
       tags: ["Blindstruktur", "Strategie", "Tipps"],
@@ -39,7 +39,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "poker-timer-vergleich",
       title: "Poker-Timer im Vergleich für Browser, Android und iPhone",
       excerpt:
-        "So unterscheiden sich 7Mountain Poker, Blinds Are Up! und Poker Timer Pro bei Einrichtung, TV-Anzeige und Auswertung.",
+        "Vergleiche Planung, TV-Anzeige und Wertung bei 7Mountain Poker, Blinds Are Up! und Poker Timer Pro.",
       date: "Dezember 2026",
       readTime: "3 Min",
       tags: ["Vergleich", "Apps", "Tools"],
@@ -48,7 +48,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "poker-liga-organisieren",
       title: "Poker Liga organisieren: Der komplette Guide",
       excerpt:
-        "Punktesystem, Spielplan, Tiebreaker und Saison-Abschluss — so organisierst du eine faire und spannende Poker-Liga.",
+        "Lege Punktesystem, Saison und Tiebreaker fest und übernimm abgeschlossene Runden aus einem Spielabend in die Liga.",
       date: "22. März 2026",
       readTime: "13 Min",
       tags: ["Liga", "Organisation", "Fortgeschritten"],
@@ -57,7 +57,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "icm-erklaert",
       title: "ICM erklärt: Das Independent Chip Model verstehen",
       excerpt:
-        "Was ist ICM? Wie funktioniert die Berechnung? Anwendung bei Deal-Verhandlungen und Bubble-Strategie — einfach erklärt.",
+        "Wie das Independent Chip Model den Wert von Chips bei einem Deal schätzt und warum eine Punkterunde andere Regeln braucht.",
       date: "22. März 2026",
       readTime: "11 Min",
       tags: ["Strategie", "ICM", "Fortgeschritten"],
@@ -66,7 +66,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "poker-chips-guide",
       title: "Poker Chips Guide: Farben, Werte und Verteilung",
       excerpt:
-        "Welche Chip-Farben haben welchen Wert? Wie viele Chips brauchst du? 3 bewährte Chip-Setups für Home Games.",
+        "Prüfe deinen Chipkoffer, verteile gleiche Startstacks und plane Reserven. Drei Beispiele zeigen die Stückelung fürs Homegame.",
       date: "22. März 2026",
       readTime: "10 Min",
       tags: ["Equipment", "Chips", "Anfänger"],
@@ -75,7 +75,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "multi-table-turnier",
       title: "Multi-Table Turniere im Home Game: So funktioniert's",
       excerpt:
-        "Plane Sitzplätze für bis zu 96 Personen, gleiche Tische aus und organisiere den Final Table.",
+        "Verteile bis zu 96 Personen auf Tische, plane den Final Table oder spiele ein Shootout mit einem Finale der Tischsieger.",
       date: "22. März 2026",
       readTime: "12 Min",
       tags: ["Multi-Table", "Organisation", "Fortgeschritten"],
@@ -86,7 +86,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "poker-turnier-planen",
       title: "Planning a Poker Tournament: The Complete 2026 Guide",
       excerpt:
-        "From player count to blind structure to payouts — everything you need for a perfectly organized home game.",
+        "Plan your poker night with invitations, responses and a waiting list. Choose blinds, breaks and a scoring format before play.",
       date: "March 22, 2026",
       readTime: "12 min",
       tags: ["Planning", "Home Game", "Beginner"],
@@ -95,7 +95,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "perfekte-blindstruktur",
       title: "The Perfect Blind Structure for Home Games",
       excerpt:
-        "Fast, standard, or deep stack? How to tailor the blind structure to player count, duration, and chip denominations.",
+        "How to plan blind levels, breaks and a target finish around your group size and chips.",
       date: "March 22, 2026",
       readTime: "8 min",
       tags: ["Blind Structure", "Strategy", "Tips"],
@@ -104,7 +104,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "poker-timer-vergleich",
       title: "Poker timers compared for browsers, Android and iPhone",
       excerpt:
-        "Compare setup, TV displays and results in 7Mountain Poker, Blinds Are Up! and Poker Timer Pro.",
+        "Compare planning, TV displays and scoring in 7Mountain Poker, Blinds Are Up! and Poker Timer Pro.",
       date: "December 2026",
       readTime: "3 min",
       tags: ["Comparison", "Apps", "Tools"],
@@ -113,7 +113,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "poker-liga-organisieren",
       title: "How to Organize a Poker League: The Complete Guide",
       excerpt:
-        "Point systems, schedules, tiebreakers, and season finales — how to run a fair and exciting poker league.",
+        "Set up scoring, seasons and tiebreakers and add finished game night rounds to your league.",
       date: "March 22, 2026",
       readTime: "13 min",
       tags: ["League", "Organization", "Advanced"],
@@ -122,7 +122,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "icm-erklaert",
       title: "ICM Explained: Understanding the Independent Chip Model",
       excerpt:
-        "What is ICM? How does the calculation work? Application in deal negotiations and bubble strategy — explained simply.",
+        "How the Independent Chip Model estimates stack values for deals and why points games use different rules.",
       date: "March 22, 2026",
       readTime: "11 min",
       tags: ["Strategy", "ICM", "Advanced"],
@@ -131,7 +131,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "poker-chips-guide",
       title: "Poker Chips Guide: Colors, Values, and Distribution",
       excerpt:
-        "Which chip colors have which values? How many chips do you need? 3 proven chip setups for home games.",
+        "Check your chip case, deal equal stacks and plan reserves. Three examples show how to divide chips for your home game.",
       date: "March 22, 2026",
       readTime: "10 min",
       tags: ["Equipment", "Chips", "Beginner"],
@@ -140,7 +140,7 @@ const articles: Record<"de" | "en", Article[]> = {
       slug: "multi-table-turnier",
       title: "Multi-Table Home Game Tournaments: How It Works",
       excerpt:
-        "Plan seating for up to 96 players, balance tables and organise the final table.",
+        "Seat up to 96 players, plan a final table or play a shootout where table winners meet in the final.",
       date: "March 22, 2026",
       readTime: "12 min",
       tags: ["Multi-Table", "Organization", "Advanced"],

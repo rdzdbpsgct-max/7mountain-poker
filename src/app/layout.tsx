@@ -32,8 +32,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Kostenloser Poker Turnier Timer | 7Mountain Poker",
   description:
-    "Plane dein Homegame mit dem kostenlosen Poker-Timer. Mit Blindgenerator, TV-Anzeige, Handy-Fernbedienung, Zuschauerlink und Poker-Liga. Ohne Anmeldung.",
+    "Plane dein Homegame mit dem kostenlosen Poker-Timer. Spielabend ohne Geld, TV-Uhr, Handy-Steuerung und Liga. Ohne Anmeldung.",
   keywords: [
+    "Pokerabend ohne Geld",
+    "Heads-up-Turnierbaum",
+    "Poker Chipkoffer",
     "poker",
     "tournament",
     "timer",
@@ -64,7 +67,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Kostenloser Poker Turnier Timer | 7Mountain Poker",
     description:
-      "Poker Turnier Timer mit TV-Modus, Fernbedienung, Ligen, ICM-Rechner & Sprachansagen. Kostenlos und ohne Anmeldung.",
+      "Poker-Timer mit Spielabend ohne Geld, TV-Modus, Fernbedienung, Ligen und Chipkoffer. Kostenlos und ohne Anmeldung.",
     type: "website",
     url: siteUrl,
     siteName: "7Mountain Poker",
@@ -75,7 +78,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Kostenloser Poker Turnier Timer | 7Mountain Poker",
     description:
-      "Poker Turnier Timer mit TV-Modus, Fernbedienung, Ligen & Sprachansagen. Kostenlos und ohne Anmeldung.",
+      "Poker-Timer mit Spielabend ohne Geld, TV-Modus, Ligen und Chipkoffer. Kostenlos und ohne Anmeldung.",
   },
 };
 
@@ -91,7 +94,7 @@ export default function RootLayout({
       name: "7Mountain Poker",
       alternateName: "7Mountain Poker Tournament Timer",
       description:
-        "Professional poker tournament timer with blind structure generator, player management, TV mode, remote control, leagues, ICM calculator and more. Free and no signup required.",
+        "Free poker tournament timer for home games. Play for points, plan blinds, manage chip cases and leagues and show the clock on TV. No signup required.",
       url: "https://7mountainpoker.vercel.app/",
       softwareVersion: appVersion,
       applicationCategory: "GameApplication",
@@ -102,6 +105,12 @@ export default function RootLayout({
         priceCurrency: "USD",
       },
       featureList: [
+        "Game nights without money, with invitations, attendance and team scores",
+        "Heads-up brackets, shootouts, timed tournaments and qualifiers",
+        "Knockout points, mystery points and non-cash prizes",
+        "Chip case inventory, starting stacks and reserves",
+        "Instant clock, target finish time and a scheduled break",
+        "Optional player portal with individual approvals for up to 16 devices",
         "Tournament Timer",
         "Shared spectator link for up to eight devices",
         "Progressive KO and player profiles",

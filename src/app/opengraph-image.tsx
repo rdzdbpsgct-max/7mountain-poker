@@ -1,3 +1,4 @@
+import BrandMark from "@/components/BrandMark";
 import { ImageResponse } from "next/og";
 
 export const alt = "7Mountain Poker – dein Turnier-Timer für Homegames";
@@ -19,7 +20,11 @@ export default function Image() {
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", width: 550 }}>
-        <div style={{ color: "#32daa0", fontSize: 35, marginBottom: 48 }}>7Mountain Poker</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 35, marginBottom: 48 }}>
+          <BrandMark color="#32daa0" />
+          <span>7Mountain</span>
+          <span style={{ color: "#32daa0" }}>Poker</span>
+        </div>
         <div style={{ fontWeight: 700, fontSize: 61 }}>Dein Pokerturnier.</div>
         <div style={{ fontWeight: 700, fontSize: 61, color: "#32daa0" }}>Deine Regeln.</div>
         <div style={{ fontSize: 27, marginTop: 50 }}>Kostenlos und ohne Anmeldung</div>

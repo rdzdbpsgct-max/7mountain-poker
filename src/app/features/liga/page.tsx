@@ -4,7 +4,7 @@ import FeaturePage from "@/components/FeaturePage";
 export const metadata = subpageMeta({
   title: "Poker Liga verwalten | Kostenlose Ligaverwaltung | 7Mountain Poker",
   description:
-    "Verwalte deine Poker-Liga mit Punktesystem, Spieltagen, Finanzen und Tiebreaker. Saisonvergleich, direkte Duelle und PDF-Export. Kostenlos.",
+    "Verwalte deine Poker-Liga mit Spieltagen, Saisonvergleich, Profilen und PDF-Export. Übernimm Punkterunden aus dem Spielabend.",
   path: "/features/liga",
   eyebrow: "Feature",
 });

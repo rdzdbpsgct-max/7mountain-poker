@@ -4,7 +4,7 @@ import MultiTableTurnierContent from "./content";
 export const metadata = subpageMeta({
   title: "Multi-Table Poker Turnier organisieren | Tischverteilung, Balancing & Final Table | 7Mountain Poker",
   description:
-    "So organisierst du ein Poker-Turnier mit mehreren Tischen: Tischverteilung, Balancing, Tischauflösung, Final Table und Spielerwechsel — der komplette Guide.",
+    "Verteile bis zu 96 Personen auf Tische, plane den Final Table oder spiele ein Shootout mit einem Finale der Tischsieger.",
   path: "/blog/multi-table-turnier",
   eyebrow: "Blog",
 });

@@ -53,11 +53,16 @@ const de = {
       "Mitfiebern von überall",
       "Teile die Uhr per Link oder QR-Code mit bis zu acht Geräten. Alle mit dem Link sehen Blinds, Ante, Pausen und Spielerzahl. Namen und Steuerung bleiben privat. Du kannst die Freigabe jederzeit beenden.",
     ],
+    [
+      "Spielabend",
+      "Wer holt den Pokal?",
+      "Spielt ohne Geld um Plätze oder Punkte. Ein Heads-up-Baum zeigt die nächsten Duelle. Beim Shootout treffen die Tischsieger im Finale aufeinander. Auf dem TV verfolgt ihr die gemeinsame Wertung.",
+    ],
   ],
-
+  gameNight: "Spielabend Schritt für Schritt",
   tools: "Am Spieltisch",
   latest: `Neu in Version ${appVersion}`,
-  now: "Die Uhr zeigt unter der Restzeit die aktuellen und die nächsten Blinds nebeneinander. Auf größeren Bildschirmen kannst du im Schnellstart alle drei Vorlagen direkt vergleichen. Das Berg-Pik und die Schriften der Website siehst du auch offline in der App.",
+  now: "Der Spielabend verbindet Gästeliste, Chipkoffer und sieben Formate. Zählt Punkte über mehrere Runden und gebt jedem Handy die passende Aufgabe. Mit dem Sofort-Timer geht es direkt zur Uhr.",
   questions: [
     [
       "Wie organisiere ich mehrere Tische?",
@@ -81,7 +86,7 @@ const de = {
     ],
     [
       "Was funktioniert ohne Internet?",
-      "Lade die App online vollständig. Öffne „Datensicherung“, lade bei Bedarf das Sprachpaket und wähle „Lokalen Betrieb prüfen“. Timer und zweites TV-Fenster laufen nach der Einrichtung offline. Für Handy-Kopplung und Zuschauerlink brauchst du Internet.",
+      "Lade die App online vollständig. Öffne „Datensicherung“, lade bei Bedarf das Sprachpaket und wähle „Lokalen Betrieb prüfen“. Timer und zweites TV-Fenster laufen nach der Einrichtung offline. Für Handy-Kopplung, Spielerportal und Zuschauerlink brauchst du Internet.",
     ],
     [
       "Wie stelle ich Ansagen und Countdown ein?",
@@ -95,13 +100,29 @@ const de = {
       "Wie sichere ich die Ergebnisse?",
       "Die Daten bleiben im verwendeten Browserprofil. Sichere sie vor einem Gerätewechsel als Datei. Blindplan, Ergebnis und Ligatabelle lassen sich drucken, die Tabelle auch als PDF exportieren.",
     ],
+    [
+      "Wie setze ich einen Spielabend fort?",
+      "Öffne dieselbe App-Adresse im selben Browserprofil und wähle „Spielabend öffnen“. Für einen neuen Termin nutze nach der letzten Runde „Neuen Abend planen“ unter „Planen“. Die bisherigen Ergebnisse bleiben im Rundenarchiv.",
+    ],
+    [
+      "Wie spielen wir ohne Geld?",
+      "Wähle „Spielabend“ und trage eure Namen unter „Planen“ ein. Unter „Runde“ könnt ihr mit 2 bis 96 Personen um Plätze oder Punkte spielen. Die App zählt auf Wunsch auch Punkte für Teams. Das klassische Turnier bleibt getrennt.",
+    ],
+    [
+      "Was sehen die Gäste auf ihrem Handy?",
+      "Im Spielerportal vergleichst du für jedes Gerät den Code und wählst eine Rolle. Alle freigegebenen Geräte sehen Uhr, Blinds und Spielerzahl. Für den eigenen Platz und persönliche Punkte ist eine Zuordnung nötig. Titel und Termin sowie die Tageswertung mit Namen gibst du separat frei.",
+    ],
+    [
+      "Wie beenden wir eine Runde pünktlich?",
+      "Mit dem Zeitturnier setzt du ein Zeitlimit. Bestätige nach Ablauf die Chipstände und die Reihenfolge bei Gleichstand. Eine Zielzeit in der Blindplanung allein beendet das Spiel nicht.",
+    ],
   ],
   knockout: "Progressive KO",
   knockoutInfo:
     "Für einen Knockout erhältst du sofort die Hälfte des aktuellen Kopfgelds. Bei ungeraden Beträgen wird dein Anteil auf den nächsten Cent aufgerundet. Der Rest erhöht dein Kopfgeld. Bei einem Sieg oder einem Deal behältst du dein eigenes Kopfgeld.",
   start: "Wie lange wollt ihr spielen?",
   instructions:
-    "Tippe im Schnellstart neben der Vorlage auf „Direkt starten“, wähle die Spielerzahl und dann „Los!“. So spielst du mit Platzhaltern ohne Ligawertung. Für eure Namen und Liga tippe auf den Vorlagennamen.",
+    "Ohne Geld? Wähle „Spielabend“ oder „Sofort-Timer“. Für ein klassisches Turnier tippe im Schnellstart neben der Vorlage auf „Direkt starten“, wähle die Spielerzahl und dann „Los!“. So spielst du mit Platzhaltern ohne Ligawertung. Für eure Namen und Liga tippe auf den Vorlagennamen.",
   speed: "Dauer ca.",
   level: "Min. pro Level",
   stack: "Startchips",
@@ -162,11 +183,16 @@ const en: typeof de = {
       "Watch from anywhere",
       "Share the clock via link or QR code with up to eight devices. Anyone with the link sees blinds, antes, breaks and player counts. Names and controls stay private. End access at any time.",
     ],
+    [
+      "Game night",
+      "Who takes the trophy?",
+      "Play for places or points without money. A heads-up bracket shows the next matches. In a shootout, table winners meet in the final. Follow the scores together on TV.",
+    ],
   ],
-
+  gameNight: "Game night step by step",
   tools: "At the table",
   latest: `New in version ${appVersion}`,
-  now: "The timer shows the current and upcoming blinds side by side below the countdown. On larger screens you can compare all three Quick Start presets at a glance. The app uses the same mountain spade and fonts as this site, even offline.",
+  now: "Game night brings together a guest list, a chip case and seven formats. Score several rounds and give each phone a role. For blinds alone, go straight to Instant clock.",
   questions: [
     [
       "How do I run multiple tables?",
@@ -190,7 +216,7 @@ const en: typeof de = {
     ],
     [
       "What works offline?",
-      "Let the app finish loading online. Open Data backup, download the voice pack if needed and select Check local services. After setup the clock and local TV window work offline. Phone pairing and the spectator link need internet access.",
+      "Let the app finish loading online. Open Data backup, download the voice pack if needed and select Check local services. After setup the clock and local TV window work offline. Phone pairing, the player portal and the spectator link need internet access.",
     ],
     [
       "How do I set up audio and countdowns?",
@@ -204,13 +230,29 @@ const en: typeof de = {
       "How can I save my results?",
       "Data stays in your browser profile. Export a backup before switching devices. Print blind schedules, results and standings or export standings as a PDF.",
     ],
+    [
+      "How do I resume a game night?",
+      "Open the same app URL in the same browser profile and select Open game night. For another date, go to Plan after your last round and choose Plan a new night. Past results stay in the round archive.",
+    ],
+    [
+      "How do we play without money?",
+      "Choose Game night and enter your names in Plan. Under Round, 2 to 96 players can compete for places or points. You can also score as teams. Your regular tournament stays separate.",
+    ],
+    [
+      "What can guests see on their phones?",
+      "In the player portal, compare the code for each device and assign a role. All approved devices show the clock, blinds and player count. Personal seats and points require a player assignment. Sharing the title and date or the daily standings with names is optional.",
+    ],
+    [
+      "How do we finish a round on time?",
+      "Set a limit using the timed tournament format. Once time runs out, confirm chip counts and decide the order for ties. Setting a target time for the blinds alone does not end play.",
+    ],
   ],
   knockout: "Progressive KO",
   knockoutInfo:
     "When you knock someone out, you receive half their current bounty immediately, including any odd cent. The rest increases your own bounty. You keep your own bounty if you win or agree to a deal.",
   start: "How long do you want to play?",
   instructions:
-    "Tap Quick Start next to a preset, choose the player count and tap Go! This starts a game with placeholder names outside your league. Tap the preset name to keep your roster and league.",
+    "Playing without money? Choose Game night or Instant clock. For a regular tournament, tap Quick Start next to a preset, choose the player count and tap Go! This starts a game with placeholder names outside your league. Tap the preset name to keep your roster and league.",
   speed: "About",
   level: "min per level",
   stack: "starting chips",

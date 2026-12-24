@@ -225,6 +225,16 @@ export default function PokerLigaOrganisierenContent() {
 
         <div className="mt-12 space-y-8">
           <p className="text-lg text-muted leading-relaxed">{c.intro}</p>
+          <aside className="mt-6 border-l-2 border-emerald pl-5">
+            <p className="leading-relaxed text-foreground/90">
+              {locale === "de"
+                ? "Prüfe vor der Übernahme, welche Ligasaison aktiv ist. Unter „Wertung“ kannst du eine abgeschlossene Runde einmal als Spieltag speichern. Die Liga berechnet die Platzpunkte nach ihren eigenen Regeln. Die Boni aus der Runde bleiben erhalten."
+                : "Check the active league season before you add a round. In Scores, you can record a finished round once as a league game day. The league recalculates placement points under its own rules and keeps the bonuses earned in the round."}
+            </p>
+            <Link className="more mt-2" href="/features/spielabend">
+              {locale === "de" ? "Spielabend Schritt für Schritt" : "Game night step by step"} →
+            </Link>
+          </aside>
 
           <h2 className="text-2xl font-bold text-foreground mt-12 mb-4">{c.whyTitle}</h2>
           <p className="text-muted leading-relaxed">{c.whyIntro}</p>

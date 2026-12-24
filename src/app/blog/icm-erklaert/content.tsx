@@ -265,6 +265,16 @@ export default function IcmErklaertContent() {
 
         <div className="mt-12 space-y-8">
           <p className="text-lg text-muted leading-relaxed">{c.intro}</p>
+          <aside className="mt-6 border-l-2 border-emerald pl-5">
+            <p className="leading-relaxed text-foreground/90">
+              {locale === "de"
+                ? "ICM bezieht die Auszahlungen ein. Spielt ihr nur um Punkte, legt ihr für jeden Platz einen Wert fest. Für eine Runde mit festem Ende zählt im Zeitturnier der Chipstand. Klärt vor dem Start, wie ihr Gleichstände auflöst."
+                : "ICM takes payouts into account. If you play for points, agree on the score for each place. For a fixed finish, timed tournaments rank players by chip count. Agree on a tiebreaker before you start."}
+            </p>
+            <Link className="more mt-2" href="/features/spielabend">
+              {locale === "de" ? "Spielabend Schritt für Schritt" : "Game night step by step"} →
+            </Link>
+          </aside>
 
           <h2 className="text-2xl font-bold text-foreground mt-12 mb-4">
             {c.h2What}

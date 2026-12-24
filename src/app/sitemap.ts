@@ -4,6 +4,7 @@ const siteUrl = "https://7mountain-poker.vercel.app";
 
 // Feature pages with their paths
 const featurePages = [
+  "spielabend",
   "tv-modus",
   "fernbedienung",
   "liga",

@@ -6,7 +6,7 @@ test("Sitemap, Überschriften, Canonicals und Seitenbreite", async ({ page, requ
   test.setTimeout(90000);
   const xml = await (await request.get("/sitemap.xml")).text();
   const links = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g), (entry) => entry[1]);
-  expect(links).toHaveLength(17);
+  expect(links).toHaveLength(18);
   for (const link of links) {
     const target = new URL(link);
     const response = await page.goto(target.pathname);
@@ -38,7 +38,7 @@ test("Demo, Galerie und Vergrößerung", async ({ page }) => {
   await expect(page.locator(".demo-level")).toHaveText("Level 4");
   await page.getByText("App entdecken").click();
   await expect(page.locator("#einblicke h2")).toBeInViewport();
-  await expect(page.locator(".switches button")).toHaveCount(5);
+  await expect(page.locator(".switches button")).toHaveCount(6);
   for (const item of await page.locator(".switches button").all()) {
     await item.click();
     await expect(item).toHaveAttribute("aria-pressed", "true");
@@ -129,9 +129,136 @@ test("Versionshinweise, Offline-Hilfe und Zahlenbeispiele in DE und EN", async (
     }
     await page.goto("/blog/icm-erklaert");
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
-    // App 7.24.1 computeIcmEquity([50000, 30000, 20000], [50, 30, 20]).
+    // App computeIcmEquity([50000, 30000, 20000], [50, 30, 20]).
     await expect(
       page.locator("article table").first().locator("tbody tr td:last-child"),
     ).toHaveText([38.39, 32.75, 28.86].map((n) => n.toLocaleString(lang) + "%"));
   }
+});
+
+test("Spielabend, Anleitung, Bilder und Freigabehinweis", async ({ page }) => {
+  for (const lang of ["de", "en"] as const) {
+    await page.goto("/");
+    const menu = page.locator(".hamburger");
+    if (await menu.isVisible()) await menu.click();
+    await page.locator(`[lang="${lang}"][aria-pressed]`).click();
+    await expect(page.locator('nav a[href="/features/spielabend"]')).toHaveText(lang === "de" ? "Spielabend" : "Game night");
+    await page.locator(".switches button").last().click();
+    const scene = page.locator(".showcase");
+    await expect(scene.locator(".shot-night img")).toHaveAttribute("src", `/screenshots/night-${lang}.webp`);
+    await scene.locator('a[href="/features/spielabend"]').click();
+    await expect(page.locator("h1")).toHaveText(lang === "de" ? "Ein Pokerabend ohne Geld" : "A poker night without money");
+    await expect(page.locator("main section")).toHaveCount(8);
+    await expect(page.locator("main section + .shot-kit")).toHaveCount(1);
+    await expect(page.locator("main section + .shot-bracket")).toHaveCount(1);
+    await expect(page.locator("main")).toContainText(lang === "de" ? "Portal online öffnen" : "Open portal online");
+    const guide = lang === "de" ? "handbuch.de.md" : "manual.en.md";
+    await expect(page.locator(`a[href$="/docs/${guide}"]`)).toHaveCount(1);
+    for (const shot of ["night", "bracket", "kit"]) {
+      await page.locator(".shot-" + shot).click();
+      const dlg = page.getByRole("dialog");
+      const image = dlg.locator("img");
+      await expect(image).toHaveAttribute("src", `/screenshots/${shot}-${lang}.webp`);
+      await expect.poll(() => image.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+      await dlg.getByRole("button").click();
+      await expect(dlg).not.toBeVisible();
+    }
+    await page.locator('a[href="/blog/poker-chips-guide"]').click();
+    await expect(page.locator('aside a[href="/features/spielabend"]')).toContainText(
+      lang === "de" ? "Spielabend Schritt für Schritt" : "Game night step by step",
+    );
+  }
+  await page.goto("/datenschutz");
+  await expect(page.locator("main")).toContainText("#club=");
+  await expect(page.locator("main")).toContainText("Compare the codes");
+});
+
+test("Rechtstexte, deutsche Originale, Unterstützung und 404 in beiden Sprachen", async ({ page }) => {
+  async function select(lang: "de" | "en") {
+    const menu = page.locator(".hamburger");
+    if (await menu.isVisible()) await menu.click();
+    await page.locator(`[lang="${lang}"][aria-pressed]`).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+  }
+  for (const [path, de, en] of [
+    ["/impressum", "Impressum", "Legal notice"],
+    ["/datenschutz", "Datenschutzerklärung", "Privacy policy"],
+  ]) {
+    await page.goto(path);
+    const main = page.locator("main");
+    const title = main.getByRole("heading", { level: 1 });
+    await expect(title).toHaveText(de);
+    const original = await main.innerText();
+    const urls = () => main.locator("a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    const references = await urls();
+    const sections = await main.locator("h2, h3").count();
+    await select("en");
+    await expect(main).toHaveAttribute("lang", "en");
+    await expect(title).toHaveText(en);
+    await expect(main).toContainText("provided for information only");
+    await expect(main.locator("h2, h3")).toHaveCount(sections);
+    expect(await urls()).toEqual(references);
+    if (path === "/datenschutz") {
+      await expect(main).toContainText("#club=");
+      await expect(main).toContainText("Compare the codes");
+      await expect(main).toContainText("Article 6(1)(f) GDPR");
+    }
+    await page.reload();
+    await expect(title).toHaveText(en);
+    await main.getByRole("button", { name: "Read the German original" }).click();
+    await expect(main).toHaveAttribute("lang", "de");
+    await expect(title).toHaveText(de);
+    expect(await main.innerText()).toEqual(original);
+  }
+  await page.goto("/unterstuetzen");
+  await expect(page.locator("h1")).toHaveText("Einen Kaffee für die Entwicklung?");
+  await select("en");
+  await expect(page.locator("h1")).toHaveText("Buy the developer a coffee?");
+  const response = await page.goto("/missing-page");
+  expect(response?.status()).toBe(404);
+  await expect(page.locator("h1")).toHaveText("This card is missing from the deck");
+  await select("de");
+  await expect(page.locator("h1")).toHaveText("Diese Karte liegt nicht im Deck");
+  await page.getByRole("link", { name: "Zur Startseite" }).click();
+  await expect(page.locator(".hero h1")).toContainText("Dein Pokerturnier.");
+});
+
+test("Fehleransicht behält die Sprachwahl und lädt die Seite erneut", async ({ page }) => {
+  await page.goto("/");
+  // Simulate a rendering failure in the quick start list without shipping a test route.
+  const restore = await page.evaluateHandle(() => {
+    const format = Number.prototype.toLocaleString;
+    Number.prototype.toLocaleString = function (...args) {
+      if (this.valueOf() === 10000) throw new Error("Test render failure");
+      return format.apply(this, args);
+    };
+    return () => { Number.prototype.toLocaleString = format; };
+  });
+  const menu = page.locator(".hamburger");
+  if (await menu.isVisible()) await menu.click();
+  await page.getByLabel("English").click();
+  await expect(page.locator("h1")).toHaveText("Something went wrong");
+  await page.getByLabel("Deutsch").click();
+  await expect(page.locator("h1")).toHaveText("Da ist etwas schiefgelaufen");
+  await restore.evaluate((reset) => reset());
+  await page.getByRole("button", { name: "Erneut versuchen" }).click();
+  await expect(page.locator(".hero h1")).toContainText("Dein Pokerturnier.");
+});
+
+test("Open-Graph-Vorschau für den Spielabend", async ({ page, request }) => {
+  await page.goto("/features/spielabend");
+  const url = new URL((await page.locator('meta[property="og:image"]').getAttribute("content"))!);
+  expect(url.pathname).toBe("/og");
+  expect(url.searchParams.get("title")).toContain("Pokerabend ohne Geld");
+  const path = url.pathname + url.search;
+  const image = await request.get(path);
+  expect(image.status()).toBe(200);
+  expect(image.headers()["content-type"]).toContain("image/png");
+  const size = await page.evaluate(async (src) => {
+    const preview = new Image();
+    preview.src = src;
+    await preview.decode();
+    return [preview.naturalWidth, preview.naturalHeight];
+  }, path);
+  expect(size).toEqual([1200, 630]);
 });
