@@ -347,6 +347,16 @@ export default function MultiTableTurnierContent() {
 
         <div className="mt-12 space-y-8">
           <p className="text-lg text-muted leading-relaxed">{c.intro}</p>
+          <aside className="mt-6 border-l-2 border-emerald pl-5">
+            <p className="leading-relaxed text-foreground/90">
+              {locale === "de"
+                ? "Beim Shootout im Spielabend wählst du eine Tischgröße von 2 bis 10. Die Tische spielen bis zum jeweiligen Sieg. Erst danach startet das Finale. Über das Spielerportal kann eine Tischassistenz die beendete Hand für ihren Tisch melden."
+                : "In a Game night shootout, choose a table size from 2 to 10. Each table plays down to one winner. The final starts once every table is decided. A table assistant can report completed hands for their own table through the player portal."}
+            </p>
+            <Link className="more mt-2" href="/features/spielabend">
+              {locale === "de" ? "Spielabend Schritt für Schritt" : "Game night step by step"} →
+            </Link>
+          </aside>
 
           <h2 className="text-2xl font-bold text-foreground mt-12 mb-4">
             {c.whenTitle}

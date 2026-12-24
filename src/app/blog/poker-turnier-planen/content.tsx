@@ -332,6 +332,16 @@ export default function PokerTurnierPlanenContent() {
 
         <div className="mt-12 prose prose-lg prose-invert max-w-none space-y-8">
           <p className="text-lg text-muted leading-relaxed">{c.intro}</p>
+          <aside className="mt-6 border-l-2 border-emerald pl-5">
+            <p className="leading-relaxed text-foreground/90">
+              {locale === "de"
+                ? "Für eine Runde ohne Geld wählst du in der App „Spielabend“. Lege die Plätze unter „Planen“ fest. Teile die Einladung und die Kalenderdatei. Prüfe am Spieltag, wer da ist und von der Warteliste nachrücken kann."
+                : "For a game without money, open Game night. Set the number of seats in Plan. Share the invitation and calendar file. On the day, check who has arrived and who can move up from the waiting list."}
+            </p>
+            <Link className="more mt-2" href="/features/spielabend">
+              {locale === "de" ? "Spielabend Schritt für Schritt" : "Game night step by step"} →
+            </Link>
+          </aside>
 
           <h2 className="text-2xl font-bold text-foreground mt-12 mb-4">{c.h2_1}</h2>
           <p className="text-muted leading-relaxed">{c.p1a}</p>

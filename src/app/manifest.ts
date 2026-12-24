@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "7Mountain Poker — Turnier Timer",
     short_name: "7Mountain Poker",
     description:
-      "Kostenloser Poker Turnier Timer mit TV-Modus, Fernbedienung, Ligen, ICM-Rechner und Sprachansagen. Ohne Anmeldung.",
+      "Kostenloser Poker Turnier Timer mit Spielabend ohne Geld, TV-Modus, Fernbedienung, Ligen und Chipkoffer. Ohne Anmeldung.",
     start_url: "/",
     display: "standalone",
     background_color: "#080e18",

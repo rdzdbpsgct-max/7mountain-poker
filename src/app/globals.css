@@ -487,6 +487,7 @@ footer {
   text-align: center;
 }
 .switches {
+  flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
   margin: 32px auto 44px;
@@ -593,6 +594,7 @@ footer {
 .product .shot-timer {
   width: 69%;
 }
+.product .shot-night,
 .product .shot-watch {
   width: 98%;
 }
@@ -905,7 +907,40 @@ article p {
     gap: 2%;
   }
 }
-@media (min-width: 861px) and (max-width: 1120px) {
+/* Let each illustration follow its step on phones and sit beside it on wider screens. */
+@media (min-width: 861px) {
+  .night-guide {
+    row-gap: 32px;
+  }
+  .night-guide .detail-steps {
+    display: contents;
+  }
+  .night-guide .detail-steps > :is(section, div, a) {
+    grid-column: 2;
+    margin-top: 0;
+  }
+  .night-guide .detail-visual {
+    grid-row: 1 / 3;
+  }
+  .night-guide .shot-kit {
+    grid-row: 3 / 6;
+  }
+  .night-guide .shot-bracket {
+    grid-row: 6 / 8;
+  }
+}
+@media (min-width: 861px) and (max-width: 990px) {
+  .switches {
+    display: grid;
+    max-width: 650px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .switches button {
+    justify-content: center;
+    background: #111b2b;
+  }
+}
+@media (min-width: 861px) and (max-width: 1279px) {
   .switches button {
     padding-inline: clamp(5px, 6vw - 47px, 10px);
     font-size: 15px;
@@ -1100,6 +1135,10 @@ article p {
     max-width: 580px;
     width: 100%;
     margin: auto;
+  }
+  .detail-steps .shot {
+    margin: 20px auto 32px;
+    max-width: min(100%, 450px);
   }
   .detail-visual {
     position: static;

@@ -1,6 +1,5 @@
+import BrandMark from "@/components/BrandMark";
 import { ImageResponse } from "next/og";
-
-export const runtime = "edge";
 
 const SIZE = { width: 1200, height: 630 };
 
@@ -38,25 +37,10 @@ export async function GET(req: Request) {
             right: "-120px",
           }}
         />
-        {/* Decorative suits */}
-        <div
-          style={{
-            position: "absolute",
-            bottom: "-40px",
-            left: "40px",
-            fontSize: "260px",
-            color: "rgba(16,185,129,0.05)",
-            display: "flex",
-          }}
-        >
-          ♠
-        </div>
-
-        {/* Top: brand */}
-        <div style={{ display: "flex", alignItems: "center", gap: "14px", fontSize: "30px", fontWeight: 700, color: "#f2f7f4" }}>
-          <span style={{ color: "#f2f7f4" }}>♠ ♥</span>
-          <span>7Mountain Poker</span>
-          <span style={{ color: "#f2f7f4" }}>♦ ♣</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 34, color: "#f2f7f4" }}>
+          <BrandMark color="#32daa0" />
+          <span>7Mountain</span>
+          <span style={{ color: "#32daa0" }}>Poker</span>
         </div>
 
         {/* Middle: eyebrow + title */}

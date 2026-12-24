@@ -2,17 +2,29 @@ import type { Shot } from "@/components/ImageLightbox";
 import type { Locale } from "./i18n";
 
 export const highlights = ["blindstruktur", "tv-modus", "fernbedienung", "liga"] as const;
-export type Feature = (typeof highlights)[number] | "icm-rechner";
+export type Feature = (typeof highlights)[number] | "icm-rechner" | "spielabend";
 
 type Details = {
   title: string;
   intro: string;
-  sections: [string, string][];
+  sections: [string, string, Shot?][];
   guide: string;
   guideTitle: string;
 };
 
 export const shots: Record<Shot, Record<Locale, string>> = {
+  night: {
+    de: "Spielabend mit Uhr und Wertung auf dem gemeinsamen Bildschirm",
+    en: "Game night clock and scores on the shared display",
+  },
+  bracket: {
+    de: "Heads-up-Baum mit den Paarungen der ersten Runde",
+    en: "Heads-up bracket showing the opening matches",
+  },
+  kit: {
+    de: "Chipkoffer mit Stückzahlen und Startstacks",
+    en: "Chip case inventory and starting stacks",
+  },
   tv: {
     de: "TV-Fenster mit Turnieruhr und acht Spielern",
     en: "TV window with the clock and eight players",
@@ -34,11 +46,100 @@ export const shots: Record<Shot, Record<Locale, string>> = {
     en: "Clock, blinds and player count for spectators",
   },
   profile: { de: "Saisonvergleich im Profil von River", en: "River's season comparison" },
-  setup: { de: "Die drei Schnellstartvorlagen in der App", en: "The three quick start presets" },
+  setup: { de: "Spielabend, Sofort-Timer und die drei Schnellstartvorlagen", en: "Game night, instant clock and three quick start presets" },
   timer: { de: "Turnieruhr ohne Seitenleisten", en: "Tournament clock with the sidebars hidden" },
 };
 
 export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>> = {
+  spielabend: {
+    shot: "night",
+    de: {
+      title: "Ein Pokerabend ohne Geld",
+      intro:
+        "Wer spielt mit, wer sitzt wo und wer gewinnt den Abend? Im „Spielabend“ spielst du mit 2 bis 96 Personen um Plätze oder Punkte. Ein klassisches Turnier mit Beträgen bleibt separat gespeichert.",
+      sections: [
+        [
+          "1. Erst ausprobieren",
+          "Wähle „Spielabend“ im Assistenten oder unter „Basis“. „Demo ansehen“ im Reiter „Runde“ zeigt eine Beispielrunde und verändert eure Wertung nicht. Für eine reine Blind-Uhr führt der „Sofort-Timer“ direkt zur Uhr.",
+        ],
+        [
+          "2. Plätze vergeben",
+          "Trage unter „Planen“ Termin, Ort und Plätze ein. Teile die Einladung oder lade die Kalenderdatei. Trenne Namen mit Komma oder Zeilenumbruch und wähle „Als Zusagen eintragen“. Prüfe die Warteliste. Wenn du nur Anwesende setzen möchtest, markiere sie beim Eintreffen. Für die Teamwertung vergibst du gleiche Teamnamen.",
+        ],
+        [
+          "3. Koffer und Uhr prüfen",
+          "Unter „Mehr Funktionen“ findest du den „Chipkoffer“. Erfasse Stückelungen und Bestände, prüfe den Startstack und die Reserve. Unter „Uhr“ kannst du die Blinds auf eine Dauer oder Zielzeit abstimmen und eine Essenspause einplanen.",
+          "kit",
+        ],
+        [
+          "4. Das Format wählen",
+          "Öffne „Runde vorbereiten“. Wähle „Nur Platzierung“ für eine Runde ohne Punkte oder öffne „Punkte, Sachpreise und Bonus“, um eure Wertung festzulegen. Bei Punkte-KO zählt jedes Ausscheiden für die gewinnende Person. Bei Mystery-Punkten wird beim K. o. ein Los aufgedeckt. Bei einer Korrektur bleibt der Loswert erhalten.",
+        ],
+        [
+          "5. Paarungen und Sonderregeln",
+          "Im Heads-up-Baum markierst du pro Duell den Sieger. Freilose füllen den Baum auf. Beim Shootout zieht pro Tisch eine Person ins Finale ein. Für feste Endzeiten gibt es das Zeitturnier, für mehrere Startplätze in der Folgerunde die Qualifikation. Optional könnt ihr Sachpreise nennen oder einen Last-Longer-Vergleich vereinbaren.",
+          "bracket",
+        ],
+        [
+          "6. Am Tisch spielen",
+          "Prüfe Plätze und Regeln und wähle „Runde starten“. Die Uhr beginnt in Level 1, gegebenenfalls zum geplanten Starttermin. Buche unter „Runde“ jedes Ausscheiden und korrigiere Fehleingaben mit der Rücknahme. Beim Zeitturnier trägst du nach Ablauf die verbleibenden Chips ein und klärst die Reihenfolge bei Gleichstand. Bestätige erst dann das Ergebnis.",
+        ],
+        [
+          "7. Den Bildschirm teilen",
+          "Unter „Mehr Funktionen“ öffnest du das TV-Fenster. Für persönliche Handyansichten wähle „Geräte“ und „Portal online öffnen“. Teile den Link vertraulich. Am Handy wählst du „Mit Spielabend verbinden“. Vergleiche beide Codes und tippe nur bei Übereinstimmung auf „Freigeben“. Ordne den persönlichen Zugriff nur der passenden Person zu. Übernimm Rückmeldungen einzeln. Für die Tageswertung mit Namen ist eine eigene Freigabe nötig.",
+        ],
+        [
+          "8. Den Abend auswerten",
+          "Unter „Wertung“ zählen für die Einzelwertung zuerst Punkte, dann Siege, K. o. und die beste Platzierung. Bei Gleichstand teilen sich die Personen den Rang und erscheinen alphabetisch. Hier findest du auch Teams, Pokale, Rundenarchiv, Wiedergabe und Export als Bild oder CSV. Übernimm abgeschlossene Runden bei Bedarf einmalig in die aktive Ligasaison. Die Liga rechnet Platzpunkte nach ihren Regeln und übernimmt die Rundenboni.",
+        ],
+      ],
+      guide: "/blog/poker-chips-guide",
+      guideTitle: "So verteilst du die Chips",
+    },
+    en: {
+      title: "A poker night without money",
+      intro:
+        "Who is coming, where is everyone sitting and who wins the night? Choose Game night to play for places or points with 2 to 96 people. Your regular tournament and its amounts stay separate.",
+      sections: [
+        [
+          "1. Try it out",
+          "Choose Game night in the wizard or under Basics. In Round, Watch demo plays a sample round without changing your scores. If you only need blinds and a timer, choose Instant clock.",
+        ],
+        [
+          "2. Fill the seats",
+          "In Plan, set the date, location and number of seats. Share an invitation or download a calendar file. Separate names with commas or line breaks and choose Add as attending. Check the waiting list. To seat only players who are present, check them in on arrival. Use matching team names to score as a team.",
+        ],
+        [
+          "3. Check chips and timing",
+          "Open Chip case in More tools. Enter the denominations and counts, then check the starting stacks and reserve. In Clock, build a blind schedule for a duration or target finish and set a dinner break.",
+          "kit",
+        ],
+        [
+          "4. Choose how to score",
+          "Select Set up round. Choose Places only for a round without points, or open Points, prizes and bonuses to set the scoring rules. In a points knockout, knocking someone out earns points. Mystery points reveal a draw at each knockout. Correcting a mistake keeps the value of the draw.",
+        ],
+        [
+          "5. Choose a format",
+          "In the heads-up bracket, select the winner of each match. Byes fill gaps in the draw. In a shootout, one winner per table reaches the final. Choose a timed tournament for a fixed finish or a qualifier for several seats in a later round. You can list non-cash prizes or add a last longer challenge.",
+          "bracket",
+        ],
+        [
+          "6. Play the round",
+          "Check seats and rules and select Start round. The clock begins at level 1, respecting a scheduled start if set. In Round, record eliminations and undo mistakes. At the end of a timed tournament, enter the remaining chip counts and break any ties. Check the result before you confirm.",
+        ],
+        [
+          "7. Share a screen",
+          "Use More tools to open the TV window. For individual phone views, choose Devices and Open portal online. Share the link privately. On the phone, tap Join game night. Check both codes and select Approve only if they match. Grant personal access only to the matching player. Review each response separately. Sharing the daily standings with names requires an extra step.",
+        ],
+        [
+          "8. See who won",
+          "Under Scores, individual results are ranked by points, wins, knockouts and best finish, in that order. Players tied on all four share a rank and appear in alphabetical order. You can also view team scores, trophies and replays or export an image or CSV. Each finished round can be recorded once in an active league season. The league uses its own placement points and keeps your round bonuses.",
+        ],
+      ],
+      guide: "/blog/poker-chips-guide",
+      guideTitle: "How to divide your chips",
+    },
+  },
   "tv-modus": {
     shot: "tv",
     de: {
@@ -65,6 +166,10 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         [
           "Ein eigenes Gerät verbinden",
           "Für die Kopplung eines Smart-TVs oder Tablets mit eigenem Browser brauchst du Internet. Wähle „Geräte online verbinden“ und nutze die Einladung unter „Auf anderem Gerät anzeigen“. Prüfe den Kurzcode und bestätige am Hauptgerät. Private Buchungen bleiben dort.",
+        ],
+        [
+          "Vom Empfang bis zum Podium",
+          "Wähle im Spielabend unter „Mehr Funktionen“ die TV-Anzeige. Begrüße die Gäste, zeige die ausgelosten Plätze und schalte zur Uhr oder zur Wertung um. Prüfe vorab, welche Namen und Ergebnisse alle im Raum sehen dürfen.",
         ],
       ],
       guide: "/features/fernbedienung",
@@ -94,6 +199,10 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         [
           "Connect a separate device",
           "For a smart TV or tablet with its own browser, select Connect devices online. Open the invitation under Display on another device. Verify the short code and approve on the host. This requires internet access. Private transactions stay off the TV.",
+        ],
+        [
+          "From arrival to the podium",
+          "In Game night, select TV display under More tools. Welcome the group, show the shuffled seats, then switch to the clock or scores. Check which names and results everyone in the room may see.",
         ],
       ],
       guide: "/features/fernbedienung",
@@ -127,6 +236,10 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
           "Zugriff beenden",
           "Trenne einzelne Geräte oder beende die Online-Kopplung. Nach einem Neustart des Hauptgeräts brauchst du neue Einladungen.",
         ],
+        [
+          "Ein Handy pro Aufgabe",
+          "Im Spielabend öffnest du unter „Geräte“ das Spielerportal für bis zu 16 Geräte. Vergleiche jeden Code und vergib eine Rolle. Die Zeitassistenz bedient Start und Pause. Die Tischassistenz meldet die Hand ihres Tisches als beendet.",
+        ],
       ],
       guide: "/features/tv-modus",
       guideTitle: "TV-Fenster einrichten",
@@ -155,6 +268,10 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         [
           "End access",
           "Disconnect a single device or end online pairing. Restarting the host invalidates old invitations.",
+        ],
+        [
+          "One phone per task",
+          "In Game night, open Devices to connect up to 16 devices through the player portal. Compare each code and assign a role. A timekeeper can start and pause the clock. A table assistant can mark a hand complete for their table.",
         ],
       ],
       guide: "/features/tv-modus",
@@ -188,6 +305,10 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
           "Tabelle weitergeben",
           "Drucke die gewählte Tabelle, exportiere sie als CSV oder PDF oder teile die Wertung per QR-Code. Persönliche Notizen bleiben aus der geteilten Ligadatei heraus.",
         ],
+        [
+          "Spielabend in die Liga übernehmen",
+          "Öffne unter „Wertung“ eine abgeschlossene Runde und wähle „In eine Liga übernehmen“. Bestätige die richtige Liga. Die aktive Saison erhält einmalig einen Spieltag ohne Beträge. Die Liga vergibt ihre eigenen Platzpunkte und übernimmt die Boni der Runde.",
+        ],
       ],
       guide: "/blog/poker-liga-organisieren",
       guideTitle: "Ligaplanung im Detail",
@@ -217,6 +338,10 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
           "Share standings",
           "Print the chosen table, export a CSV or PDF or share standings via QR code. Personal notes stay out of shared league files.",
         ],
+        [
+          "Record a game night in your league",
+          "Under Scores, open a completed round and choose Record in a league. Confirm the league to add a game day with no amounts to its active season. Each round can be recorded once. The league applies its own placement points and keeps the round bonuses.",
+        ],
       ],
       guide: "/blog/poker-liga-organisieren",
       guideTitle: "League guide",
@@ -245,6 +370,10 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
           "Plan mitnehmen",
           "Speichere die Einstellungen als Vorlage. Im letzten Einrichtungsschritt kannst du die Struktur ausdrucken oder als CSV exportieren.",
         ],
+        [
+          "Wenn die Pizza um acht kommt",
+          "Öffne im Spielabend die Uhr. Plane nach Dauer oder Zielzeit und lege eine feste Pause fest. Diese ersetzt die übrigen Pausen. Eine Zielzeit hilft bei der Planung. Für ein verbindliches Ende mit Chipzählung wählst du als Format das Zeitturnier.",
+        ],
       ],
       guide: "/blog/perfekte-blindstruktur",
       guideTitle: "Beispiele für Homegames",
@@ -269,6 +398,10 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         [
           "Save the schedule",
           "Save a template for next time. Print the schedule or export a CSV in the final setup step.",
+        ],
+        [
+          "When dinner arrives at eight",
+          "Open Clock in Game night. Plan by duration or target finish and set a fixed break. It replaces the other breaks. A target finish is an estimate. For a hard stop and a chip count, choose the timed tournament format.",
         ],
       ],
       guide: "/blog/perfekte-blindstruktur",
@@ -297,6 +430,10 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
           "Deal abschließen",
           "Verteile die verbliebenen Anteile und prüfe die Summe. Platzierungen bereits ausgeschiedener Spieler bleiben berücksichtigt. Ein bestätigter Deal beendet das Turnier. Buche ausgezahlte Beträge anschließend separat unter „Abrechnung“.",
         ],
+        [
+          "Wenn ihr um Punkte spielt",
+          "Im Spielabend gibt es keinen Preispool für einen Deal. Legt vor dem Start fest, welche Plätze Punkte erhalten. Beim Zeitturnier entscheiden die bestätigten Chipstände und bei Gleichstand die von euch festgelegte Reihenfolge.",
+        ],
       ],
       guide: "/blog/icm-erklaert",
       guideTitle: "ICM an Beispielen verstehen",
@@ -321,6 +458,10 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         [
           "Finish a deal",
           "Adjust shares and verify the total. Eliminated players keep their allocated shares. Confirming a deal ends the tournament. Record the actual payments separately in the settlement view.",
+        ],
+        [
+          "When you play for points",
+          "There is no prize pool to split in Game night. Agree on the scoring places before starting. Timed tournaments use confirmed chip counts and your chosen order to resolve ties.",
         ],
       ],
       guide: "/blog/icm-erklaert",

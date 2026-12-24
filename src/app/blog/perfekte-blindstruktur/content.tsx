@@ -261,6 +261,16 @@ export default function PerfekteBlindstrukturContent() {
 
         <div className="mt-12 space-y-8">
           <p className="text-lg text-muted leading-relaxed">{c.intro}</p>
+          <aside className="mt-6 border-l-2 border-emerald pl-5">
+            <p className="leading-relaxed text-foreground/90">
+              {locale === "de"
+                ? "Im Spielabend kannst du unter „Uhr“ mit einer Zielzeit rechnen. Eine feste Essenspause ersetzt dann die übrigen Pausen. Soll nach dem letzten Level die Chipzahl entscheiden, wähle für die Runde das Zeitturnier und stelle dessen Zeitlimit ein."
+                : "In Game night, select Clock and plan for a target finish. A fixed dinner break replaces other breaks. If you want to decide the result by chip count at a deadline, choose a timed tournament and set its time limit."}
+            </p>
+            <Link className="more mt-2" href="/features/spielabend">
+              {locale === "de" ? "Spielabend Schritt für Schritt" : "Game night step by step"} →
+            </Link>
+          </aside>
 
           <h2 className="text-2xl font-bold text-foreground mt-12 mb-4">{c.h2_what}</h2>
           <p className="text-muted leading-relaxed">{c.pWhat}</p>

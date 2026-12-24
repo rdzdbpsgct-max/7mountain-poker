@@ -21,8 +21,8 @@ export default function HeroSection({ locale }: { locale: Locale }) {
             </h1>
             <p>
               {de
-                ? "Der Poker-Timer für dein Homegame. Plane die Blinds, steuere das Turnier vom Handy und zeige die Uhr auf dem TV."
-                : "The poker timer for your home game. Plan the blinds, run the tournament from your phone and put the clock on TV."}
+                ? "Plane dein Homegame mit dem Poker-Timer. Spielt um Punkte, zeigt die Uhr auf dem TV und vergleicht eure Ergebnisse nach jeder Runde."
+                : "Plan your home game with the poker timer. Play for points, put the clock on TV and compare scores after every round."}
             </p>
             <div className="actions">
               <Launch locale={locale} />

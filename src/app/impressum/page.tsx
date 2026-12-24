@@ -1,5 +1,4 @@
-import Navigation from "@/components/Navigation";
-import Link from "next/link";
+import LegalPage from "@/components/LegalPage";
 
 export const metadata = {
   title: "Impressum | 7Mountain Poker Tournament Timer",
@@ -11,13 +10,10 @@ export const metadata = {
 
 export default function ImpressumPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Header */}
-      <Navigation/>
-
-      {/* Content */}
-      <main lang="de" className="mx-auto max-w-3xl px-4 py-12">
-        <h1 className="text-3xl sm:text-4xl font-black text-foreground mb-2">Impressum</h1>
+    <LegalPage
+      title={{ de: "Impressum", en: "Legal notice" }}
+      translation={<EnglishTranslation />}
+    >
         <p className="text-muted mb-10">Angaben gemäß § 5 DDG (Digitale-Dienste-Gesetz)</p>
 
         <Section title="Verantwortlicher">
@@ -94,16 +90,7 @@ export default function ImpressumPage() {
             bzw. Erstellers.
           </p>
         </Section>
-
-        {/* Back link */}
-        <div className="mt-16 pt-8 border-t border-border/50 text-center">
-          <Link href="/" className="inline-flex items-center gap-2 text-emerald hover:underline font-semibold">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M10 4l-4 4 4 4" /></svg>
-            Zurück zur Startseite
-          </Link>
-        </div>
-      </main>
-    </div>
+    </LegalPage>
   );
 }
 
@@ -121,5 +108,82 @@ function InfoBox({ children }: { children: React.ReactNode }) {
     <div className="rounded-lg border border-border/50 bg-surface/40 px-5 py-4">
       {children}
     </div>
+  );
+}
+
+function EnglishTranslation() {
+  return (
+    <>
+      <p className="text-muted mb-10">Information under Section 5 of the German Digital Services Act (DDG)</p>
+      <Section title="Person responsible">
+        <address className="not-italic rounded-lg border border-border/50 border-l-4 border-l-emerald bg-surface/40 px-5 py-4 leading-8 text-foreground/80">
+          Michael Prill<br />
+          Im Schönblick 31a<br />
+          53604 Bad Honnef<br />
+          Germany
+        </address>
+      </Section>
+
+      <Section title="Contact">
+        <InfoBox>
+          <p>Email <a href="mailto:sevenmountainpoker@icloud.com" className="text-emerald hover:underline">sevenmountainpoker@icloud.com</a></p>
+        </InfoBox>
+      </Section>
+
+      <Section title="Editorial responsibility">
+        <p>Michael Prill (address as above)</p>
+      </Section>
+
+      <Section title="About this website">
+        <p>
+          This website provides a free, non-commercial web application
+          (<em>7Mountain Poker – Tournament Timer</em>) for private use.
+          It is intended for individuals who wish to organise private poker tournaments.
+          No paid services are provided and no contracts are concluded through the website.
+        </p>
+        <p className="mt-3">
+          The Support page allows you to contribute voluntarily to further development
+          without receiving anything in return. This does not create a contract or
+          entitle you to any particular service.
+        </p>
+        <p className="mt-3">
+          Web app <a href="https://7mountainpoker.vercel.app" target="_blank" rel="noopener noreferrer" className="text-emerald hover:underline">7mountainpoker.vercel.app</a><br />
+          Website <a href="https://7mountain-poker.vercel.app" target="_blank" rel="noopener noreferrer" className="text-emerald hover:underline">7mountain-poker.vercel.app</a>
+        </p>
+      </Section>
+
+      <Section title="Consumer dispute resolution">
+        <p>
+          I am neither willing nor obliged to participate in dispute resolution
+          proceedings before a consumer arbitration board.
+        </p>
+      </Section>
+
+      <Section title="Liability for content">
+        <p>
+          I am responsible for my own content on this website under general law.
+          You can report incorrect or unlawful content using the contact details above.
+        </p>
+      </Section>
+
+      <Section title="Liability for links">
+        <p>
+          This website links to third-party websites whose content I cannot control.
+          The respective provider or operator is always responsible for the content of
+          the linked pages. When the links were created, the linked pages were checked
+          for possible legal violations. Without specific indications of an infringement,
+          it is unreasonable to expect the content of linked pages to be monitored continuously.
+        </p>
+      </Section>
+
+      <Section title="Copyright">
+        <p>
+          The content and works created by the website operator on these pages
+          are subject to German copyright law. Reproduction, adaptation, distribution
+          and any use beyond the limits of copyright law require the written consent
+          of the respective author or creator.
+        </p>
+      </Section>
+    </>
   );
 }

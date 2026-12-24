@@ -4,7 +4,7 @@ import FeaturePage from "@/components/FeaturePage";
 export const metadata = subpageMeta({
   title: "TV-Modus für Poker Turniere | 7Mountain Poker",
   description:
-    "Zeige Blindstruktur, Timer und Spielerstände auf TV oder Beamer. Vier Layouts, bis zu zehn Ansichten und lokale Anzeige im zweiten Fenster. Kostenlos.",
+    "Zeige Uhr und Blinds auf dem Fernseher. Wähle im Turnier aus vier Layouts oder begrüße die Gäste beim Spielabend mit Tischplan und Wertung.",
   path: "/features/tv-modus",
   eyebrow: "Feature",
 });

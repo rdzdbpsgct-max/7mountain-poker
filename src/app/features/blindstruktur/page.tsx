@@ -4,7 +4,7 @@ import FeaturePage from "@/components/FeaturePage";
 export const metadata = subpageMeta({
   title: "Poker Blindstruktur Generator | 7Mountain Poker",
   description:
-    "Plane Blinds und Pausen mit drei Geschwindigkeiten oder einer Zieldauer von 60 bis 480 Minuten. Passe kommende Blinds und Antes im Spiel an.",
+    "Plane Blinds mit drei Tempi oder einer Zieldauer. Lege im Spielabend eine Zielzeit und eine feste Pause fest oder wähle das Zeitturnier.",
   path: "/features/blindstruktur",
   eyebrow: "Feature",
 });

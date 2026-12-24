@@ -4,7 +4,7 @@ import PokerLigaOrganisierenContent from "./content";
 export const metadata = subpageMeta({
   title: "Poker Liga organisieren: Punktesystem, Spieltage & Ranking | 7Mountain Poker",
   description:
-    "So organisierst du eine Poker-Liga für deine Home-Game-Gruppe. Punktesystem, Saisons, Tiebreaker, Ranking und digitale Verwaltung — der komplette Guide.",
+    "Lege Punktesystem, Saison und Tiebreaker fest und übernimm abgeschlossene Runden aus einem Spielabend in die Liga.",
   path: "/blog/poker-liga-organisieren",
   eyebrow: "Blog",
 });

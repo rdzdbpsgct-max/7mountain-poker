@@ -283,6 +283,16 @@ export default function PokerChipsGuideContent() {
 
         <div className="mt-12 space-y-8">
           <p className="text-lg text-muted leading-relaxed">{c.intro}</p>
+          <aside className="mt-6 border-l-2 border-emerald pl-5">
+            <p className="leading-relaxed text-foreground/90">
+              {locale === "de"
+                ? "Vergleiche die Beispielstacks mit deinem eigenen Vorrat. Öffne im Spielabend „Mehr Funktionen“ und „Chipkoffer“. Erfasse Werte und Stückzahlen. Gib die Personenzahl, zusätzliche Einstiege und den Startstack ein. Prüfe auch die Reserve für den ersten Chipwechsel."
+                : "Compare the examples with your own set. In Game night, open More tools and Chip case. Enter chip values and counts, player count, extra entries and starting stack. Check that you have enough chips for the first colour-up."}
+            </p>
+            <Link className="more mt-2" href="/features/spielabend">
+              {locale === "de" ? "Spielabend Schritt für Schritt" : "Game night step by step"} →
+            </Link>
+          </aside>
 
           <h2 className="text-2xl font-bold text-foreground mt-12 mb-4">
             {c.h2Colors}

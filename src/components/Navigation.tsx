@@ -30,7 +30,7 @@ export default function Navigation() {
   }, [open]);
   const links = [
     ["/#features", de ? "Funktionen" : "Features"],
-    ["/#einblicke", de ? "App-Einblicke" : "Gallery"],
+    ["/features/spielabend", de ? "Spielabend" : "Game night"],
     ["/#quick-start", de ? "Schnellstart" : "Quick start"],
     ["/blog", "Blog"],
     ["/unterstuetzen", de ? "Unterstützen" : "Support"],
