@@ -264,8 +264,8 @@ export default function PerfekteBlindstrukturContent() {
           <aside className="mt-6 border-l-2 border-emerald pl-5">
             <p className="leading-relaxed text-foreground/90">
               {locale === "de"
-                ? "Im Spielabend kannst du unter „Uhr“ mit einer Zielzeit rechnen. Eine feste Essenspause ersetzt dann die übrigen Pausen. Soll nach dem letzten Level die Chipzahl entscheiden, wähle für die Runde das Zeitturnier und stelle dessen Zeitlimit ein."
-                : "In Game night, select Clock and plan for a target finish. A fixed dinner break replaces other breaks. If you want to decide the result by chip count at a deadline, choose a timed tournament and set its time limit."}
+                ? "Im Spielabend kannst du unter „Uhr“ mit einer Zielzeit rechnen. Eine feste Essenspause ersetzt die übrigen Pausen. Für ein verbindliches Ende mit Chipzählung legst du im Zeitturnier ein eigenes Zeitlimit fest. Endet der Blindplan früher, bleiben die letzten Blinds bis zum Ablauf des Limits bestehen."
+                : "In Game night, select Clock and plan for a target finish. A fixed dinner break replaces other breaks. To decide the result by chip count at a deadline, set a separate time limit in Timed tournament. If the schedule ends sooner, the last blinds stay in play until time runs out."}
             </p>
             <Link className="more mt-2" href="/features/spielabend">
               {locale === "de" ? "Spielabend Schritt für Schritt" : "Game night step by step"} →
