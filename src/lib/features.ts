@@ -56,7 +56,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
     de: {
       title: "Ein Pokerabend ohne Geld",
       intro:
-        "Wer spielt mit, wer sitzt wo und wer gewinnt den Abend? Im „Spielabend“ spielst du mit 2 bis 96 Personen um Plätze oder Punkte. Ein klassisches Turnier mit Beträgen bleibt separat gespeichert.",
+        "Wer spielt mit, wer sitzt wo und wer gewinnt den Abend? Im „Spielabend“ spielst du mit 2 bis 96 Personen um Plätze oder Punkte. Ein klassisches Turnier bleibt separat gespeichert.",
       sections: [
         [
           "1. Erst ausprobieren",
@@ -64,7 +64,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "2. Plätze vergeben",
-          "Trage unter „Planen“ Termin, Ort und Plätze ein. Teile die Einladung oder lade die Kalenderdatei. Trenne Namen mit Komma oder Zeilenumbruch und wähle „Als Zusagen eintragen“. Prüfe die Warteliste. Wenn du nur Anwesende setzen möchtest, markiere sie beim Eintreffen. Für die Teamwertung vergibst du gleiche Teamnamen.",
+          "Trage unter „Planen“ Termin, Dauer, Ort und Plätze ein. Teile die Einladung oder lade die Kalenderdatei. Bei monatlichen Terminen am 31. gilt in kürzeren Monaten der letzte Tag. Trenne Namen mit Komma oder Zeilenumbruch und wähle „Als Zusagen eintragen“. Prüfe die Warteliste und markiere Anwesende beim Eintreffen. Für die Teamwertung vergibst du gleiche Teamnamen.",
         ],
         [
           "3. Koffer und Uhr prüfen",
@@ -77,12 +77,12 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "5. Paarungen und Sonderregeln",
-          "Im Heads-up-Baum markierst du pro Duell den Sieger. Freilose füllen den Baum auf. Beim Shootout zieht pro Tisch eine Person ins Finale ein. Für feste Endzeiten gibt es das Zeitturnier, für mehrere Startplätze in der Folgerunde die Qualifikation. Optional könnt ihr Sachpreise nennen oder einen Last-Longer-Vergleich vereinbaren.",
+          "Im Heads-up-Baum markierst du pro Duell den Sieger. Freilose füllen den Baum auf. Beim Shootout zieht pro Tisch eine Person ins Finale ein. Die Qualifikation vergibt Plätze für eine Folgerunde. Im „Zeitturnier“ legst du das „Zeitlimit in Minuten“ unabhängig von der Einladung und dem Blindplan fest. Optional könnt ihr Sachpreise oder einen Last-Longer-Vergleich vereinbaren.",
           "bracket",
         ],
         [
           "6. Am Tisch spielen",
-          "Prüfe Plätze und Regeln und wähle „Runde starten“. Die Uhr beginnt in Level 1, gegebenenfalls zum geplanten Starttermin. Buche unter „Runde“ jedes Ausscheiden und korrigiere Fehleingaben mit der Rücknahme. Beim Zeitturnier trägst du nach Ablauf die verbleibenden Chips ein und klärst die Reihenfolge bei Gleichstand. Bestätige erst dann das Ergebnis.",
+          "Prüfe die Plätze und wähle „Runde starten“. Die Uhr beginnt in Level 1, bei geplantem Start zur eingestellten Zeit. Erfasse unter „Runde“ jedes Ausscheiden. Läuft das Zeitlimit während einer Hand ab, spielt sie zu Ende. Bei Bedarf wähle „Letzte Hand nachtragen“, erfasse das Ausscheiden und tippe auf „Zur Chipzählung“. Trage die übrigen Chipstände ein. Bei Gleichstand ordne die Namen mit den Pfeilen und markiere „Stichentscheid bestätigt“. Beim Neuladen bleiben Zahlen und Reihenfolge erhalten. Bestätige den Stichentscheid erneut und wähle „Ergebnis prüfen“, bevor du die Runde beendest.",
         ],
         [
           "7. Den Bildschirm teilen",
@@ -90,7 +90,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "8. Den Abend auswerten",
-          "Unter „Wertung“ zählen für die Einzelwertung zuerst Punkte, dann Siege, K. o. und die beste Platzierung. Bei Gleichstand teilen sich die Personen den Rang und erscheinen alphabetisch. Hier findest du auch Teams, Pokale, Rundenarchiv, Wiedergabe und Export als Bild oder CSV. Übernimm abgeschlossene Runden bei Bedarf einmalig in die aktive Ligasaison. Die Liga rechnet Platzpunkte nach ihren Regeln und übernimmt die Rundenboni.",
+          "Unter „Wertung“ siehst du vorläufig auch die Platzpunkte, die den Verbliebenen schon sicher sind. In einer einzelnen Runde ohne Punkte zählt für die Einzelwertung nur der erreichte Platz. Sonst entscheiden Punkte, Siege, K. o. und die beste Platzierung in dieser Reihenfolge. Bei Gleichstand teilt ihr euch den Rang. Hier findest du Teams, Pokale, Archiv, Wiedergabe und Export als Bild oder CSV. Übernimm eine abgeschlossene Runde einmalig in die aktive Ligasaison. Die Liga vergibt eigene Platzpunkte und übernimmt die Rundenboni.",
         ],
       ],
       guide: "/blog/poker-chips-guide",
@@ -99,7 +99,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
     en: {
       title: "A poker night without money",
       intro:
-        "Who is coming, where is everyone sitting and who wins the night? Choose Game night to play for places or points with 2 to 96 people. Your regular tournament and its amounts stay separate.",
+        "Who is coming, where is everyone sitting and who wins the night? Choose Game night to play for places or points with 2 to 96 people. Your regular tournament stays separate.",
       sections: [
         [
           "1. Try it out",
@@ -107,7 +107,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "2. Fill the seats",
-          "In Plan, set the date, location and number of seats. Share an invitation or download a calendar file. Separate names with commas or line breaks and choose Add as attending. Check the waiting list. To seat only players who are present, check them in on arrival. Use matching team names to score as a team.",
+          "In Plan, set the date, duration, location and seats. Share an invitation or download a calendar file. Monthly games on the 31st move to the last day of shorter months. Separate names with commas or line breaks and choose Add as attending. Check the waiting list and mark players present on arrival. Use matching team names to score as a team.",
         ],
         [
           "3. Check chips and timing",
@@ -120,12 +120,12 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "5. Choose a format",
-          "In the heads-up bracket, select the winner of each match. Byes fill gaps in the draw. In a shootout, one winner per table reaches the final. Choose a timed tournament for a fixed finish or a qualifier for several seats in a later round. You can list non-cash prizes or add a last longer challenge.",
+          "In the heads-up bracket, select the winner of each match. Byes fill gaps in the draw. In a shootout, one winner per table reaches the final. A qualifier awards seats in a later round. In Timed tournament, set Time limit in minutes independently of the invitation and blind schedule. You can list non-cash prizes or add a last longer challenge.",
           "bracket",
         ],
         [
           "6. Play the round",
-          "Check seats and rules and select Start round. The clock begins at level 1, respecting a scheduled start if set. In Round, record eliminations and undo mistakes. At the end of a timed tournament, enter the remaining chip counts and break any ties. Check the result before you confirm.",
+          "Check the seats and select Start round. The clock begins at level 1, at the scheduled time if set. In Round, record eliminations. If time runs out during a hand, finish it. If needed, choose Record final hand, enter the elimination and select Back to chip count. Enter the remaining chip counts. Use the arrows to order tied players and check Tie-break confirmed. Reloading keeps the counts and order. Confirm any tie-break again after a reload and select Review result before finishing the round.",
         ],
         [
           "7. Share a screen",
@@ -133,7 +133,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "8. See who won",
-          "Under Scores, individual results are ranked by points, wins, knockouts and best finish, in that order. Players tied on all four share a rank and appear in alphabetical order. You can also view team scores, trophies and replays or export an image or CSV. Each finished round can be recorded once in an active league season. The league uses its own placement points and keeps your round bonuses.",
+          "Under Scores, the live standings include placement points the remaining players have already secured. For a single round without points, individual standings follow the finishing order. Otherwise, points, wins, knockouts and best finish decide the ranking, in that order. Tied players share a rank. You can also view team scores, trophies, the archive and replays or export an image or CSV. Each finished round can be recorded once in an active league season. The league applies its own placement points and keeps the round bonuses.",
         ],
       ],
       guide: "/blog/poker-chips-guide",
@@ -372,7 +372,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "Wenn die Pizza um acht kommt",
-          "Öffne im Spielabend die Uhr. Plane nach Dauer oder Zielzeit und lege eine feste Pause fest. Diese ersetzt die übrigen Pausen. Eine Zielzeit hilft bei der Planung. Für ein verbindliches Ende mit Chipzählung wählst du als Format das Zeitturnier.",
+          "Plane unter „Uhr“ nach Dauer oder Zielzeit. Eine feste Essenspause ersetzt die übrigen Pausen. Für ein verbindliches Ende mit Chipzählung stellst du das Zeitlimit direkt im „Zeitturnier“ ein. Geplante Pausen zählen mit. Wenn du die Uhr von Hand anhältst, pausiert auch das Zeitlimit.",
         ],
       ],
       guide: "/blog/perfekte-blindstruktur",
@@ -401,7 +401,7 @@ export const features: Record<Feature, { shot?: Shot } & Record<Locale, Details>
         ],
         [
           "When dinner arrives at eight",
-          "Open Clock in Game night. Plan by duration or target finish and set a fixed break. It replaces the other breaks. A target finish is an estimate. For a hard stop and a chip count, choose the timed tournament format.",
+          "In Game night, open Clock and plan by duration or target finish. A fixed dinner break replaces other breaks. For a hard stop with a chip count, set the time limit in Timed tournament. Scheduled breaks count towards that limit. Pausing the clock manually pauses the time limit too.",
         ],
       ],
       guide: "/blog/perfekte-blindstruktur",

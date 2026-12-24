@@ -90,6 +90,11 @@ test("Versionshinweise, Offline-Hilfe und Zahlenbeispiele in DE und EN", async (
     if (await menu.isVisible()) await menu.click();
     await page.locator(`[lang="${lang}"][aria-pressed]`).click();
     await expect(page.locator("#pro-features h3").first()).toContainText(appVersion);
+    const freePlay = page.locator("details").filter({ hasText: /Wie spielen wir ohne Geld|How do we play without money/ });
+    await freePlay.locator("summary").click();
+    await expect(freePlay.locator("p")).toContainText(
+      lang === "de" ? "Startgeld, Rebuy und Add-on jeweils auf 0" : "buy-in, rebuy and add-on costs to 0",
+    );
     const metadata = JSON.parse(
       (await page.locator('script[type="application/ld+json"]').first().textContent())!,
     );
@@ -149,6 +154,12 @@ test("Spielabend, Anleitung, Bilder und Freigabehinweis", async ({ page }) => {
     await scene.locator('a[href="/features/spielabend"]').click();
     await expect(page.locator("h1")).toHaveText(lang === "de" ? "Ein Pokerabend ohne Geld" : "A poker night without money");
     await expect(page.locator("main section")).toHaveCount(8);
+    const steps = page.locator("main section");
+    await expect(steps.nth(4)).toContainText(lang === "de" ? "Zeitlimit in Minuten" : "Time limit in minutes");
+    await expect(steps.nth(5)).toContainText(lang === "de" ? "Letzte Hand nachtragen" : "Record final hand");
+    await expect(steps.nth(5)).toContainText(lang === "de" ? "Stichentscheid bestätigt" : "Tie-break confirmed");
+    await expect(steps.nth(7)).toContainText(lang === "de" ? "Platzpunkte" : "placement points");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
     await expect(page.locator("main section + .shot-kit")).toHaveCount(1);
     await expect(page.locator("main section + .shot-bracket")).toHaveCount(1);
     await expect(page.locator("main")).toContainText(lang === "de" ? "Portal online öffnen" : "Open portal online");

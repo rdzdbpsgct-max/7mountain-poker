@@ -335,8 +335,8 @@ export default function PokerTurnierPlanenContent() {
           <aside className="mt-6 border-l-2 border-emerald pl-5">
             <p className="leading-relaxed text-foreground/90">
               {locale === "de"
-                ? "Für eine Runde ohne Geld wählst du in der App „Spielabend“. Lege die Plätze unter „Planen“ fest. Teile die Einladung und die Kalenderdatei. Prüfe am Spieltag, wer da ist und von der Warteliste nachrücken kann."
-                : "For a game without money, open Game night. Set the number of seats in Plan. Share the invitation and calendar file. On the day, check who has arrived and who can move up from the waiting list."}
+                ? "Wähle für eine Runde ohne Geld „Spielabend“. Lege unter „Planen“ Plätze und Dauer fest und teile die Einladung oder die Kalenderdatei. Ein monatlicher Termin am 31. fällt im Februar auf den letzten Tag und im März wieder auf den 31. Das Zeitlimit eines Zeitturniers stellst du separat unter „Runde“ ein. Prüfe am Spieltag, wer da ist und von der Warteliste nachrücken kann."
+                : "For a game without money, open Game night. Set seats and duration in Plan and share the invitation or calendar file. A monthly game on the 31st moves to the last day of February and back to the 31st in March. Set any timed tournament limit separately under Round. On the day, check who has arrived and who can move up from the waiting list."}
             </p>
             <Link className="more mt-2" href="/features/spielabend">
               {locale === "de" ? "Spielabend Schritt für Schritt" : "Game night step by step"} →

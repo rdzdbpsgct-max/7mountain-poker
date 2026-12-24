@@ -62,7 +62,7 @@ const de = {
   gameNight: "Spielabend Schritt für Schritt",
   tools: "Am Spieltisch",
   latest: `Neu in Version ${appVersion}`,
-  now: "Der Spielabend verbindet Gästeliste, Chipkoffer und sieben Formate. Zählt Punkte über mehrere Runden und gebt jedem Handy die passende Aufgabe. Mit dem Sofort-Timer geht es direkt zur Uhr.",
+  now: "Im Zeitturnier kannst du nach Ablauf noch die letzte Hand nachtragen. Deine Chipstände und die Reihenfolge bei Gleichstand bleiben beim Neuladen erhalten. Die vorläufige Wertung zeigt schon die sicheren Platzpunkte.",
   questions: [
     [
       "Wie organisiere ich mehrere Tische?",
@@ -106,7 +106,7 @@ const de = {
     ],
     [
       "Wie spielen wir ohne Geld?",
-      "Wähle „Spielabend“ und trage eure Namen unter „Planen“ ein. Unter „Runde“ könnt ihr mit 2 bis 96 Personen um Plätze oder Punkte spielen. Die App zählt auf Wunsch auch Punkte für Teams. Das klassische Turnier bleibt getrennt.",
+      "Wähle „Spielabend“ und trage eure Namen unter „Planen“ ein. Unter „Runde“ spielen 2 bis 96 Personen um Plätze oder Punkte, auf Wunsch in Teams. Im separaten klassischen Turnier kannst du Startgeld, Rebuy und Add-on jeweils auf 0 setzen. Lass für eine Runde ohne Geld auch Kopfgeld, Zuschüsse und garantierte Preise ausgeschaltet.",
     ],
     [
       "Was sehen die Gäste auf ihrem Handy?",
@@ -114,7 +114,7 @@ const de = {
     ],
     [
       "Wie beenden wir eine Runde pünktlich?",
-      "Mit dem Zeitturnier setzt du ein Zeitlimit. Bestätige nach Ablauf die Chipstände und die Reihenfolge bei Gleichstand. Eine Zielzeit in der Blindplanung allein beendet das Spiel nicht.",
+      "Wähle unter „Runde vorbereiten“ das „Zeitturnier“ und setze das „Zeitlimit in Minuten“. Die Einladungsdauer und die Zielzeit des Blindplans ändern das Limit nicht. Spielt die letzte Hand zu Ende, tragt bei Bedarf ein Ausscheiden nach und bestätigt dann die Chipstände und die Reihenfolge bei Gleichstand.",
     ],
   ],
   knockout: "Progressive KO",
@@ -192,7 +192,7 @@ const en: typeof de = {
   gameNight: "Game night step by step",
   tools: "At the table",
   latest: `New in version ${appVersion}`,
-  now: "Game night brings together a guest list, a chip case and seven formats. Score several rounds and give each phone a role. For blinds alone, go straight to Instant clock.",
+  now: "In a timed tournament you can record the final hand after time runs out. Reloading keeps your chip counts and tie-break order. The live standings include the placement points you’ve already secured.",
   questions: [
     [
       "How do I run multiple tables?",
@@ -236,7 +236,7 @@ const en: typeof de = {
     ],
     [
       "How do we play without money?",
-      "Choose Game night and enter your names in Plan. Under Round, 2 to 96 players can compete for places or points. You can also score as teams. Your regular tournament stays separate.",
+      "Choose Game night and enter your names in Plan. Under Round, 2 to 96 players can play for places or points, individually or in teams. In a separate regular tournament, you can set the buy-in, rebuy and add-on costs to 0. For a game without money, leave bounties, added money and prize guarantees off too.",
     ],
     [
       "What can guests see on their phones?",
@@ -244,7 +244,7 @@ const en: typeof de = {
     ],
     [
       "How do we finish a round on time?",
-      "Set a limit using the timed tournament format. Once time runs out, confirm chip counts and decide the order for ties. Setting a target time for the blinds alone does not end play.",
+      "In Set up round, choose Timed tournament and set Time limit in minutes. The invitation duration and the target finish for the blinds leave that limit unchanged. Finish the last hand, record any final eliminations, then confirm the chip counts and tie-break order.",
     ],
   ],
   knockout: "Progressive KO",
